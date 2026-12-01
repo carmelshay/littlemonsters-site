@@ -12,3 +12,18 @@ What's here is everything the littlemonsters.app website serves. Started 1 Dec 2
 - `CNAME` — tells GitHub Pages the site's address is littlemonsters.app.
 
 Later pages (privacy, terms, delete account, home page for Google's sign-in screen) go in this folder too.
+
+## Where the live site comes from
+The live site is the public GitHub repo **carmelshay/littlemonsters-site** (GitHub Pages, branch `main`, root folder),
+set up 1 Dec 2026. This folder is a copy — change the repo, and keep this copy in step.
+DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.153 / .109 / .110 / .111, CNAME `www` →
+`carmelshay.github.io.`, TXT `_github-pages-challenge-carmelshay` (GitHub's domain check — keep it).
+
+## The "Get Little Monsters" page (1 Dec 2026, tracker acc53)
+- `index.html` and `404.html` are the SAME file. GitHub Pages shows `404.html` for every address that has no file, so:
+  - `/join/<code>` shows the invite page: asks Supabase `invite_peek` (no sign-in, the app's public key) who sent it, then "… invited you!", the code to type, "Open this link again" (on Android it opens the app straight away), and the Google Play badge.
+  - `/p/…` (poll links) and any wrong address show the home page (wrong addresses with "We couldn't find that page"). Poll links get their own page once polls really open from a link.
+  - On a computer (900 px wide or more) the page is the GL4-A layout with a QR code of the same address, the egg in the middle like the app's QR.
+- Designs: Monster Pass Canvas, page 6 · Profile, boards GL1 (invite), GL3 (home), GL4-A (computer), GL5 (the link picture).
+- `assets/share.jpg` is the picture chats show next to the link (GL5: the egg monster, HELLO).
+- Edit `index.html` and copy it over `404.html` too.
