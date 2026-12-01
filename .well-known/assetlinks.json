@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.littlemonsters.mobile",
+      "sha256_cert_fingerprints": [
+        "80:65:F4:25:28:09:72:D0:F9:C1:2D:A2:97:98:DF:B6:5F:92:EF:CF:0E:DA:53:42:0C:85:27:69:1F:E4:3D:8F"
+      ]
+    }
+  }
+]
