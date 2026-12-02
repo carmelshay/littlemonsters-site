@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Monsters</title>
+<meta name="description" content="Find the baby name you both love">
+<meta name="theme-color" content="#D5F2E5">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Little Monsters">
+<meta property="og:description" content="Find the baby name you both love">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlemonsters.app/">
+<meta property="og:image" content="https://littlemonsters.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A baby monster hatching from its egg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://littlemonsters.app/assets/share.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Jost:wght@700;800&family=Anton&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg,#D5F2E5)}
+body{font-family:'Poppins',system-ui,sans-serif;color:#182c4c;-webkit-font-smoothing:antialiased}
+a{color:#182c4c}
+:root{--bg:#D5F2E5;--word:#AEE6CE}
+.hidden{display:none!important}
+/* which hero shows */
+.hero-pair,.hero-look,.hero-egg{position:absolute;inset:0;display:none}
+body.m-pair .hero-pair,body.m-look .hero-look,body.m-egg .hero-egg{display:block}
+/* ---------- phone ---------- */
+.ph{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;max-width:520px;margin:0 auto}
+.ph-brand{position:absolute;z-index:6;left:22px;right:22px;top:16px;text-align:center;font-family:'Jost',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.ph-word{position:absolute;z-index:0;left:50%;top:66px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:210px;line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
+.ph-col{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:58px 28px 14px}
+.ph-herobox{position:relative;flex:none;height:var(--hboxh)}
+.ph-hero{position:absolute;left:50%;top:var(--hdrop);width:359px;height:370px;margin-left:-179.5px;transform-origin:50% 0;transform:scale(var(--hk))}
+.ph-text{display:flex;flex-direction:column;align-items:center;padding-top:14px;text-align:center}
+.nf{margin-bottom:10px;height:26px;padding:0 12px;border-radius:13px;background:rgba(255,255,255,.75);display:flex;align-items:center;font-size:12px;font-weight:600;color:#4a5d7e}
+.ph-title{margin:0;max-width:100%;font-family:'Jost',sans-serif;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.025em}
+.ph-title .t1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-title .t2{display:block;text-wrap:balance}
+.ph-line{margin:12px auto 0;max-width:340px;font-size:16px;font-weight:500;line-height:1.55;color:#4a5d7e;text-wrap:pretty}
+.glass{border-radius:26px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.08),inset 0 1px 0 rgba(255,255,255,.6);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.ph-card{margin:20px -12px 0;align-self:stretch;padding:10px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ph-card .lead{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ph-card .lead b{font-family:'Jost',sans-serif;font-size:18px;font-weight:700;line-height:1.25}
+.ph-card .lead span{font-size:13.5px;font-weight:500;line-height:1.4;color:#4a5d7e;text-wrap:balance}
+.lnk{font-weight:600;color:#182c4c;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(24,44,76,.35)}
+.coderow{display:flex;align-items:center;gap:8px}
+.code{display:flex;align-items:center;gap:8px}
+.code .g{display:flex;gap:5px}
+.code .c{width:28px;height:38px;border-radius:11px;background:#fff;border:1.5px solid rgba(24,44,76,.18);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#182c4c}
+.code .dash{width:8px;height:2.5px;border-radius:2px;background:rgba(24,44,76,.25)}
+.copy{width:38px;height:38px;border:0;border-radius:19px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.copied{font-size:12.5px;font-weight:600;color:#1c6e58;height:0;overflow:visible}
+.ph-info{margin-top:14px;max-width:340px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e;text-wrap:pretty}
+.ph-info b{color:#182c4c}
+.ph-spacer{flex:1;min-height:12px}
+.badge{display:flex;justify-content:center;padding-top:18px}
+.badge img{height:56px;width:auto;display:block}
+.foot{text-align:center;font-size:12px;font-weight:500;color:#4a5d7e;padding-top:12px;line-height:1.5}
+.foot a{color:#4a5d7e}
+.foot .tm{font-size:10.5px}
+/* ---------- computer ---------- */
+.dk{display:none}
+@media (min-width:900px) and (min-height:560px){
+  .ph{display:none}
+  .dk{display:block;position:relative;height:100vh;height:100svh;overflow:hidden}
+  .dk-stage{position:absolute;left:50%;top:50%;width:var(--dkw,1280px);height:var(--dkh,748px);transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--dks,1))}
+}
+.dk-word{position:absolute;z-index:0;left:calc(930px + var(--dsp,0px));top:calc(62px + var(--ddy,0px));transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:331px;line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
+.dk-hero{position:absolute;z-index:1;width:359px;height:370px;transform-origin:0 0}
+body.m-pair .dk-hero,body.m-look .dk-hero{left:calc(721.35px + var(--dsp,0px));top:calc(104px + var(--ddy,0px));transform:scale(1.1624)}
+body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--ddy,0px));transform:scale(1.183)}
+.dk-brand{position:absolute;z-index:3;left:96px;top:30px;font-family:'Jost',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.dk-col{position:absolute;z-index:3;left:96px;top:calc(104px + var(--ddy,0px));width:560px;display:flex;flex-direction:column;align-items:flex-start}
+.dk-col .nf{margin-bottom:14px}
+.dk-title{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:52px;line-height:1.04;letter-spacing:-.025em;text-wrap:balance;max-width:560px}
+.dk-title .t1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-line{margin-top:14px;max-width:500px;font-size:18px;font-weight:500;line-height:1.55;color:#4a5d7e;text-wrap:pretty}
+.dk-qr{margin-top:28px;padding:18px 26px 18px 18px;display:flex;align-items:center;gap:22px}
+.dk-qr .tile{flex-shrink:0;padding:10px;border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(24,44,76,.10)}
+.dk-qr .t{display:flex;flex-direction:column;gap:6px;max-width:270px}
+.dk-qr .t b{font-family:'Jost',sans-serif;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.dk-qr .t span{font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e}
+.dk-code{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.dk-code>span{font-size:14px;font-weight:500;color:#4a5d7e}
+.dk-code>span b{color:#182c4c}
+.dk-code .c{width:34px;height:44px;font-size:19px}
+.dk-foot{position:absolute;z-index:3;left:96px;right:96px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:500;color:#4a5d7e}
+.dk-foot a{color:#4a5d7e}
+.qr{position:relative}
+.qr svg{display:block}
+.qr .mid{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#bff2df,#8fe3c7)}
+.qr .mid img{display:block}
+@media (max-width:379px){.ph-card .code .c{width:25px;height:36px;font-size:16px}.ph-card .code .g{gap:4px}.ph-card .code{gap:6px}.ph-card .coderow{gap:6px}.copy{width:34px;height:34px}}
+@media (prefers-reduced-motion: reduce){[data-mv],.ph-word,.dk-word{animation:none!important}}
+@keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+@keyframes lmBlinkTop{0%,40%,50%,100%{transform:scaleY(0)}44%{transform:scaleY(1)}47%{transform:scaleY(.15)}}
+@keyframes lmBlinkSplit{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}97%{transform:scaleY(.15)}}
+@keyframes lmBubOut{0%{opacity:0;transform:translate(0,0) rotate(var(--r));animation-timing-function:ease-in}6%{opacity:1}18%{transform:translate(calc(var(--dx) * .2),calc(var(--dy) * .2)) rotate(var(--r));animation-timing-function:linear}61%{opacity:1}66%{opacity:0;transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) * 1.12)) rotate(var(--r))}100%{opacity:0;transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) * 1.12)) rotate(var(--r))}}
+@keyframes lmBubBlow{0%{transform:scale(.2);animation-timing-function:cubic-bezier(.25,.7,.35,1)}24%{transform:scale(1);animation-timing-function:linear}57%{transform:scale(1.04)}61%{transform:scale(1.22);opacity:1;animation-timing-function:ease-out}65%,100%{transform:scale(1.4);opacity:0}}
+@keyframes lmBubRing{0%,58%{opacity:0;transform:scale(.95)}61%{opacity:.7;transform:scale(1.08)}70%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes lmBlinkBlue{0%{transform:scaleY(0)}16.90%{transform:scaleY(0)}18.03%{transform:scaleY(1)}18.59%{transform:scaleY(1)}20.14%{transform:scaleY(0)}60.56%{transform:scaleY(0)}61.69%{transform:scaleY(1)}62.25%{transform:scaleY(1)}63.80%{transform:scaleY(0)}65.07%{transform:scaleY(0)}66.20%{transform:scaleY(1)}66.76%{transform:scaleY(1)}68.31%{transform:scaleY(0)}100%{transform:scaleY(0)}}
+@keyframes lmBlinkP1{0%{transform:scaleY(0)}25.00%{transform:scaleY(0)}25.87%{transform:scaleY(1)}26.30%{transform:scaleY(1)}27.50%{transform:scaleY(0)}66.30%{transform:scaleY(0)}67.17%{transform:scaleY(1)}67.61%{transform:scaleY(1)}68.80%{transform:scaleY(0)}69.78%{transform:scaleY(0)}70.65%{transform:scaleY(1)}71.09%{transform:scaleY(1)}72.28%{transform:scaleY(0)}100%{transform:scaleY(0)}}
+@keyframes lmBlinkP2{0%{transform:scaleY(0)}7.61%{transform:scaleY(0)}8.48%{transform:scaleY(1)}8.91%{transform:scaleY(1)}10.11%{transform:scaleY(0)}50.00%{transform:scaleY(0)}50.87%{transform:scaleY(1)}51.30%{transform:scaleY(1)}52.50%{transform:scaleY(0)}100%{transform:scaleY(0)}}
+@keyframes lmBlinkP3{0%{transform:scaleY(0)}36.96%{transform:scaleY(0)}37.83%{transform:scaleY(1)}38.26%{transform:scaleY(1)}39.46%{transform:scaleY(0)}83.70%{transform:scaleY(0)}84.57%{transform:scaleY(1)}85.00%{transform:scaleY(1)}86.20%{transform:scaleY(0)}87.17%{transform:scaleY(0)}88.04%{transform:scaleY(1)}88.48%{transform:scaleY(1)}89.67%{transform:scaleY(0)}100%{transform:scaleY(0)}}
+@keyframes lmBlinkOneA{0%,100%{transform:scaleY(0)}40%{transform:scaleY(1)}70%{transform:scaleY(.15)}}
+@keyframes lmBlinkOneB{0%,100%{transform:scaleY(0)}40%{transform:scaleY(1)}70%{transform:scaleY(.15)}}
+@keyframes lmBlinkTwoA{0%,47%,53%,100%{transform:scaleY(0)}19%,72%{transform:scaleY(1)}33%,86%{transform:scaleY(.15)}}
+@keyframes lmBlinkTwoB{0%,47%,53%,100%{transform:scaleY(0)}19%,72%{transform:scaleY(1)}33%,86%{transform:scaleY(.15)}}</style>
+</head>
+<body>
+<!-- littlemonsters.app — the "Get Little Monsters" page (tracker acc53, designs GL1 · GL3 · GL4-A on the Monster Pass Canvas, 1 Dec 2026). The same file is index.html and 404.html: GitHub Pages shows 404.html for every address without a file, so /join/<code> shows the invite, and /p/… and wrong addresses show the home page. -->
+
+<div class="ph">
+  <div class="ph-brand">Little Monsters</div>
+  <div class="ph-word" aria-hidden="true" data-word></div>
+  <div class="ph-col">
+    <div class="ph-herobox"><div class="ph-hero"><div class="hero-pair"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><span aria-hidden="true" style="position: absolute; inset: 0"><span data-mv style="position: absolute; left: 50.2px; top: 127.7px; width: 52px; height: 52px; margin: -26px 0 0 -26px; --r: -8deg; --dx: -48px; --dy: -26px; opacity: 0; animation: lmBubOut 6.4s linear 0.0s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 6.4s linear 0.0s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 6.4s linear 0.0s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 195.6px; top: 72.7px; width: 40px; height: 40px; margin: -20px 0 0 -20px; --r: -8deg; --dx: -22px; --dy: -74px; opacity: 0; animation: lmBubOut 6.8s linear -1.1s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 6.8s linear -1.1s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 6.8s linear -1.1s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 290.3px; top: 187.2px; width: 36px; height: 36px; margin: -18px 0 0 -18px; --r: -8deg; --dx: 50px; --dy: 6px; opacity: 0; animation: lmBubOut 4.8s linear -2.2s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 4.8s linear -2.2s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 4.8s linear -2.2s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 45.8px; top: 118.9px; width: 44px; height: 44px; margin: -22px 0 0 -22px; --r: 9deg; --dx: -44px; --dy: -104px; opacity: 0; animation: lmBubOut 7.2s linear -3.3s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #e05a52; opacity: 0; animation: lmBubRing 7.2s linear -3.3s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#ea7266,#e05a52); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 7.2s linear -3.3s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg)"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 206.6px; top: 66.1px; width: 34px; height: 34px; margin: -17px 0 0 -17px; --r: -6deg; --dx: 66px; --dy: -62px; opacity: 0; animation: lmBubOut 5.4s linear -4.4s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f2a91e; opacity: 0; animation: lmBubRing 5.4s linear -4.4s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(150deg, #f8d46a, #f2a91e); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(242,169,30,.32); transform: scale(0); animation: lmBubBlow 5.4s linear -4.4s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"></path></svg></span></span><span data-mv style="position: absolute; left: 285.9px; top: 180.6px; width: 50px; height: 50px; margin: -25px 0 0 -25px; --r: -6deg; --dx: 60px; --dy: -104px; opacity: 0; animation: lmBubOut 8.0s linear -5.5s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f2a91e; opacity: 0; animation: lmBubRing 8.0s linear -5.5s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(150deg, #f8d46a, #f2a91e); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(242,169,30,.32); transform: scale(0); animation: lmBubBlow 8.0s linear -5.5s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"></path></svg></span></span></span><img src="/assets/pair.webp" alt="Two monsters standing back to back on their phones" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%"><span aria-hidden="true" style="position: absolute; inset: 0"><span style="position: absolute; left: 89.7px; top: 59.3px; width: 29.8px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #8fd4fc 0%, #57b2f2 55%, #2f80cc 100%); box-shadow: inset 0 -1.6px 0 #173a66, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkBlue 7.1s linear 0s infinite"></span></span><span style="position: absolute; left: 131.1px; top: 68.1px; width: 28.5px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #8fd4fc 0%, #57b2f2 55%, #2f80cc 100%); box-shadow: inset 0 -1.6px 0 #173a66, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkBlue 7.1s linear 0s infinite"></span></span><span style="position: absolute; left: 195.4px; top: 90.6px; width: 32.0px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP1 9.2s linear 0s infinite"></span></span><span style="position: absolute; left: 228.5px; top: 97.2px; width: 30.3px; height: 29.4px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP2 9.2s linear 0s infinite"></span></span><span style="position: absolute; left: 258.9px; top: 106.0px; width: 29.4px; height: 31.2px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP3 9.2s linear 0s infinite"></span></span></span></div></div><div class="hero-look"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><img src="/assets/looking.webp" alt="A monster in a trench coat, searching through binoculars" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%"></div></div><div class="hero-egg"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><div style="position: absolute; inset: 0"><div role="img" aria-label="A baby monster hatching from its egg" style="position: absolute; left: 0; top: 0; width: 359px; height: 490px; transform-origin: 0 0; transform: translate(8px, -54.5px) scale(.956)"><img data-hatchstill class="egg-still" src="/assets/egg.webp" alt="" style="width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%; transform: scale(.9); display: none"><div data-hatchvid class="egg-vid" style="position: absolute; left: -97.1px; top: -42.8px; width: 548.6px; height: 548.6px; display: block"><img class="egg-vid-img" data-src="/assets/egg-hatch.webp" alt="" style="display: block; width: 548.6px; height: 548.6px; max-width: none"></div><span aria-hidden="true" style="position: absolute; left: 131.2px; top: 122.7px; width: 93.3px; height: 80.7px; border-radius: 50%; overflow: hidden"><span data-float style="position: absolute; inset: -2px; background: linear-gradient(180deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 0; transform: scaleY(0); animation: none" class="lid-full"></span><span data-float style="position: absolute; left: -2px; right: -2px; top: -2px; height: 52%; background: linear-gradient(180deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 0; transform: scaleY(0); animation: none" class="lid-split"></span><span data-float style="position: absolute; left: -2px; right: -2px; bottom: -2px; height: 52%; background: linear-gradient(0deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 100%; transform: scaleY(0); animation: none" class="lid-split"></span></span></div></div></div></div></div></div>
+    <div class="ph-text">
+      <div class="nf hidden" data-nf>We couldn’t find that page</div>
+      <h1 class="ph-title"><span class="t1 hidden" data-t1></span><span class="t2" data-t2></span></h1>
+      <div class="ph-line" data-line></div>
+      <div class="ph-card glass hidden" data-card>
+        <div class="lead"><b>Got the app?</b><span>Open <a class="lnk" data-applink href="#">this link</a> again, or type this code</span></div>
+        <div class="coderow"><div class="code" role="group"><span class="g"><span class="c" data-c="0"></span><span class="c" data-c="1"></span><span class="c" data-c="2"></span><span class="c" data-c="3"></span></span><span class="dash" aria-hidden="true"></span><span class="g"><span class="c" data-c="4"></span><span class="c" data-c="5"></span><span class="c" data-c="6"></span><span class="c" data-c="7"></span></span></div><button type="button" class="copy" data-copy aria-label="Copy the code"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#182c4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></div>
+        <div class="copied hidden" data-copied>Copied</div>
+      </div>
+      <div class="ph-info hidden" data-info><b data-infot></b> <span data-infos></span></div>
+    </div>
+    <div class="ph-spacer"></div>
+    <div class="badge hidden" data-badge><a href="https://play.google.com/store/apps/details?id=app.littlemonsters.mobile" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a></div>
+    <div class="foot"><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a><div class="tm" data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</div></div>
+  </div>
+</div>
+<div class="dk">
+  <div class="dk-stage">
+    <div class="dk-word" aria-hidden="true" data-word></div>
+    <div class="dk-hero"><div class="hero-pair"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><span aria-hidden="true" style="position: absolute; inset: 0"><span data-mv style="position: absolute; left: 50.2px; top: 127.7px; width: 52px; height: 52px; margin: -26px 0 0 -26px; --r: -8deg; --dx: -48px; --dy: -26px; opacity: 0; animation: lmBubOut 6.4s linear 0.0s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 6.4s linear 0.0s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 6.4s linear 0.0s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 195.6px; top: 72.7px; width: 40px; height: 40px; margin: -20px 0 0 -20px; --r: -8deg; --dx: -22px; --dy: -74px; opacity: 0; animation: lmBubOut 6.8s linear -1.1s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 6.8s linear -1.1s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 6.8s linear -1.1s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 290.3px; top: 187.2px; width: 36px; height: 36px; margin: -18px 0 0 -18px; --r: -8deg; --dx: 50px; --dy: 6px; opacity: 0; animation: lmBubOut 4.8s linear -2.2s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2bbf9b; opacity: 0; animation: lmBubRing 4.8s linear -2.2s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#3fd3ac,#25b899); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 4.8s linear -2.2s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 45.8px; top: 118.9px; width: 44px; height: 44px; margin: -22px 0 0 -22px; --r: 9deg; --dx: -44px; --dy: -104px; opacity: 0; animation: lmBubOut 7.2s linear -3.3s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #e05a52; opacity: 0; animation: lmBubRing 7.2s linear -3.3s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(160deg,#ea7266,#e05a52); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(24,44,76,.16); transform: scale(0); animation: lmBubBlow 7.2s linear -3.3s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg)"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></span></span><span data-mv style="position: absolute; left: 206.6px; top: 66.1px; width: 34px; height: 34px; margin: -17px 0 0 -17px; --r: -6deg; --dx: 66px; --dy: -62px; opacity: 0; animation: lmBubOut 5.4s linear -4.4s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f2a91e; opacity: 0; animation: lmBubRing 5.4s linear -4.4s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(150deg, #f8d46a, #f2a91e); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(242,169,30,.32); transform: scale(0); animation: lmBubBlow 5.4s linear -4.4s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"></path></svg></span></span><span data-mv style="position: absolute; left: 285.9px; top: 180.6px; width: 50px; height: 50px; margin: -25px 0 0 -25px; --r: -6deg; --dx: 60px; --dy: -104px; opacity: 0; animation: lmBubOut 8.0s linear -5.5s infinite"><span data-mv style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f2a91e; opacity: 0; animation: lmBubRing 8.0s linear -5.5s infinite"></span><span data-mv style="position: absolute; inset: 0; display: flex; border-radius: 50%; background: linear-gradient(150deg, #f8d46a, #f2a91e); align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(242,169,30,.32); transform: scale(0); animation: lmBubBlow 8.0s linear -5.5s infinite"><span style="position: absolute; left: 18%; top: 12%; width: 34%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(-30deg)"></span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"></path></svg></span></span></span><img src="/assets/pair.webp" alt="Two monsters standing back to back on their phones" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%"><span aria-hidden="true" style="position: absolute; inset: 0"><span style="position: absolute; left: 89.7px; top: 59.3px; width: 29.8px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #8fd4fc 0%, #57b2f2 55%, #2f80cc 100%); box-shadow: inset 0 -1.6px 0 #173a66, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkBlue 7.1s linear 0s infinite"></span></span><span style="position: absolute; left: 131.1px; top: 68.1px; width: 28.5px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #8fd4fc 0%, #57b2f2 55%, #2f80cc 100%); box-shadow: inset 0 -1.6px 0 #173a66, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkBlue 7.1s linear 0s infinite"></span></span><span style="position: absolute; left: 195.4px; top: 90.6px; width: 32.0px; height: 27.6px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP1 9.2s linear 0s infinite"></span></span><span style="position: absolute; left: 228.5px; top: 97.2px; width: 30.3px; height: 29.4px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP2 9.2s linear 0s infinite"></span></span><span style="position: absolute; left: 258.9px; top: 106.0px; width: 29.4px; height: 31.2px; border-radius: 50%; overflow: hidden"><span data-mv style="position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: radial-gradient(ellipse 80% 75% at 45% 30%, #fcc2b3 0%, #f59f8b 55%, #d9705f 100%); box-shadow: inset 0 -1.6px 0 #2f2925, inset 0 -3px 4px rgba(0,0,0,.18); animation: lmBlinkP3 9.2s linear 0s infinite"></span></span></span></div></div><div class="hero-look"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><img src="/assets/looking.webp" alt="A monster in a trench coat, searching through binoculars" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%"></div></div><div class="hero-egg"><div class="mon" data-mv style="position: absolute; inset: 0; animation: lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both; transform-origin: 50% 85%"><div style="position: absolute; inset: 0"><div role="img" aria-label="A baby monster hatching from its egg" style="position: absolute; left: 0; top: 0; width: 359px; height: 490px; transform-origin: 0 0; transform: translate(8px, -54.5px) scale(.956)"><img data-hatchstill class="egg-still" src="/assets/egg.webp" alt="" style="width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%; transform: scale(.9); display: none"><div data-hatchvid class="egg-vid" style="position: absolute; left: -97.1px; top: -42.8px; width: 548.6px; height: 548.6px; display: block"><img class="egg-vid-img" data-src="/assets/egg-hatch.webp" alt="" style="display: block; width: 548.6px; height: 548.6px; max-width: none"></div><span aria-hidden="true" style="position: absolute; left: 131.2px; top: 122.7px; width: 93.3px; height: 80.7px; border-radius: 50%; overflow: hidden"><span data-float style="position: absolute; inset: -2px; background: linear-gradient(180deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 0; transform: scaleY(0); animation: none" class="lid-full"></span><span data-float style="position: absolute; left: -2px; right: -2px; top: -2px; height: 52%; background: linear-gradient(180deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 0; transform: scaleY(0); animation: none" class="lid-split"></span><span data-float style="position: absolute; left: -2px; right: -2px; bottom: -2px; height: 52%; background: linear-gradient(0deg, #f8a3bb 0%, #ee8ea7 70%, #d26c88 100%); transform-origin: 50% 100%; transform: scaleY(0); animation: none" class="lid-split"></span></span></div></div></div></div></div>
+    <div class="dk-brand">Little Monsters</div>
+    <div class="dk-col">
+      <div class="nf hidden" data-nf>We couldn’t find that page</div>
+      <h1 class="dk-title"><span class="t1 hidden" data-t1></span><span class="t2" data-t2></span></h1>
+      <div class="dk-line" data-dline></div>
+      <div class="dk-qr glass"><div class="tile"><div class="qr" data-qr></div></div><div class="t"><b data-qrt></b><span data-qrs></span></div></div>
+      <div class="dk-code hidden" data-dcode><span><b>Got the app on your phone?</b> Type this code in it</span><div class="code" role="group"><span class="g"><span class="c" data-c="0"></span><span class="c" data-c="1"></span><span class="c" data-c="2"></span><span class="c" data-c="3"></span></span><span class="dash" aria-hidden="true"></span><span class="g"><span class="c" data-c="4"></span><span class="c" data-c="5"></span><span class="c" data-c="6"></span><span class="c" data-c="7"></span></span></div></div>
+    </div>
+    <div class="dk-foot"><span><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></span><span data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
+  </div>
+</div>
+<script src="/assets/qrcode.js"></script>
+<script>
+(function(){
+var SB='https://zpygdyhmybugukkewarm.supabase.co', KEY='sb_publishable_hyjUNKnptGJbjz-s7YL-eg_OnBCVa-P';
+var PKG='app.littlemonsters.mobile', PLAY='https://play.google.com/store/apps/details?id='+PKG;
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var set=function(s,f){$$(s).forEach(f)};
+var ua=navigator.userAgent||'';
+var iphone=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var android=/Android/i.test(ua);
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var path=location.pathname.replace(/\/+$/,'')||'/';
+// an invite: littlemonsters.app/join/?code=K7M2QX4P (since 2 Dec: a real page, so chats show the link picture)
+// or the older littlemonsters.app/join/K7M2QX4P (shown through the page-not-found file)
+var qm=/[?&]code=([^&#]*)/i.exec(location.search);
+var m=path.match(/^\/join\/([^\/]+)$/i); if(m&&/^index\.html?$/i.test(m[1]))m=null;
+var raw=m?m[1]:(/^\/join(\/index\.html)?$/i.test(path)&&qm?qm[1]:null);
+var code=raw!==null?decodeURIComponent(raw).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8):'';
+var invite=raw!==null;
+var home=!invite;
+var wrong=home&&path!=='/'&&path!=='/index.html'&&!/^\/p\//.test(path);
+var here='https://littlemonsters.app'+(invite?'/join/?code='+code:'/');
+// ---- page
+document.body.classList.add(invite?'m-pair':'m-egg');
+set('[data-word]',function(e){e.textContent=invite?'JOIN':'HELLO'});
+set('[data-nf]',function(e){e.classList.toggle('hidden',!wrong)});
+set('[data-tm]',function(e){e.classList.toggle('hidden',iphone)});
+// phone hero size: the boards' box (359 x 370) at 80% (invite) / 90% (home), 48 px lower, smaller on narrow phones
+function fit(){
+  var k=invite?.8:.9, w=Math.min(window.innerWidth,520)-56, s=Math.min(1,w/359)*k, r=document.documentElement.style;
+  r.setProperty('--hk',s); var drop=window.innerHeight<800?16:48; r.setProperty('--hdrop',drop+'px'); r.setProperty('--hboxh',(Math.round(370*s)+drop)+'px');
+  // computer: the 1280 x 748 design grows with the window (up to 1.6x), left and right spread apart on wide windows (up to 200 px more),
+  // the name and footer stay at the top and bottom edges, the words + monster sit in the middle
+  var vw=window.innerWidth, vh=window.innerHeight, ds=Math.min(1.6,vw/1280,vh/748), W=Math.min(1480,Math.max(1280,vw/ds)), H=vh/ds;
+  r.setProperty('--dks',ds); r.setProperty('--dkw',W+'px'); r.setProperty('--dkh',H+'px');
+  r.setProperty('--dsp',(W-1280)+'px'); r.setProperty('--ddy',Math.max(0,H/2-310)+'px');
+}
+fit(); window.addEventListener('resize',fit);
+// ---- words
+function words(st){ // st: 'wait' | 'open' | 'noname' | 'used' | 'expired' | 'unknown'
+  var good=st==='wait'||st==='open'||st==='noname', named=st==='open'||st==='noname';
+  var t2=named?'invited you!':st==='wait'?'You’re invited!':st==='used'?'This invite was already used':st==='expired'?'This invite ran out':'That invite didn’t work';
+  var more=iphone?'':' You can get the app in the meantime';
+  var line=good?'A baby name app for two. The names you both like become matches':st==='unknown'?'Check the link, or ask for a new one.'+more:'Ask them to send you a new one.'+more;
+  set('[data-t1]',function(e){e.classList.toggle('hidden',!named)});
+  set('[data-t2]',function(e){e.textContent=t2});
+  set('[data-line]',function(e){e.textContent=line});
+  set('[data-dline]',function(e){ if(good){e.innerHTML='A baby name app for two.<br>The names you both like become matches'} else e.textContent=line });
+  document.body.classList.toggle('m-pair',good); document.body.classList.toggle('m-look',!good);
+  set('[data-card]',function(e){e.classList.toggle('hidden',!good||iphone)});
+  set('[data-dcode]',function(e){e.classList.toggle('hidden',!good)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!(good&&iphone))});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
+}
+function homeWords(){
+  set('[data-t2]',function(e){e.textContent='Welcome to Little Monsters'});
+  set('[data-line]',function(e){e.textContent='Turn picking your baby’s name into a game you play together.'});
+  set('[data-dline]',function(e){e.textContent='Turn picking your baby’s name into a game you play together.'});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!iphone)});
+}
+set('[data-infot]',function(e){e.textContent='Not on iPhone yet.'});
+set('[data-infos]',function(e){e.textContent=invite?'Little Monsters is on Android for now. Have an Android phone? Open your invite there':'Little Monsters is on Android for now. The iPhone app comes later'});
+set('[data-qrt]',function(e){e.textContent=invite?'Open your invite on your phone':'Get it on your phone'});
+set('[data-qrs]',function(e){e.textContent='Little Monsters is a phone app for Android. Point your phone’s camera here'});
+// ---- the code
+set('.code .c',function(e){e.textContent=code.charAt(+e.getAttribute('data-c'))||''});
+set('.code',function(e){e.setAttribute('aria-label','Invite code '+code.slice(0,4)+' '+code.slice(4))});
+var appLink=android?'intent://littlemonsters.app/join/'+code+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end':here;
+set('[data-applink]',function(e){e.setAttribute('href',appLink)});
+set('[data-copy]',function(b){b.addEventListener('click',function(){
+  var done=function(){set('[data-copied]',function(c){c.classList.remove('hidden');setTimeout(function(){c.classList.add('hidden')},1600)})};
+  if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,function(){})}
+})});
+// ---- QR with the egg in the middle (as the app's QrCode: level H, a clear square ~19% wide)
+function drawQR(el,value,size){
+  if(typeof qrcode!=='function')return;
+  var q=qrcode(0,'H'); q.addData(value); q.make();
+  var n=q.getModuleCount(), hole=Math.max(5,Math.round(n*.19)|1), lo=(n-hole)/2, hi=lo+hole, d='';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++){ if(!q.isDark(r,c))continue; if(r>=lo&&r<hi&&c>=lo&&c<hi)continue; d+='M'+c+' '+r+'h1v1h-1z'; }
+  var tile=size*hole/n-4;
+  el.style.width=size+'px'; el.style.height=size+'px';
+  el.innerHTML='<svg role="img" aria-label="QR code that opens this page on a phone" width="'+size+'" height="'+size+'" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#182c4c"/></svg>'+
+    '<div class="mid" style="left:'+(size-tile)/2+'px;top:'+(size-tile)/2+'px;width:'+tile+'px;height:'+tile+'px;border-radius:'+(tile*.3)+'px"><img src="/assets/hatchling.webp" alt="" style="width:'+(tile*1.08)+'px;height:'+(tile*1.08)+'px;object-fit:contain"></div>';
+}
+set('[data-qr]',function(e){drawQR(e,here,116)});
+// ---- the egg: the hatch plays once, then the still egg with random blinks (only one picture at a time)
+if(home){
+  var still=$$('.egg-still'), vid=$$('.egg-vid'), vidImg=$$('.egg-vid-img');
+  var showStill=function(){still.forEach(function(e){e.style.display='block'});vid.forEach(function(e){e.style.display='none'})};
+  if(calm){showStill()}else{
+    vidImg.forEach(function(e){e.src=e.getAttribute('data-src')});
+    setTimeout(function(){showStill();blinks()},5600);
+  }
+}
+var nb=0;
+function blinks(){
+  setTimeout(function(){
+    nb++; var x=Math.random(), kind=x<.4?'top':x<.7?'split':'double', ab=nb%2?'A':'B';
+    var full=kind!=='split'?(kind==='double'?'lmBlinkTwo'+ab+' 1.1s':'lmBlinkOne'+ab+' .52s')+' ease-in-out both':'none';
+    var split=kind==='split'?'lmBlinkOne'+ab+' .52s ease-in-out both':'none';
+    set('.lid-full',function(e){e.style.animation=full}); set('.lid-split',function(e){e.style.animation=split});
+    blinks();
+  },3000+Math.random()*4000);
+}
+// ---- invites: who sent it (Supabase invite_peek, no sign-in; the same lookup the app uses)
+if(invite){
+  words('wait');
+  if(code.length!==8){words('unknown')}
+  else fetch(SB+'/rest/v1/rpc/invite_peek',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){
+      if(!j||!j.state)return;
+      if(j.state==='open'){
+        var name=(j.from&&j.from.name||'').trim();
+        set('[data-t1]',function(e){e.textContent=name||'Your partner'});
+        words(name?'open':'noname');
+      } else words(j.state==='used'||j.state==='expired'?j.state:'unknown');
+    }).catch(function(){});
+} else homeWords();
+})();
+</script>
+</body>
+</html>
