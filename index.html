@@ -69,15 +69,15 @@ body.m-pair .hero-pair,body.m-look .hero-look,body.m-egg .hero-egg{display:block
 .dk{display:none}
 @media (min-width:900px) and (min-height:560px){
   .ph{display:none}
-  .dk{display:block;position:relative;min-height:100vh;overflow:hidden}
-  .dk-stage{position:relative;width:1280px;height:748px;left:50%;margin-left:-640px;transform-origin:50% 0;transform:scale(var(--dks,1))}
+  .dk{display:block;position:relative;height:100vh;height:100svh;overflow:hidden}
+  .dk-stage{position:absolute;left:50%;top:50%;width:var(--dkw,1280px);height:var(--dkh,748px);transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--dks,1))}
 }
-.dk-word{position:absolute;z-index:0;left:930px;top:62px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:331px;line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
+.dk-word{position:absolute;z-index:0;left:calc(930px + var(--dsp,0px));top:calc(62px + var(--ddy,0px));transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:331px;line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
 .dk-hero{position:absolute;z-index:1;width:359px;height:370px;transform-origin:0 0}
-body.m-pair .dk-hero,body.m-look .dk-hero{left:721.35px;top:104px;transform:scale(1.1624)}
-body.m-egg .dk-hero{left:717.4px;top:99.5px;transform:scale(1.183)}
+body.m-pair .dk-hero,body.m-look .dk-hero{left:calc(721.35px + var(--dsp,0px));top:calc(104px + var(--ddy,0px));transform:scale(1.1624)}
+body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--ddy,0px));transform:scale(1.183)}
 .dk-brand{position:absolute;z-index:3;left:96px;top:30px;font-family:'Jost',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.dk-col{position:absolute;z-index:3;left:96px;top:104px;width:560px;display:flex;flex-direction:column;align-items:flex-start}
+.dk-col{position:absolute;z-index:3;left:96px;top:calc(104px + var(--ddy,0px));width:560px;display:flex;flex-direction:column;align-items:flex-start}
 .dk-col .nf{margin-bottom:14px}
 .dk-title{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:52px;line-height:1.04;letter-spacing:-.025em;text-wrap:balance;max-width:560px}
 .dk-title .t1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -181,7 +181,11 @@ set('[data-tm]',function(e){e.classList.toggle('hidden',iphone)});
 function fit(){
   var k=invite?.8:.9, w=Math.min(window.innerWidth,520)-56, s=Math.min(1,w/359)*k, r=document.documentElement.style;
   r.setProperty('--hk',s); var drop=window.innerHeight<800?16:48; r.setProperty('--hdrop',drop+'px'); r.setProperty('--hboxh',(Math.round(370*s)+drop)+'px');
-  r.setProperty('--dks',Math.min(1,window.innerWidth/1280));
+  // computer: the 1280 x 748 design grows with the window (up to 1.6x), left and right spread apart on wide windows (up to 200 px more),
+  // the name and footer stay at the top and bottom edges, the words + monster sit in the middle
+  var vw=window.innerWidth, vh=window.innerHeight, ds=Math.min(1.6,vw/1280,vh/748), W=Math.min(1480,Math.max(1280,vw/ds)), H=vh/ds;
+  r.setProperty('--dks',ds); r.setProperty('--dkw',W+'px'); r.setProperty('--dkh',H+'px');
+  r.setProperty('--dsp',(W-1280)+'px'); r.setProperty('--ddy',Math.max(0,H/2-310)+'px');
 }
 fit(); window.addEventListener('resize',fit);
 // ---- words
