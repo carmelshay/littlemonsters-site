@@ -166,12 +166,16 @@ var iphone=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouc
 var android=/Android/i.test(ua);
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var path=location.pathname.replace(/\/+$/,'')||'/';
-var m=path.match(/^\/join\/([^\/]+)$/i);
-var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8):'';
-var invite=!!m;
+// an invite: littlemonsters.app/join/?code=K7M2QX4P (since 2 Dec: a real page, so chats show the link picture)
+// or the older littlemonsters.app/join/K7M2QX4P (shown through the page-not-found file)
+var qm=/[?&]code=([^&#]*)/i.exec(location.search);
+var m=path.match(/^\/join\/([^\/]+)$/i); if(m&&/^index\.html?$/i.test(m[1]))m=null;
+var raw=m?m[1]:(/^\/join(\/index\.html)?$/i.test(path)&&qm?qm[1]:null);
+var code=raw!==null?decodeURIComponent(raw).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8):'';
+var invite=raw!==null;
 var home=!invite;
 var wrong=home&&path!=='/'&&path!=='/index.html'&&!/^\/p\//.test(path);
-var here='https://littlemonsters.app'+(invite?'/join/'+code:'/');
+var here='https://littlemonsters.app'+(invite?'/join/?code='+code:'/');
 // ---- page
 document.body.classList.add(invite?'m-pair':'m-egg');
 set('[data-word]',function(e){e.textContent=invite?'JOIN':'HELLO'});

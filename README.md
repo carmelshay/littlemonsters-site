@@ -26,4 +26,7 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
   - On a computer (900 px wide or more) the page is the GL4-A layout with a QR code of the same address, the egg in the middle like the app's QR.
 - Designs: Monster Pass Canvas, page 6 · Profile, boards GL1 (invite), GL3 (home), GL4-A (computer), GL5 (the link picture).
 - `assets/share.jpg` is the picture chats show next to the link (GL5: the egg monster, HELLO).
-- Edit `index.html` and copy it over `404.html` too.
+- `join/index.html` is the SAME file again (2 Dec 2026, tracker acc58). Invite links are `littlemonsters.app/join/?code=K7M2QX4P`
+  since then: `/join/` is a real page, so WhatsApp and other chats show the link picture. The older `/join/K7M2QX4P` still works
+  (through `404.html`), but GitHub labels it "not found" and chats skip the picture for it.
+- Edit `index.html` and copy it over `404.html` AND `join/index.html`.
