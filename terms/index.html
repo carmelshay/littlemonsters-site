@@ -87,16 +87,17 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
   .wrap{padding:0 40px}
   .top{height:76px}
   .brand{font-size:22px}
-  .hero{min-height:0;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .hero{min-height:340px;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
   .word{left:auto;right:-30px;top:20px;transform:none;font-size:260px;animation-name:lmWordInDk}
-  .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:280px;justify-self:center}
+  .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:300px;justify-self:center}
   .head{grid-column:1;grid-row:1;align-self:start;text-align:left;padding:15px 0 46px}
-  h1{font-size:60px}
+  h1{font-size:76px;line-height:1}
+  h1 .br{display:block}
   .date{font-size:15px}
-  .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:20px}
+  .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:34px}
   .short{grid-column:2;grid-row:1;margin:0 0 22px;max-width:none}
   .main{grid-column:2;grid-row:2;margin:0;max-width:none}
-  .toc{grid-column:1;grid-row:1/span 2;position:sticky;top:20px;align-self:start;margin:var(--toc-up,-130px) 0 0}
+  .toc{grid-column:1;grid-row:1/span 2;position:sticky;top:20px;align-self:start;margin:0}
   .toc details{background:transparent}
   .toc summary{pointer-events:none;padding:0 8px;height:auto;margin-bottom:8px;font-family:'Jost',sans-serif;font-size:18px;font-weight:700}
   .toc summary svg{display:none}
@@ -122,7 +123,7 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
     <div class="word" aria-hidden="true">TERMS</div>
     <div class="mon"><img src="/assets/monster-terms.webp" alt="A monster in a waistcoat holding balanced scales on his horns" width="1024" height="1024"></div>
     <div class="head">
-      <h1>Terms of use</h1>
+      <h1>Terms<span class="br"></span> of use</h1>
       <p class="date">Last updated 3 December 2026</p>
     </div>
   </div>
