@@ -148,7 +148,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
         <div class="copied hidden" data-copied>Copied</div>
       </div>
       <div class="ph-card scard glass hidden" data-scard>
-        <a class="obtn" data-sopen href="#">Open the app</a>
+        <a class="obtn" data-sopen href="#">Open code in app</a>
         <div class="sor" data-sor>&ndash; or &ndash;</div>
         <div class="coderow"><div class="spill" data-spill></div><button type="button" class="copy" data-scopy aria-label="Copy the code"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#182c4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></div>
         <div class="copied hidden" data-scopied>Copied</div>
@@ -249,7 +249,7 @@ function homeWords(){
 function signinWords(){ // the code page (acc60)
   var ok=!!scode;
   set('[data-t2]',function(e){e.textContent=ok?'Here’s your code':'This link has no code'});
-  var line=ok?'Tap Open the app, or type the code in it':'Copy the code from the email and type it in the app';
+  var line=ok?'Tap Open code in app, or copy the code':'Copy the code from the email and type it in the app';
   set('[data-line]',function(e){e.textContent=line});
   set('[data-dline]',function(e){e.textContent=line});
   set('[data-scard],[data-slife]',function(e){e.classList.toggle('hidden',!ok)});
