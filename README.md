@@ -35,3 +35,13 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
   since then: `/join/` is a real page, so WhatsApp and other chats show the link picture. The older `/join/K7M2QX4P` still works
   (through `404.html`), but GitHub labels it "not found" and chats skip the picture for it.
 - Edit `index.html` and copy it over `404.html` AND `join/index.html`.
+
+## The sign-in code page (3 Dec 2026, tracker acc60)
+- `code/index.html` is the SAME file again (so index.html = 404.html = join/index.html = code/index.html — copy over all four).
+- `littlemonsters.app/code/?c=482913` is where the code email's "Open code in app" button goes. With the app installed
+  (and `app.json` claiming `/code/`, from the next BUILD) the app opens instead. This page is for everyone else: CODE behind
+  the still egg, "Here's your code", the code in the email's mint pill with Copy, "Works once, for 10 minutes", and
+  "Open the app" (Android: straight into the app, no app = Google Play). Computer: a QR of the same link + the code.
+  No code in the link: the looking monster, "This link has no code".
+- It NEVER sends the code anywhere (no Supabase call): email scanners open every link, and only the app may check a code.
+  It also adds `noindex` so search engines skip it.

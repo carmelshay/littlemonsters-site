@@ -68,6 +68,17 @@ body.m-pair .hero-pair,body.m-look .hero-look,body.m-egg .hero-egg{display:block
 .dk-foot [data-tm]{font-size:9.5px;opacity:.6}
 .dk-badge{margin-top:24px}
 .dk-badge img{height:48px;width:auto;display:block}
+/* the sign-in code page (tracker acc60): the code in the email's mint pill, and the email's green button */
+.spill{padding:8px 16px 8px 22px;border-radius:16px;background:#f2fbf8;border:2.5px solid #2bbf9b;font-family:'Poppins',sans-serif;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:.3em;color:#182c4c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slife{margin-top:14px;font-size:13px;font-weight:500;color:#4a5d7e}
+.ph-card.scard{padding:24px 16px 24px;gap:12px}
+.ph-card.scard .obtn{margin-top:0}
+.sor{font-size:13px;font-weight:500;color:#5c7396;margin:-2px 0}
+.obtn{align-self:stretch;margin-top:4px;display:flex;align-items:center;justify-content:center;height:54px;border-radius:27px;background:#2bbf9b linear-gradient(135deg,#4edcae,#2bbf9b);color:#fff;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 10px 22px rgba(43,191,155,.28)}
+.dk-scode{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.dk-scode>span{font-size:14px;font-weight:500;color:#4a5d7e}
+.dk-scode>span b{color:#182c4c}
+.dk-scode .spill{font-size:34px}
 /* ---------- computer ---------- */
 .dk{display:none}
 @media (min-width:900px) and (min-height:560px){
@@ -119,6 +130,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
 @keyframes lmBlinkTwoB{0%,47%,53%,100%{transform:scaleY(0)}19%,72%{transform:scaleY(1)}33%,86%{transform:scaleY(.15)}}</style>
 </head>
 <body>
+<!-- 3 Dec 2026 (tracker acc60): also the sign-in code page, /code/?c=482913 (a copy of this file is code/index.html) — shows the code, never uses it. -->
 <!-- littlemonsters.app — the "Get Little Monsters" page (tracker acc53, designs GL1 · GL3 · GL4-A on the Monster Pass Canvas, 1 Dec 2026). The same file is index.html and 404.html: GitHub Pages shows 404.html for every address without a file, so /join/<code> shows the invite, and /p/… and wrong addresses show the home page. -->
 
 <div class="ph">
@@ -135,6 +147,13 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
         <div class="coderow"><div class="code" role="group"><span class="g"><span class="c" data-c="0"></span><span class="c" data-c="1"></span><span class="c" data-c="2"></span><span class="c" data-c="3"></span></span><span class="dash" aria-hidden="true"></span><span class="g"><span class="c" data-c="4"></span><span class="c" data-c="5"></span><span class="c" data-c="6"></span><span class="c" data-c="7"></span></span></div><button type="button" class="copy" data-copy aria-label="Copy the code"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#182c4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></div>
         <div class="copied hidden" data-copied>Copied</div>
       </div>
+      <div class="ph-card scard glass hidden" data-scard>
+        <a class="obtn" data-sopen href="#">Open the app</a>
+        <div class="sor" data-sor>&ndash; or &ndash;</div>
+        <div class="coderow"><div class="spill" data-spill></div><button type="button" class="copy" data-scopy aria-label="Copy the code"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#182c4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></div>
+        <div class="copied hidden" data-scopied>Copied</div>
+      </div>
+      <div class="slife hidden" data-slife>Works once, for 10 minutes</div>
       <div class="ph-info hidden" data-info><b data-infot></b> <span data-infos></span></div>
     </div>
     <div class="ph-spacer"></div>
@@ -153,6 +172,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
       <div class="dk-line" data-dline></div>
       <div class="dk-qr glass"><div class="tile"><div class="qr" data-qr></div></div><div class="t"><b data-qrt></b><span data-qrs></span></div></div>
       <div class="dk-code hidden" data-dcode><span><b>Got the app on your phone?</b> Type this code in it</span><div class="code" role="group"><span class="g"><span class="c" data-c="0"></span><span class="c" data-c="1"></span><span class="c" data-c="2"></span><span class="c" data-c="3"></span></span><span class="dash" aria-hidden="true"></span><span class="g"><span class="c" data-c="4"></span><span class="c" data-c="5"></span><span class="c" data-c="6"></span><span class="c" data-c="7"></span></span></div></div>
+      <div class="dk-scode hidden" data-dscode><span><b>Or type it in the app</b></span><div class="spill" data-spill></div></div>
       <div class="dk-badge hidden" data-badge><a href="https://play.google.com/store/apps/details?id=app.littlemonsters.mobile" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a></div>
     </div>
     <div class="dk-foot"><span><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></span><span data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
@@ -177,17 +197,24 @@ var m=path.match(/^\/join\/([^\/]+)$/i); if(m&&/^index\.html?$/i.test(m[1]))m=nu
 var raw=m?m[1]:(/^\/join(\/index\.html)?$/i.test(path)&&qm?qm[1]:null);
 var code=raw!==null?decodeURIComponent(raw).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8):'';
 var invite=raw!==null;
-var home=!invite;
+// a sign-in code from the code email's "Open code in app" button (3 Dec 2026, tracker acc60): littlemonsters.app/code/?c=482913
+// (also /code/482913). With the app installed the link opens the app; this page is for everyone else, and it only SHOWS
+// the code: it never sends it anywhere (email scanners open every link, and only the app may ever check a code).
+var signin=!invite&&/^\/code(\/|$)/i.test(path);
+var sm=signin?(/^\/code\/(\d{6})$/.exec(path)||(/^\/code(\/index\.html)?$/i.test(path)?/[?&]c=(\d{6})(?!\d)/.exec(location.search):null)):null;
+var scode=sm?sm[1]:'';
+if(signin){var nr=document.createElement('meta');nr.name='robots';nr.content='noindex';document.head.appendChild(nr)}
+var home=!invite&&!signin;
 var wrong=home&&path!=='/'&&path!=='/index.html'&&!/^\/p\//.test(path);
-var here='https://littlemonsters.app'+(invite?'/join/?code='+code:'/');
+var here='https://littlemonsters.app'+(invite?'/join/?code='+code:signin&&scode?'/code/?c='+scode:'/');
 // ---- page
-document.body.classList.add(invite?'m-pair':'m-egg');
-set('[data-word]',function(e){e.textContent=invite?'JOIN':'HELLO'});
+document.body.classList.add(invite?'m-pair':signin&&!scode?'m-look':'m-egg');
+set('[data-word]',function(e){e.textContent=invite?'JOIN':signin?'CODE':'HELLO'});
 set('[data-nf]',function(e){e.classList.toggle('hidden',!wrong)});
 set('[data-tm]',function(e){e.classList.toggle('hidden',iphone)});
 // phone hero size: the boards' box (359 x 370) at 80% (invite) / 90% (home), 48 px lower, smaller on narrow phones
 function fit(){
-  var k=invite?.8:.9, w=Math.min(window.innerWidth,520)-56, s=Math.min(1,w/359)*k, r=document.documentElement.style;
+  var k=invite||signin?.8:.9, w=Math.min(window.innerWidth,520)-56, s=Math.min(1,w/359)*k, r=document.documentElement.style;
   r.setProperty('--hk',s); var drop=window.innerHeight<800?16:48; r.setProperty('--hdrop',drop+'px'); r.setProperty('--hboxh',(Math.round(370*s)+drop)+'px');
   // computer: the 1280 x 748 design grows with the window (up to 1.6x), left and right spread apart on wide windows (up to 200 px more),
   // the name and footer stay at the top and bottom edges, the words + monster sit in the middle
@@ -219,15 +246,35 @@ function homeWords(){
   set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
   set('[data-info]',function(e){e.classList.toggle('hidden',!iphone)});
 }
+function signinWords(){ // the code page (acc60)
+  var ok=!!scode;
+  set('[data-t2]',function(e){e.textContent=ok?'Here’s your code':'This link has no code'});
+  var line=ok?'Tap Open the app, or type the code in it':'Copy the code from the email and type it in the app';
+  set('[data-line]',function(e){e.textContent=line});
+  set('[data-dline]',function(e){e.textContent=line});
+  set('[data-scard],[data-slife]',function(e){e.classList.toggle('hidden',!ok)});
+  set('[data-dscode]',function(e){e.classList.toggle('hidden',!ok)});
+  set('.dk-qr',function(e){e.classList.toggle('hidden',!ok)});
+  set('[data-sopen],[data-sor]',function(e){e.classList.toggle('hidden',iphone)});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!iphone)});
+}
 set('[data-infot]',function(e){e.textContent='Not on iPhone yet.'});
-set('[data-infos]',function(e){e.textContent=invite?'Little Monsters is on Android for now. Have an Android phone? Open your invite there':'Little Monsters is on Android for now. The iPhone app comes later'});
-set('[data-qrt]',function(e){e.textContent=invite?'Open your invite on your phone':'Get it on your phone'});
-set('[data-qrs]',function(e){e.textContent='Little Monsters is a phone app for Android. Point your phone’s camera here'});
+set('[data-infos]',function(e){e.textContent=signin?'Little Monsters is on Android for now. Type this code in the app on your Android phone':invite?'Little Monsters is on Android for now. Have an Android phone? Open your invite there':'Little Monsters is on Android for now. The iPhone app comes later'});
+set('[data-qrt]',function(e){e.textContent=signin?'Signing in on your phone?':invite?'Open your invite on your phone':'Get it on your phone'});
+set('[data-qrs]',function(e){e.textContent=signin?'Point your phone’s camera here. Little Monsters opens with your code':'Little Monsters is a phone app for Android. Point your phone’s camera here'});
 // ---- the code
 set('.code .c',function(e){e.textContent=code.charAt(+e.getAttribute('data-c'))||''});
 set('.code',function(e){e.setAttribute('aria-label','Invite code '+code.slice(0,4)+' '+code.slice(4))});
 var appLink=android?'intent://littlemonsters.app/join/'+code+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end':here;
 set('[data-applink]',function(e){e.setAttribute('href',appLink)});
+// the code page: the code, its Copy button and "Open the app" (Android: straight into the app; no app = Google Play)
+set('[data-spill]',function(e){e.textContent=scode;e.setAttribute('aria-label','Sign-in code '+scode.split('').join(' '))});
+set('[data-sopen]',function(e){e.setAttribute('href',android?'intent://littlemonsters.app/code/?c='+scode+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end':PLAY)});
+set('[data-scopy]',function(b){b.addEventListener('click',function(){
+  var done=function(){set('[data-scopied]',function(c){c.classList.remove('hidden');setTimeout(function(){c.classList.add('hidden')},1600)})};
+  if(navigator.clipboard){navigator.clipboard.writeText(scode).then(done,function(){})}
+})});
 set('[data-copy]',function(b){b.addEventListener('click',function(){
   var done=function(){set('[data-copied]',function(c){c.classList.remove('hidden');setTimeout(function(){c.classList.add('hidden')},1600)})};
   if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,function(){})}
@@ -253,6 +300,11 @@ if(home){
     setTimeout(function(){showStill();blinks()},5600);
   }
 }
+// the code page: the still egg with its blinks (no hatch: the page is about the code)
+if(signin&&scode){
+  $$('.egg-still').forEach(function(e){e.style.display='block'}); $$('.egg-vid').forEach(function(e){e.style.display='none'});
+  if(!calm)setTimeout(blinks,0);
+}
 var nb=0;
 function blinks(){
   setTimeout(function(){
@@ -277,7 +329,8 @@ if(invite){
         words(name?'open':'noname');
       } else words(j.state==='used'||j.state==='expired'?j.state:'unknown');
     }).catch(function(){});
-} else homeWords();
+} else if(signin) signinWords();
+else homeWords();
 })();
 </script>
 </body>
