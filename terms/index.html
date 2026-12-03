@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of use · Little Monsters</title>
+<meta name="description" content="The rules for using Little Monsters, in plain words.">
+<meta name="theme-color" content="#D5F2E5">
+<link rel="canonical" href="https://littlemonsters.app/terms/">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Terms of use · Little Monsters">
+<meta property="og:description" content="The rules for using Little Monsters, in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlemonsters.app/terms/">
+<meta property="og:image" content="https://littlemonsters.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Jost:wght@700;800&family=Anton&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#D5F2E5;--word:#AEE6CE;--ink:#182c4c;--soft:#4a5d7e;--mint:#2bbf9b;--deep:#1c6e58}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(24,44,76,.35)}
+a:hover{text-decoration-color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Jost',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:22px;background:rgba(255,255,255,.55)}
+.tabs a{height:34px;padding:0 14px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
+.tabs a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(24,44,76,.08)}
+/* hero */
+.hero{position:relative;margin:0 -20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:min(36vw,168px);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
+.mon{position:relative;z-index:1;width:190px;animation:lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both;transform-origin:50% 85%}
+.mon img{display:block;width:100%;height:auto}
+.head{position:relative;z-index:2;text-align:center;padding:14px 24px 0}
+h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-height:1.04;letter-spacing:-.025em}
+.date{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft)}
+/* in short */
+.short{margin:26px auto 0;max-width:720px;padding:18px 18px 8px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.06)}
+.short h2{margin:0 0 6px 2px;font-family:'Jost',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.short ul{list-style:none;margin:0;padding:0}
+.short li{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(24,44,76,.07)}
+.short li:first-child{border-top:0}
+.tick{font-style:normal;flex-shrink:0;width:28px;height:28px;border-radius:14px;background:linear-gradient(160deg,#3fd3ac,#25b899);display:flex;align-items:center;justify-content:center;margin-top:1px;box-shadow:0 4px 10px rgba(37,184,153,.25)}
+.short li div b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.short li div span{display:block;margin-top:2px;font-size:14px;font-weight:500;line-height:1.5;color:var(--soft)}
+/* body */
+.main{display:block;margin:0 auto;max-width:720px}
+.toc{margin:16px auto 14px;max-width:720px}
+.toc details{border-radius:20px;background:rgba(255,255,255,.55)}
+.toc summary{list-style:none;cursor:pointer;height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:600}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary svg{transition:transform .2s}
+.toc details[open] summary svg{transform:rotate(180deg)}
+.toc ol{list-style:none;margin:0;padding:0 10px 10px;counter-reset:t}
+.toc li{counter-increment:t}
+.toc li a{display:flex;gap:10px;padding:8px;border-radius:12px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;line-height:1.35}
+.toc li a::before{content:counter(t);flex-shrink:0;width:22px;font-weight:600;color:var(--deep);text-align:right}
+.toc li a:hover,.toc li a.on{background:rgba(255,255,255,.8);color:var(--ink)}
+.sheet{border-radius:30px;background:#fff;padding:6px 22px 18px;box-shadow:0 14px 34px rgba(24,44,76,.06);counter-reset:s}
+section{padding:22px 0 8px;border-top:1px solid rgba(24,44,76,.08);counter-increment:s}
+section:first-child{border-top:0}
+section h2{margin:0 0 10px;display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+section h2::before{content:counter(s);flex-shrink:0;width:32px;height:32px;border-radius:11px;background:var(--bg);color:var(--deep);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600}
+section h3{margin:18px 0 6px;font-size:15.5px;font-weight:600}
+section p,section li{font-size:15.5px;font-weight:400;line-height:1.65;color:#2e4466}
+section p{margin:0 0 12px}
+section b{font-weight:600;color:var(--ink)}
+section a{overflow-wrap:anywhere}
+section ul{margin:0 0 12px;padding:0;list-style:none}
+section li{position:relative;padding-left:20px;margin:0 0 6px}
+section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;height:7px;border-radius:4px;background:var(--mint)}
+.foot{margin:26px 0 0;padding:0 0 30px;text-align:center;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.9}
+.foot a{color:var(--soft)}
+.foot .links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px}
+.top-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+/* computer */
+@media (min-width:980px){
+  .wrap{padding:0 40px}
+  .top{height:76px}
+  .brand{font-size:22px}
+  .hero{min-height:340px;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .word{left:auto;right:-30px;top:20px;transform:none;font-size:260px;animation-name:lmWordInDk}
+  .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:300px;justify-self:center}
+  .head{grid-column:1;grid-row:1;text-align:left;padding:0 0 46px}
+  h1{font-size:60px}
+  .date{font-size:15px}
+  .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:34px}
+  .short{grid-column:2;grid-row:1;margin:0 0 22px;max-width:none}
+  .main{grid-column:2;grid-row:2;margin:0;max-width:none}
+  .toc{grid-column:1;grid-row:1/span 2;position:sticky;top:20px;align-self:start;margin:0}
+  .toc details{background:transparent}
+  .toc summary{pointer-events:none;padding:0 8px;height:auto;margin-bottom:8px;font-family:'Jost',sans-serif;font-size:18px;font-weight:700}
+  .toc summary svg{display:none}
+  .toc ol{padding:0}
+  .sheet{padding:10px 40px 26px}
+  section{padding:28px 0 10px}
+}
+@media (prefers-reduced-motion: reduce){.word,.mon{animation:none!important}html{scroll-behavior:auto}}
+@keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes lmWordInDk{0%{opacity:0;transform:translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:none}}
+@keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+@media print{.top .tabs,.toc,.mon,.word{display:none}body,html{background:#fff}.sheet,.short{box-shadow:none;border:0}.hero{height:auto;min-height:0}}
+</style>
+</head>
+<body>
+<!-- littlemonsters.app/terms/ — made by make_legal.py from content.py (tracker rel3, 3 Dec 2026). Edit the words in content.py and run it again. -->
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Little Monsters</a>
+    <nav class="tabs" aria-label="Legal pages"><a href="/privacy/">Privacy</a><a href="/terms/" aria-current="page">Terms</a></nav>
+  </header>
+  <div class="hero">
+    <div class="word" aria-hidden="true">TERMS</div>
+    <div class="mon"><img src="/assets/pair.webp" alt="Two monsters side by side, looking at their phones" width="727" height="840"></div>
+    <div class="head">
+      <h1>Terms of use</h1>
+      <p class="date">Last updated 3 December 2026</p>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="short"><h2>In short</h2><ul><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Little Monsters helps you name your baby</b><span>Swipe names, match with your partner, ask family and friends.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Be kind</b><span>Invite only people who want to join, and keep names, photos and comments friendly.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Free to use, Monster Pass costs money</b><span>It's paid through Google Play, and you can cancel the monthly plan any time.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Name facts are for fun</b><span>We work hard to get them right, but check before you decide.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Leave whenever you like</b><span>Delete your account any time.</span></div></li></ul></div>
+    <aside class="toc"><details><summary>Contents <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#182c4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><a href="#these">These terms</a></li><li><a href="#who">Who can use Little Monsters</a></li><li><a href="#app">The app</a></li><li><a href="#pass">Monster Pass</a></li><li><a href="#yours">What you add</a></li><li><a href="#people">Partners, invites and polls</a></li><li><a href="#kind">Be kind: things you can&#x27;t do</a></li><li><a href="#facts">Names, meanings and pictures</a></li><li><a href="#ours">What&#x27;s ours</a></li><li><a href="#ads">Ads</a></li><li><a href="#ending">Leaving, and ending</a></li><li><a href="#asis">No promises</a></li><li><a href="#liability">Our responsibility</a></li><li><a href="#law">Your rights under the law</a></li><li><a href="#google">Google Play</a></li><li><a href="#changes">Changes to these terms</a></li><li><a href="#contact">Contact</a></li></ol></details></aside>
+    <main class="main"><div class="sheet"><section id="these"><h2>These terms</h2><p>These terms are an agreement between you and <b>Shay Carmel</b>, who makes Little Monsters (“we”, “us”). They cover the Little Monsters app and this website. By using Little Monsters, you agree to them.</p>
+<p>Our <a href="/privacy/">Privacy policy</a> explains what happens to your information.</p></section><section id="who"><h2>Who can use Little Monsters</h2><ul>
+<li>You must be <b>16 or older</b>.</li>
+<li>One account per person. Use your own email or Google account, and keep it safe: what happens in your account is your responsibility.</li>
+</ul></section><section id="app"><h2>The app</h2><ul>
+<li>Little Monsters is free to use. The free plan has a daily number of swipes and shows ads.</li>
+<li>We keep improving the app, so features may change, move or end.</li>
+</ul></section><section id="pass"><h2>Monster Pass</h2><p>Monster Pass unlocks more of the app, like unlimited swipes, every filter, super likes and no ads.</p>
+<ul>
+<li><b>Monthly</b> renews every month until you cancel. Cancel any time in Google Play (Payments &amp; subscriptions). You keep Monster Pass until the end of the month you paid for.</li>
+<li><b>Lifetime</b> is one payment, with no subscription. It lasts as long as Little Monsters is offered.</li>
+<li>The price is shown in Google Play, in your currency, before you buy.</li>
+<li><b>Payments and refunds go through Google Play</b>, under Google Play's terms and refund policy. This doesn't take away any refund rights the law gives you.</li>
+<li><b>One purchase, both partners</b>: your connected partner gets Monster Pass free while you're connected. The rules for changing partners are shown in the app.</li>
+<li>Anything we give free (for example during a test) can end. We'll tell you in the app first.</li>
+</ul></section><section id="yours"><h2>What you add</h2><p>Your names, lists, profile, photo, polls and comments stay yours.</p>
+<p>You let us store them and show them to the people you choose, only so the app can work. This permission ends when you delete them or your account.</p>
+<p>Only upload photos you have the right to use.</p></section><section id="people"><h2>Partners, invites and polls</h2><ul>
+<li>Invite only people you know, who would want to join.</li>
+<li>When you connect with someone, they see what our <a href="/privacy/#see">Privacy policy</a> describes.</li>
+<li>You can disconnect from a partner or remove people. What happens to shared matches and Monster Pass is shown in the app before you confirm.</li>
+</ul></section><section id="kind"><h2>Be kind: things you can&#x27;t do</h2><ul>
+<li>Break the law, or help anyone else break it.</li>
+<li>Bully, threaten or harass anyone, or post hateful, sexual or violent names, photos or comments.</li>
+<li>Pretend to be someone else, or send spam.</li>
+<li>Hack, overload or break the app, or get around its limits or Monster Pass.</li>
+<li>Copy the app, its names data or its monster pictures, or collect them with bots or scripts.</li>
+</ul>
+<p>If you do, we may remove what you posted, or suspend or close your account.</p></section><section id="facts"><h2>Names, meanings and pictures</h2><ul>
+<li>Name meanings, origins, statistics and famous namesakes come from public sources, such as official birth statistics, Wikipedia and Wikimedia Commons, and TMDB.</li>
+<li>They can contain mistakes. They're there to inspire you, not as advice. Please check anything important before you decide.</li>
+<li>Showing a famous person doesn't mean they're connected to Little Monsters or approve of it.</li>
+<li>This product uses the TMDB API but is not endorsed or certified by TMDB. Other names and trademarks belong to their owners.</li>
+</ul></section><section id="ours"><h2>What&#x27;s ours</h2><p>The app, its design, its monsters and its names data belong to us. We give you a personal permission to use the app on your own devices. You can't sell it, copy it or share it as your own.</p></section><section id="ads"><h2>Ads</h2><p>On the free plan we show ads from other companies. We don't control their content, and buying from them is between you and them.</p></section><section id="ending"><h2>Leaving, and ending</h2><ul>
+<li>You can stop using Little Monsters and delete your account any time.</li>
+<li>We may suspend or close accounts that break these terms.</li>
+<li>If we ever stop offering Little Monsters, we'll tell you in the app in good time where we can.</li>
+</ul></section><section id="asis"><h2>No promises</h2><p>We work hard to keep Little Monsters working and correct. But as far as the law allows, the app is provided “as is”, without promises that it will always be available, free of mistakes, or right for you.</p></section><section id="liability"><h2>Our responsibility</h2><p>As far as the law allows, we're not responsible for indirect losses, such as lost data, lost time or disappointment with a name. Our total responsibility to you is limited to what you paid us in the 12 months before the problem, or 50 US dollars, whichever is more.</p>
+<p>Nothing in these terms limits responsibility the law doesn't let us limit.</p></section><section id="law"><h2>Your rights under the law</h2><p>These terms don't take away any rights you have under the consumer laws of the country where you live. If any part of them can't be enforced, the rest still applies.</p>
+<p>If something goes wrong, please write to us first: most problems can be fixed with one email.</p></section><section id="google"><h2>Google Play</h2><p>Google isn't a party to these terms. Downloading the app and paying for Monster Pass are also covered by Google Play's own terms.</p></section><section id="changes"><h2>Changes to these terms</h2><p>When we change these terms, we'll update the date at the top. If a change matters, we'll tell you in the app before it applies. If you keep using Little Monsters after that, the new terms apply.</p></section><section id="contact"><h2>Contact</h2><p>Shay Carmel, Little Monsters<br><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></p></section></div></main>
+  </div>
+  <footer class="foot">
+    <div class="links"><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a><a href="/privacy/">Privacy policy</a><a href="/">Get Little Monsters</a></div>
+    <a class="top-link" href="#">Back to top ↑</a>
+  </footer>
+</div>
+<script>
+// highlight the section you're reading in the contents list (computer)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc li a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function on(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',on,{passive:true});on();
+  // on a phone, close the contents after a tap
+  links.forEach(function(a){a.addEventListener('click',function(){
+    if(window.innerWidth<980){var d=document.querySelector('.toc details');if(d)d.open=false}
+  })});
+  if(window.innerWidth>=980){var d=document.querySelector('.toc details');if(d)d.open=true}
+})();
+</script>
+</body>
+</html>

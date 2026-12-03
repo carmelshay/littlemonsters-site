@@ -11,7 +11,12 @@ What's here is everything the littlemonsters.app website serves. Started 1 Dec 2
 - `.nojekyll` — empty on purpose: without it GitHub Pages hides folders that start with a dot (like `.well-known`).
 - `CNAME` — tells GitHub Pages the site's address is littlemonsters.app.
 
-Later pages (privacy, terms, delete account, home page for Google's sign-in screen) go in this folder too.
+Later pages (delete account, home page for Google's sign-in screen) go in this folder too.
+
+## Privacy policy and Terms (3 Dec 2026, tracker rel3)
+- `privacy/index.html` → littlemonsters.app/privacy/ · `terms/index.html` → littlemonsters.app/terms/.
+- Made by `../docs/website-legal/make_legal.py` from the words in `../docs/website-legal/content.py` (kept outside this folder so they aren't published). Edit content.py, then run `python3 docs/website-legal/make_legal.py website` from the app folder.
+- The Get page footer (index.html = 404.html = join/index.html) links to both.
 
 ## Where the live site comes from
 The live site is the public GitHub repo **carmelshay/littlemonsters-site** (GitHub Pages, branch `main`, root folder),

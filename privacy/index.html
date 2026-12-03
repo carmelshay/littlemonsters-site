@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy · Little Monsters</title>
+<meta name="description" content="How Little Monsters handles your information, in plain words.">
+<meta name="theme-color" content="#D5F2E5">
+<link rel="canonical" href="https://littlemonsters.app/privacy/">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Privacy policy · Little Monsters">
+<meta property="og:description" content="How Little Monsters handles your information, in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlemonsters.app/privacy/">
+<meta property="og:image" content="https://littlemonsters.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Jost:wght@700;800&family=Anton&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#D5F2E5;--word:#AEE6CE;--ink:#182c4c;--soft:#4a5d7e;--mint:#2bbf9b;--deep:#1c6e58}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(24,44,76,.35)}
+a:hover{text-decoration-color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Jost',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:22px;background:rgba(255,255,255,.55)}
+.tabs a{height:34px;padding:0 14px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
+.tabs a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(24,44,76,.08)}
+/* hero */
+.hero{position:relative;margin:0 -20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:min(36vw,168px);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
+.mon{position:relative;z-index:1;width:190px;animation:lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both;transform-origin:50% 85%}
+.mon img{display:block;width:100%;height:auto}
+.head{position:relative;z-index:2;text-align:center;padding:14px 24px 0}
+h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-height:1.04;letter-spacing:-.025em}
+.date{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft)}
+/* in short */
+.short{margin:26px auto 0;max-width:720px;padding:18px 18px 8px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.06)}
+.short h2{margin:0 0 6px 2px;font-family:'Jost',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.short ul{list-style:none;margin:0;padding:0}
+.short li{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(24,44,76,.07)}
+.short li:first-child{border-top:0}
+.tick{font-style:normal;flex-shrink:0;width:28px;height:28px;border-radius:14px;background:linear-gradient(160deg,#3fd3ac,#25b899);display:flex;align-items:center;justify-content:center;margin-top:1px;box-shadow:0 4px 10px rgba(37,184,153,.25)}
+.short li div b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.short li div span{display:block;margin-top:2px;font-size:14px;font-weight:500;line-height:1.5;color:var(--soft)}
+/* body */
+.main{display:block;margin:0 auto;max-width:720px}
+.toc{margin:16px auto 14px;max-width:720px}
+.toc details{border-radius:20px;background:rgba(255,255,255,.55)}
+.toc summary{list-style:none;cursor:pointer;height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:600}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary svg{transition:transform .2s}
+.toc details[open] summary svg{transform:rotate(180deg)}
+.toc ol{list-style:none;margin:0;padding:0 10px 10px;counter-reset:t}
+.toc li{counter-increment:t}
+.toc li a{display:flex;gap:10px;padding:8px;border-radius:12px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;line-height:1.35}
+.toc li a::before{content:counter(t);flex-shrink:0;width:22px;font-weight:600;color:var(--deep);text-align:right}
+.toc li a:hover,.toc li a.on{background:rgba(255,255,255,.8);color:var(--ink)}
+.sheet{border-radius:30px;background:#fff;padding:6px 22px 18px;box-shadow:0 14px 34px rgba(24,44,76,.06);counter-reset:s}
+section{padding:22px 0 8px;border-top:1px solid rgba(24,44,76,.08);counter-increment:s}
+section:first-child{border-top:0}
+section h2{margin:0 0 10px;display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+section h2::before{content:counter(s);flex-shrink:0;width:32px;height:32px;border-radius:11px;background:var(--bg);color:var(--deep);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600}
+section h3{margin:18px 0 6px;font-size:15.5px;font-weight:600}
+section p,section li{font-size:15.5px;font-weight:400;line-height:1.65;color:#2e4466}
+section p{margin:0 0 12px}
+section b{font-weight:600;color:var(--ink)}
+section a{overflow-wrap:anywhere}
+section ul{margin:0 0 12px;padding:0;list-style:none}
+section li{position:relative;padding-left:20px;margin:0 0 6px}
+section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;height:7px;border-radius:4px;background:var(--mint)}
+.foot{margin:26px 0 0;padding:0 0 30px;text-align:center;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.9}
+.foot a{color:var(--soft)}
+.foot .links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px}
+.top-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+/* computer */
+@media (min-width:980px){
+  .wrap{padding:0 40px}
+  .top{height:76px}
+  .brand{font-size:22px}
+  .hero{min-height:340px;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .word{left:auto;right:-30px;top:20px;transform:none;font-size:260px;animation-name:lmWordInDk}
+  .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:300px;justify-self:center}
+  .head{grid-column:1;grid-row:1;text-align:left;padding:0 0 46px}
+  h1{font-size:60px}
+  .date{font-size:15px}
+  .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:34px}
+  .short{grid-column:2;grid-row:1;margin:0 0 22px;max-width:none}
+  .main{grid-column:2;grid-row:2;margin:0;max-width:none}
+  .toc{grid-column:1;grid-row:1/span 2;position:sticky;top:20px;align-self:start;margin:0}
+  .toc details{background:transparent}
+  .toc summary{pointer-events:none;padding:0 8px;height:auto;margin-bottom:8px;font-family:'Jost',sans-serif;font-size:18px;font-weight:700}
+  .toc summary svg{display:none}
+  .toc ol{padding:0}
+  .sheet{padding:10px 40px 26px}
+  section{padding:28px 0 10px}
+}
+@media (prefers-reduced-motion: reduce){.word,.mon{animation:none!important}html{scroll-behavior:auto}}
+@keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes lmWordInDk{0%{opacity:0;transform:translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:none}}
+@keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+@media print{.top .tabs,.toc,.mon,.word{display:none}body,html{background:#fff}.sheet,.short{box-shadow:none;border:0}.hero{height:auto;min-height:0}}
+</style>
+</head>
+<body>
+<!-- littlemonsters.app/privacy/ — made by make_legal.py from content.py (tracker rel3, 3 Dec 2026). Edit the words in content.py and run it again. -->
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Little Monsters</a>
+    <nav class="tabs" aria-label="Legal pages"><a href="/privacy/" aria-current="page">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+  <div class="hero">
+    <div class="word" aria-hidden="true">PRIVACY</div>
+    <div class="mon"><img src="/assets/hatchling.webp" alt="A baby monster peeking out of its egg" width="765" height="900"></div>
+    <div class="head">
+      <h1>Privacy policy</h1>
+      <p class="date">Last updated 3 December 2026</p>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="short"><h2>In short</h2><ul><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>We collect only what the app needs</b><span>Your sign-in email, the names you swipe, and what you choose to add.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>We never sell your information</b><span>Not to advertisers, not to anyone.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>You choose who sees what</b><span>Your partner and the people you invite see only what this page describes.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Delete it any time</b><span>Delete your account and your information goes with it.</span></div></li><li><i class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Questions? Just write</b><span><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a>. A real person answers.</span></div></li></ul></div>
+    <aside class="toc"><details><summary>Contents <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#182c4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><a href="#who">Who we are</a></li><li><a href="#without">Using the app without an account</a></li><li><a href="#collect">What we collect</a></li><li><a href="#phone">What the app uses on your phone</a></li><li><a href="#use">How we use it</a></li><li><a href="#see">Who can see your information</a></li><li><a href="#ads">Ads</a></li><li><a href="#where">Where your information is kept</a></li><li><a href="#keep">How long we keep it</a></li><li><a href="#rights">Your choices and rights</a></li><li><a href="#kids">Children</a></li><li><a href="#safe">Keeping it safe</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#contact">Contact</a></li></ol></details></aside>
+    <main class="main"><div class="sheet"><section id="who"><h2>Who we are</h2><p>Little Monsters is a baby-name app. It is made by <b>Shay Carmel</b> (“we”, “us”). We decide how your information is used, so under privacy laws such as the GDPR we are the “controller” of it.</p>
+<p>You can reach us any time at <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a>.</p>
+<p>This policy covers the Little Monsters app and this website, littlemonsters.app.</p></section><section id="without"><h2>Using the app without an account</h2><p>You can swipe names without signing in. Then your answers, swipes, lists, filters, polls and people stay <b>on your phone only</b>. We don't receive them.</p>
+<p>Your phone still talks to a few services so the app can work: it checks for app updates, it may load ads on the free plan, and it fetches monster pictures from our storage. Those services see the technical details listed under <a href="#collect">What we collect</a>.</p></section><section id="collect"><h2>What we collect</h2><p>When you sign in, we keep a copy of your information in your account. That's how your names come back on a new phone, and how you and your partner can match.</p>
+<h3>Your account</h3>
+<ul>
+<li>Your email address.</li>
+<li>If you sign in with Google: the name, email address and profile picture your Google account shares with us.</li>
+<li>A random account number that links everything below to you.</li>
+</ul>
+<h3>Your profile and setup answers</h3>
+<ul>
+<li>Your first name, and the family name you picked for the baby.</li>
+<li>Whether you're expecting a girl, a boy or a surprise, and the month the baby is due, if you tell us.</li>
+<li>Your profile picture: a monster you pick, your Google picture, or a photo you upload.</li>
+<li>Your app settings, such as your profile colours and your country for name statistics.</li>
+</ul>
+<h3>Your names</h3>
+<ul>
+<li>The names you like, pass on and super like, and when.</li>
+<li>Your lists, your filters, and how many free swipes you've used today.</li>
+</ul>
+<h3>Your people and polls</h3>
+<ul>
+<li>The people you save or invite: the name or nickname you give them, their role (Partner, Family or Friend), your groups, and contact details if you add them.</li>
+<li>Your polls: the names in them, the votes, the voters' names and the comments.</li>
+</ul>
+<h3>Partners and invites</h3>
+<ul>
+<li>The invite codes you create, who joined with them and when, and who you're connected with.</li>
+</ul>
+<h3>Monster Pass</h3>
+<ul>
+<li>Whether you have Monster Pass, which kind, since when, until when, and whether you share it with your partner.</li>
+<li>Google Play handles the payment itself. We never see your card or bank details.</li>
+</ul>
+<h3>Messages</h3>
+<ul>
+<li>When you sign in with your email, we send you a code by email.</li>
+<li>When you write to us, we keep your email and our reply.</li>
+</ul>
+<h3>Technical details</h3>
+<ul>
+<li>Like any app that uses the internet, the services we use receive your phone's internet (IP) address, your phone type and system version, and the app version when the app connects to them.</li>
+<li>On the free plan, Google's ad service may also use your phone's advertising ID. See <a href="#ads">Ads</a>.</li>
+<li>We don't use analytics or tracking tools to follow what you do in the app.</li>
+</ul></section><section id="phone"><h2>What the app uses on your phone</h2><ul>
+<li><b>Camera</b>: only when you take a profile photo or scan a partner's invite QR code. The scan happens on your phone. Only the photo you choose to save is uploaded.</li>
+<li><b>Photos</b>: only the one photo you pick for your profile picture.</li>
+<li><b>Voice</b>: “hear the name” uses your phone's own voice. Nothing is sent to us.</li>
+<li>The app does not ask for your location or your contacts.</li>
+</ul></section><section id="use"><h2>How we use it</h2><ul>
+<li><b>To run the app</b>: keep your names, find matches with your partner, run your polls, and bring everything back when you sign in on another phone.</li>
+<li><b>To sign you in</b> and keep your account safe.</li>
+<li><b>To give you Monster Pass</b> when you buy it, and share it with your partner.</li>
+<li><b>To show ads</b> on the free plan.</li>
+<li><b>To answer you</b> when you write to us.</li>
+<li><b>To fix problems</b> and keep the app working.</li>
+<li><b>When the law requires it.</b></li>
+</ul>
+<p>If you're in the European Union, the UK or Switzerland, here is the legal basis for each: running the app, signing in, Monster Pass and answering you are needed to provide the service you asked for (contract). Fixing problems and keeping the app safe are our legitimate interest. Ads that use your advertising ID rely on your consent where the law asks for it. Anything the law makes us do is a legal obligation.</p></section><section id="see"><h2>Who can see your information</h2><h3>People you connect with</h3>
+<ul>
+<li><b>Your partner</b>, and family or friends who swipe with you, see your name and picture and the names you both like (your matches). Your super likes show on your partner's cards, and names you liked come up early in their deck, so they may come across names you liked.</li>
+<li><b>Anyone who has your invite link or code</b> can see your first name and picture until the invite is used or runs out (after 30 days).</li>
+<li><b>People you send a poll to</b> see the poll, and the names and comments of the other people who voted.</li>
+</ul>
+<h3>Services that help us run the app</h3>
+<p>They use your information only to do their job for us:</p>
+<ul>
+<li><b>Supabase</b>: our database, sign-in and photo storage.</li>
+<li><b>Resend</b>: sends the sign-in code emails.</li>
+<li><b>Google</b>: Google sign-in; Google Play, for downloads and payments; Google AdMob, for ads on the free plan; Gmail, where our email lands.</li>
+<li><b>Expo</b>: delivers app updates to your phone.</li>
+<li><b>GitHub</b>: hosts this website.</li>
+</ul>
+<h3>When the law requires it</h3>
+<p>We share information only if the law requires it, or to protect someone's safety.</p>
+<p><b>We never sell your information.</b></p></section><section id="ads"><h2>Ads</h2><p>On the free plan, Little Monsters shows ads from Google AdMob on some cards. Monster Pass removes them.</p>
+<ul>
+<li>Google may use your phone's advertising ID and internet address to show ads, count them and stop fraud. It may show personalised ads where you allow it.</li>
+<li>Where the law asks for it (for example in Europe and the UK), the app asks for your consent first.</li>
+<li>You can reset or delete your advertising ID in your phone's settings (on Android: Settings › Google › Ads).</li>
+<li>Google explains how it uses information at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
+</ul></section><section id="where"><h2>Where your information is kept</h2><p>Our services keep information on servers in different countries, including the United States and countries of the European Union. When information leaves your country, we rely on the protections the law provides, such as the European Commission's standard contractual clauses.</p></section><section id="keep"><h2>How long we keep it</h2><ul>
+<li><b>Your account</b>: as long as you have it.</li>
+<li><b>When you delete your account</b>: everything in it is deleted from our database right away. Copies in backups are gone within 30 days.</li>
+<li><b>Invites</b> run out after 30 days if nobody uses them.</li>
+<li><b>Emails to us</b>: as long as we need them to help you.</li>
+<li><b>Without an account</b>: your information stays on your phone until you delete the app or use “Sign out &amp; reset”.</li>
+</ul></section><section id="rights"><h2>Your choices and rights</h2><ul>
+<li><b>See and change</b> your information in the app: Profile and Edit profile.</li>
+<li><b>Delete your account</b>: write to <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a> from the email address you sign in with, and we'll delete your account and everything in it.</li>
+<li><b>Get a copy</b> of your information, or <b>ask us to correct, limit or stop using</b> it: write to us.</li>
+<li><b>Take back your consent</b> for personalised ads at any time.</li>
+</ul>
+<p>We answer within 30 days. Depending on where you live (for example the EU, the UK or US states such as California), you have these rights by law. We give them to everyone.</p>
+<p>If you think we got something wrong, please tell us first. You can also complain to the data protection authority where you live.</p></section><section id="kids"><h2>Children</h2><p>Little Monsters is for grown-ups choosing a name for their baby. You must be <b>16 or older</b> to use it. We don't knowingly collect information from anyone younger. If you think a child has given us information, write to us and we'll delete it.</p>
+<p>About the baby, we keep only what you type in: the family name you picked, girl, boy or surprise, and the due month.</p></section><section id="safe"><h2>Keeping it safe</h2><ul>
+<li>Everything travels between your phone and our services over encrypted connections.</li>
+<li>Your account's information is locked to you: other people can only see what this page describes.</li>
+<li>Only Shay can reach the database, for running and fixing the app.</li>
+</ul>
+<p>No service on the internet can promise to be perfectly safe, but we work to protect your information.</p></section><section id="changes"><h2>Changes to this policy</h2><p>When we change this policy, we'll update the date at the top. If a change matters, we'll tell you in the app before it applies.</p></section><section id="contact"><h2>Contact</h2><p>Shay Carmel, Little Monsters<br><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></p></section></div></main>
+  </div>
+  <footer class="foot">
+    <div class="links"><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a><a href="/terms/">Terms of use</a><a href="/">Get Little Monsters</a></div>
+    <a class="top-link" href="#">Back to top ↑</a>
+  </footer>
+</div>
+<script>
+// highlight the section you're reading in the contents list (computer)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc li a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function on(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',on,{passive:true});on();
+  // on a phone, close the contents after a tap
+  links.forEach(function(a){a.addEventListener('click',function(){
+    if(window.innerWidth<980){var d=document.querySelector('.toc details');if(d)d.open=false}
+  })});
+  if(window.innerWidth>=980){var d=document.querySelector('.toc details');if(d)d.open=true}
+})();
+</script>
+</body>
+</html>
