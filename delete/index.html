@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delete your account · Little Monsters</title>
+<meta name="description" content="Delete your Little Monsters account and everything in it, without the app.">
+<meta name="theme-color" content="#FDE8DC">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://littlemonsters.app/delete/">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Delete your account · Little Monsters">
+<meta property="og:description" content="Delete your Little Monsters account and everything in it, without the app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlemonsters.app/delete/">
+<meta property="og:image" content="https://littlemonsters.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Jost:wght@700;800&family=Anton&display=swap">
+<style>
+/*
+  littlemonsters.app/delete/ — delete your account without the app (5 Dec 2026, tracker d4c).
+  Board: Monster Pass Canvas, page 6 · Profile, DA2 (DA-Web-Delete). Same look as /privacy/ and /terms/.
+  Shay's picks, 5 Dec 2026: Peach page, the word DELETE, the monster Gustavo #1465 (the one in the app's modal).
+*/
+*{box-sizing:border-box}
+:root{
+  --bg:#FDE8DC;   /* page colour: Peach (Shay, 5 Dec 2026). Mint, like Privacy & Terms, would be #D5F2E5 with --word:#AEE6CE */
+  --word:#F8C9AC;
+  --ink:#182c4c;--soft:#4a5d7e;--mint:#2bbf9b;--red:#c2413a;
+}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+button{cursor:pointer;font-family:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:455px;margin:0 auto;padding:0 20px 28px}
+.top{position:relative;z-index:3;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Jost',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.top .priv{font-size:13px;font-weight:600;color:var(--soft)}
+.hero{position:relative;margin:0 -20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:min(36vw,150px);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
+.mon{position:relative;z-index:1;width:210px;height:200px;animation:lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both;transform-origin:50% 85%}
+.mon img{display:block;width:210px;height:200px;object-fit:contain;object-position:50% 100%}
+.head{position:relative;z-index:2;text-align:center;padding:14px 24px 0}
+h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-height:1.04;letter-spacing:-.025em}
+.sub{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft)}
+/* the action card: one step at a time */
+.card{margin-top:24px;border-radius:30px;background:#fff;padding:22px 20px 20px;box-shadow:0 14px 34px rgba(24,44,76,.06)}
+.step{animation:daFadeUp .3s ease both}
+.step:focus{outline:none}
+h2{margin:0;font-family:'Jost',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}
+.lead{margin:6px 0 0;font-size:14px;font-weight:500;line-height:1.55;color:var(--soft)}
+.lead b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.field{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.field span{font-size:12.5px;font-weight:600;color:#46586f}
+.field input{height:52px;border-radius:16px;border:1.5px solid rgba(24,44,76,.22);padding:0 16px;font-family:inherit;font-size:16px;font-weight:500;color:var(--ink);background:#fff;outline:none;width:100%}
+.field input:focus{border-color:var(--mint)}
+.field input::placeholder{color:#9aa8bd}
+.go{margin-top:14px;width:100%;height:54px;border:0;border-radius:27px;background:linear-gradient(135deg,#4edcae,#2bbf9b);color:#fff;font-size:16px;font-weight:600;box-shadow:0 10px 22px rgba(37,184,153,.32);display:flex;align-items:center;justify-content:center;gap:9px}
+.go.red{margin-top:20px;background:var(--red);box-shadow:0 10px 22px rgba(194,65,58,.26)}
+.go[aria-busy="true"]{pointer-events:none}
+.go:focus-visible,.plain:focus-visible,.back:focus-visible,a:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.spin{width:16px;height:16px;border-radius:8px;border:2.2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:daSpin .8s linear infinite}
+.problem{margin:10px 2px 0;display:flex;gap:7px;align-items:flex-start;font-size:13px;font-weight:500;line-height:1.45;color:var(--red)}
+.problem svg{flex-shrink:0;margin-top:1px}
+.tip{margin-top:16px;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:#f3f6fb;font-size:13px;font-weight:500;line-height:1.5;color:var(--soft)}
+.tip svg{flex-shrink:0;margin-top:1px}
+.tip b{font-weight:600;color:var(--ink)}
+/* the six code boxes: one real field on top, six boxes drawn under it */
+.code{position:relative;margin-top:16px}
+.code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.boxes span{height:56px;border-radius:16px;border:1.5px solid rgba(24,44,76,.14);background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-size:24px;font-weight:700;color:var(--ink)}
+.boxes span.has{border-color:rgba(24,44,76,.22)}
+.code input:focus + .boxes span.on{border-color:var(--mint)}
+.code.bad input + .boxes span,.code.bad input:focus + .boxes span.on{border-color:var(--red);color:var(--red)}
+.under{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600}
+.plain{border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.plain[disabled]{color:#8a98ae;text-decoration:none;cursor:default}
+.plain.soft{color:var(--soft);text-decoration:none}
+.rows{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:11px;align-items:flex-start}
+.row i{width:30px;height:30px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.row div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.row b{font-size:14px;font-weight:600;line-height:1.35}
+.row span{font-size:12.5px;font-weight:500;line-height:1.45;color:var(--soft)}
+.row a{margin-top:3px;align-self:flex-start;font-size:13px;font-weight:600;color:#9e6400}
+.back{margin-top:4px;width:100%;height:46px;border:0;background:none;font-size:15px;font-weight:600;color:var(--soft)}
+.done{text-align:center;padding:6px 0 4px}
+.done .ok{width:56px;height:56px;margin:0 auto;border-radius:28px;background:linear-gradient(160deg,#3fd3ac,#25b899);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(37,184,153,.28)}
+.done h2{margin-top:14px;font-size:24px}
+.done p{margin:8px auto 0;max-width:310px;font-size:14px;font-weight:500;line-height:1.55;color:var(--soft)}
+.done p + p{margin-top:10px}
+.done a{margin-top:18px;height:50px;border-radius:25px;background:#f3f6fb;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none}
+/* what goes + the notes (steps 1 and 2 only) */
+.what{margin-top:16px;padding:18px 18px 8px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.06)}
+.what h2{margin:0 0 6px 2px;font-size:20px;letter-spacing:-.01em}
+.what ul{margin:0;padding:0;list-style:none}
+.what li{position:relative;padding:8px 0 8px 20px;font-size:14.5px;line-height:1.55;color:#2e4466;border-top:1px solid rgba(24,44,76,.07)}
+.what li:first-child{border-top:0}
+.what li::before{content:'';position:absolute;left:3px;top:1.05em;width:7px;height:7px;border-radius:4px;background:#e05a52}
+.what p{margin:6px 2px 12px;font-size:13px;font-weight:500;line-height:1.55;color:var(--soft)}
+.notes{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.note{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.55);font-size:13.5px;font-weight:500;line-height:1.55;color:var(--soft)}
+.note b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.note a{font-weight:600}
+.foot{margin-top:22px;text-align:center;font-size:13px;font-weight:500;color:var(--soft);display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.foot a{color:var(--soft)}
+@keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+@keyframes daFadeUp{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes daSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.word,.mon,.step{animation:none!important}.spin{animation-duration:2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="/">Little Monsters</a><a class="priv" href="/privacy/">Privacy</a></header>
+
+  <div class="hero">
+    <!-- the word: DELETE (Shay, 5 Dec 2026) -->
+    <div class="word" aria-hidden="true">DELETE</div>
+    <!-- the monster: Gustavo #1465, arms crossed, the same one as the app's Delete account modal (Shay, 5 Dec 2026). To change it, replace assets/monster-delete.webp and the alt words. -->
+    <div class="mon"><img src="/assets/monster-delete.webp" alt="A sulking monster in a black coat with his arms crossed" width="1024" height="1024"></div>
+    <div class="head">
+      <h1>Delete your account</h1>
+      <p class="sub">For the Little Monsters app</p>
+    </div>
+  </div>
+
+  <main class="card">
+    <!-- 1 · your email -->
+    <form class="step" id="s1" tabindex="-1" novalidate>
+      <h2>First, check it’s you</h2>
+      <p class="lead">We’ll email you a 6-digit code, like when you sign in.</p>
+      <label class="field"><span>The email you sign in with</span><input id="email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@email.com" aria-describedby="p1"></label>
+      <p class="problem" id="p1" role="alert" hidden></p>
+      <button class="go" id="send" type="submit">Send me a code</button>
+      <div class="tip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5d7e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg><span>Have the app? It’s quicker there: <b>Profile › Edit profile › Delete account</b></span></div>
+    </form>
+
+    <!-- 2 · the code -->
+    <form class="step" id="s2" tabindex="-1" novalidate hidden>
+      <h2>Check your email</h2>
+      <p class="lead">If there’s an account for <b data-email></b>, we sent it a 6-digit code. It works for 10 minutes.</p>
+      <div class="code" id="codeWrap">
+        <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" aria-describedby="p2">
+        <div class="boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="problem" id="p2" role="alert" hidden></p>
+      <button class="go" id="check" type="submit" style="margin-top:16px">Continue</button>
+      <div class="under"><button class="plain" id="resend" type="button">Resend code</button><button class="plain soft" id="wrong" type="button">Wrong email? Go back</button></div>
+    </form>
+
+    <!-- 3 · are you sure? -->
+    <div class="step" id="s3" tabindex="-1" hidden>
+      <h2>Delete <span data-email></span>?</h2>
+      <p class="lead">It’s deleted right away, with everything in it. This can’t be undone.</p>
+      <div class="rows">
+        <div class="row"><i style="background:#fdeceb"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e05a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"></path></svg></i><div><b>Your names, matches and polls</b><span>Every like, list, poll and vote is deleted for good</span></div></div>
+        <div class="row" id="rowPeople" hidden><i style="background:#efe9fb"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b3fa6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"></path><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"></path><path d="M17.6 14.6c1.6.6 2.6 2.1 2.9 4.4"></path></svg></i><div><b>You leave your partner and Your people</b><span id="peopleLine"></span></div></div>
+        <!-- Paying monthly (the board's third row): hidden until Monster Pass can really be bought (tracker pay2). See PAID_PASS in the script. -->
+        <div class="row" id="rowPaid" hidden><i style="background:#fdf3e4"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M2.5 7.5 L7.6 12.2 L12 4.5 L16.4 12.2 L21.5 7.5 L19.4 18 H4.6 Z" fill="#f2b01e"></path><rect x="4.6" y="19.4" width="14.8" height="2.6" rx="1.3" fill="#f2b01e"></rect></svg></i><div><b>Paying monthly? Cancel first</b><span>Deleting your account doesn’t stop a Monster Pass payment in Google Play</span><a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">Open Google Play subscriptions</a></div></div>
+      </div>
+      <p class="problem" id="p3" role="alert" hidden></p>
+      <button class="go red" id="del" type="button">Delete my account</button>
+      <button class="back" id="keep" type="button">Keep my account</button>
+    </div>
+
+    <!-- 4 · deleted -->
+    <div class="step done" id="s4" tabindex="-1" hidden>
+      <span class="ok"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <h2>Your account is deleted</h2>
+      <p>Everything in it is gone from our database. Copies in our backups are gone within 30 days.</p>
+      <p>Still have the app on a phone? Delete it there too.</p>
+      <a href="/">Back to littlemonsters.app</a>
+    </div>
+  </main>
+
+  <div id="info">
+    <div class="what">
+      <h2>What gets deleted</h2>
+      <ul>
+        <li>Your account, your profile and your picture</li>
+        <li>Your names: likes, passes, super likes and lists</li>
+        <li>Your polls, votes and comments, and Your people</li>
+        <li>Your invites, and the link with your partner</li>
+      </ul>
+      <p>It’s deleted right away. Copies in our backups are gone within 30 days.</p>
+    </div>
+    <div class="notes">
+      <div class="note" id="notePaid" hidden><b>Paying monthly for Monster Pass?</b>Cancel it in Google Play first. Deleting your account doesn’t stop the payment. <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">Google Play subscriptions</a></div>
+      <div class="note"><b>Never made an account?</b>Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out &amp; reset.</div>
+    </div>
+  </div>
+
+  <footer class="foot"><a href="/terms/">Terms</a><span aria-hidden="true">·</span><a href="/privacy/">Privacy</a><span aria-hidden="true">·</span><a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></footer>
+</div>
+
+<script>
+(function(){
+// The app's own online address and its PUBLIC key (the same two the Get page uses). Nothing secret is on this page.
+var SB='https://zpygdyhmybugukkewarm.supabase.co', KEY='sb_publishable_hyjUNKnptGJbjz-s7YL-eg_OnBCVa-P';
+// THE SWITCH for the paying-monthly notes (the board's third row and its note). Off until Monster Pass can really
+// be bought (tracker pay2): today nobody pays, so "cancel first" would describe something that doesn't exist.
+var PAID_PASS=false;
+var RESEND_WAIT=40; // seconds before "Resend code" works again, like the app's code page
+
+// the same words the app uses for the same problems (src/store/account.ts › AUTH_MESSAGE)
+var WORDS={
+  wrong:'That code didn’t work. Check it or resend',
+  wait:'Too many tries. Try again in a minute',
+  offline:'No connection. Check your internet',
+  email:'That email looks wrong. Check for a typo',
+  other:'Something went wrong. Try again'
+};
+var WARN='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.4v.1"></path></svg>';
+
+var $=function(id){return document.getElementById(id)};
+var email='', token='', uid='', busy=false, left=0, tick=null;
+// kept only while this page is open: nothing is saved in the browser, and the address never goes in the link
+
+function api(path,body,bearer,method){
+  var h={'apikey':KEY,'Content-Type':'application/json'};
+  if(bearer)h['Authorization']='Bearer '+bearer;
+  return fetch(SB+path,{method:method||'POST',headers:h,body:JSON.stringify(body||{})}).then(function(r){
+    return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,status:r.status,data:d}});
+  });
+}
+function show(n){
+  ['s1','s2','s3','s4'].forEach(function(id,i){$(id).hidden=(i+1)!==n});
+  $('info').hidden=n>2;
+  [].forEach.call(document.querySelectorAll('[data-email]'),function(e){e.textContent=email});
+  var el=$('s'+n);
+  if(n===1)$('email').focus();else if(n===2)$('code').focus();else el.focus();
+  var top=document.querySelector('.card').getBoundingClientRect().top;
+  if(top<0||top>window.innerHeight*0.6)document.querySelector('.card').scrollIntoView({block:'center'});
+}
+function problem(n,key){
+  var p=$('p'+n);
+  if(!key){p.hidden=true;p.innerHTML='';return}
+  p.innerHTML=WARN+'<span></span>';p.lastChild.textContent=WORDS[key]||WORDS.other;p.hidden=false;
+}
+function working(btn,on,label){
+  busy=on;btn.setAttribute('aria-busy',on?'true':'false');
+  if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+  btn.innerHTML=on?'<span class="spin" aria-hidden="true"></span>':'';
+  btn.appendChild(document.createTextNode(on?label:btn.dataset.label));
+}
+function why(r){ // an answer that wasn't a yes → which line to show
+  if(r.status===429)return'wait';
+  return'other';
+}
+
+/* ---- 1 · your email ---- */
+function sendCode(again){
+  // the answer is the same whether or not the address has an account: the page never says which
+  return api('/auth/v1/otp',{email:email,create_user:false}).then(function(r){
+    if(r.ok)return'sent';
+    var code=r.data&&(r.data.error_code||r.data.code)||'';
+    if(r.status===429)return'wait';
+    if(code==='otp_disabled'||code==='signup_disabled'||code==='user_not_found'||/signups? not allowed/i.test(r.data&&(r.data.msg||r.data.message)||''))return'sent';
+    if(code==='validation_failed'||code==='email_address_invalid')return'email';
+    return'other';
+  },function(){return'offline'});
+}
+$('s1').addEventListener('submit',function(e){
+  e.preventDefault();if(busy)return;
+  var v=$('email').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){problem(1,'email');$('email').focus();return}
+  email=v;problem(1);working($('send'),true,'Sending…');
+  sendCode().then(function(res){
+    working($('send'),false);
+    if(res!=='sent'){problem(1,res);return}
+    setCode('');problem(2);show(2);startWait();
+  });
+});
+
+/* ---- 2 · the code ---- */
+var boxes=[].slice.call(document.querySelectorAll('.boxes span'));
+function setCode(v){
+  v=String(v).replace(/\D/g,'').slice(0,6);
+  if($('code').value!==v)$('code').value=v;
+  boxes.forEach(function(b,i){b.textContent=v.charAt(i);b.className=(v.charAt(i)?'has':'')+(i===Math.min(v.length,5)?' on':'')});
+  $('codeWrap').classList.remove('bad');
+  return v;
+}
+$('code').addEventListener('input',function(){problem(2);setCode($('code').value)});
+function startWait(){
+  left=RESEND_WAIT;clearInterval(tick);
+  var b=$('resend');
+  var paint=function(){b.disabled=left>0;b.textContent=left>0?'Resend code · 0:'+(left<10?'0':'')+left:'Resend code'};
+  paint();tick=setInterval(function(){left--;paint();if(left<=0)clearInterval(tick)},1000);
+}
+$('resend').addEventListener('click',function(){
+  if(busy||left>0)return;
+  problem(2);setCode('');busy=true;
+  sendCode().then(function(res){busy=false;if(res!=='sent'){problem(2,res);return}startWait();$('code').focus()});
+});
+$('wrong').addEventListener('click',function(){if(busy)return;clearInterval(tick);problem(1);show(1)});
+$('s2').addEventListener('submit',function(e){
+  e.preventDefault();if(busy)return;
+  var v=setCode($('code').value);
+  if(v.length<6){$('code').focus();return}
+  problem(2);working($('check'),true,'Checking…');
+  api('/auth/v1/verify',{type:'email',email:email,token:v}).then(function(r){
+    if(!r.ok||!r.data||!r.data.access_token||!r.data.user){
+      working($('check'),false);
+      $('codeWrap').classList.add('bad');problem(2,r.status===429?'wait':(r.status>=500?'other':'wrong'));$('code').focus();
+      return;
+    }
+    token=r.data.access_token;uid=r.data.user.id;
+    // who they'd leave: the partner row shows only with a partner who has really joined, as in the app
+    return Promise.all([
+      api('/rest/v1/rpc/my_pairs',{},token).then(function(a){return a.ok&&Array.isArray(a.data)?a.data:null},function(){return null}),
+      api('/rest/v1/rpc/my_pass',{},token).then(function(a){return a.ok?a.data:null},function(){return null})
+    ]).then(function(got){
+      var pairs=got[0],pass=got[1];
+      var partner=pairs===null?null:pairs.some(function(c){return c&&c.kind==='partner'});
+      var own=!!(pass&&pass.own);
+      $('rowPeople').hidden=partner===false;
+      $('peopleLine').textContent=partner===null
+        ?'They keep their own accounts. If the Monster Pass is yours, your partner loses it too'
+        :(own?'They keep their own account, but lose the Monster Pass you share':'They keep their own account and their likes');
+      working($('check'),false);clearInterval(tick);problem(3);show(3);
+    });
+  },function(){working($('check'),false);problem(2,'offline')});
+});
+
+/* ---- 3 · are you sure? ---- */
+function signOut(){ // "Keep my account": end the sign-in this page made, so nothing stays open
+  var t=token;token='';uid='';
+  if(t)api('/auth/v1/logout?scope=local',{},t).then(function(){},function(){});
+}
+$('keep').addEventListener('click',function(){if(busy)return;signOut();$('email').value='';email='';problem(1);show(1)});
+$('del').addEventListener('click',function(){
+  if(busy||!token)return;
+  problem(3);working($('del'),true,'Deleting…');
+  // their own photo files first (the online script can't remove files), then the account and everything in it
+  api('/storage/v1/object/list/avatars',{prefix:uid,limit:100,offset:0},token).then(function(l){
+    var names=l.ok&&Array.isArray(l.data)?l.data.map(function(f){return uid+'/'+f.name}):[];
+    if(!names.length)return null;
+    return api('/storage/v1/object/avatars',{prefixes:names},token,'DELETE');
+  }).then(function(){
+    return api('/rest/v1/rpc/delete_my_account',{},token);
+  }).then(function(r){
+    working($('del'),false);
+    if(!r.ok){problem(3,why(r));return}
+    token='';uid='';show(4);
+  },function(){working($('del'),false);problem(3,'offline')});
+});
+
+if(PAID_PASS){$('rowPaid').hidden=false;$('notePaid').hidden=false}
+setCode('');
+})();
+</script>
+</body>
+</html>

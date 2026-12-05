@@ -45,3 +45,19 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
   No code in the link: the looking monster, "This link has no code".
 - It NEVER sends the code anywhere (no Supabase call): email scanners open every link, and only the app may check a code.
   It also adds `noindex` so search engines skip it.
+
+## The delete-account page (live 5 Dec 2026, tracker d4c)
+- `delete/index.html` → littlemonsters.app/delete/. Its own file (not a copy of index.html).
+- Board: Monster Pass Canvas, page 6 · Profile, DA2 (DA-Web-Delete). Same look as Privacy and Terms.
+- Steps: your email → the usual 6-digit code (asked with "don't make a new account", so an address with no account gets
+  no email and no account; the page looks the same either way and never says which) → "Delete you@email.com?" → deleted.
+- It talks to the account service straight from the browser with the app's PUBLIC key (the same one index.html has):
+  the code check, who the person would leave (`my_pairs`, `my_pass`), their own photo files (removed first), then
+  `delete_my_account()` (docs/accounts/011 and 012). Nothing is saved in the browser; "Keep my account" signs the page out.
+- Shay's picks (5 Dec 2026): Peach page, the giant word DELETE, the monster Gustavo #1465 (`assets/monster-delete.webp`),
+  the same monster as the app's Delete account modal.
+- Left out on purpose until Monster Pass can really be bought (tracker pay2): the "Paying monthly? Cancel first" row and
+  note. They are in the file, hidden behind `PAID_PASS = false`.
+- No computer layout on the board: on a wide screen the phone column sits in the middle.
+- Still to follow: the Privacy page's "Delete your account" line (docs/website-legal/content.py) and the Play Console
+  data-safety form point to https://littlemonsters.app/delete/.
