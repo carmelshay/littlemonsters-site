@@ -312,6 +312,8 @@ $('s2').addEventListener('submit',function(e){
     if(!r.ok||!r.data||!r.data.access_token||!r.data.user){
       working($('check'),false);
       $('codeWrap').classList.add('bad');problem(2,r.status===429?'wait':(r.status>=500?'other':'wrong'));$('code').focus();
+      // the wrong digits stay in red, selected: the next digit typed replaces them all (no deleting first)
+      try{$('code').setSelectionRange(0,6)}catch(e){}
       return;
     }
     token=r.data.access_token;uid=r.data.user.id;
