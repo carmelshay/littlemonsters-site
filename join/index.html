@@ -224,15 +224,21 @@ function fit(){
 }
 fit(); window.addEventListener('resize',fit);
 // ---- words
+// who was invited (invite_peek's kind): 'partner' | 'match' (family or friend who swipes) | 'polls' (votes only).
+// Family and friends get the app's own words from board FJ1 (5 Dec 2026, tracker acc3k); a partner keeps "for two".
+var pitch='partner';
+var PITCH={partner:['A baby name app for two.','The names you both like become matches'],
+  match:['Help pick the baby’s name!','The names you both like become matches'],
+  polls:['Help pick the baby’s name!','Vote on the names they’re thinking about']};
 function words(st){ // st: 'wait' | 'open' | 'noname' | 'used' | 'expired' | 'unknown'
-  var good=st==='wait'||st==='open'||st==='noname', named=st==='open'||st==='noname';
+  var good=st==='wait'||st==='open'||st==='noname', named=st==='open'||st==='noname', pl=PITCH[pitch]||PITCH.partner;
   var t2=named?'invited you!':st==='wait'?'You’re invited!':st==='used'?'This invite was already used':st==='expired'?'This invite ran out':'That invite didn’t work';
   var more=iphone?'':' You can get the app in the meantime';
-  var line=good?'A baby name app for two. The names you both like become matches':st==='unknown'?'Check the link, or ask for a new one.'+more:'Ask them to send you a new one.'+more;
+  var line=good?pl[0]+' '+pl[1]:st==='unknown'?'Check the link, or ask for a new one.'+more:'Ask them to send you a new one.'+more;
   set('[data-t1]',function(e){e.classList.toggle('hidden',!named)});
   set('[data-t2]',function(e){e.textContent=t2});
   set('[data-line]',function(e){e.textContent=line});
-  set('[data-dline]',function(e){ if(good){e.innerHTML='A baby name app for two.<br>The names you both like become matches'} else e.textContent=line });
+  set('[data-dline]',function(e){ if(good){e.textContent='';e.appendChild(document.createTextNode(pl[0]));e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(pl[1]))} else e.textContent=line });
   document.body.classList.toggle('m-pair',good); document.body.classList.toggle('m-look',!good);
   set('[data-card]',function(e){e.classList.toggle('hidden',!good||iphone)});
   set('[data-dcode]',function(e){e.classList.toggle('hidden',!good)});
@@ -325,7 +331,9 @@ if(invite){
       if(!j||!j.state)return;
       if(j.state==='open'){
         var name=(j.from&&j.from.name||'').trim();
-        set('[data-t1]',function(e){e.textContent=name||'Your partner'});
+        pitch=j.kind==='match'||j.kind==='polls'?j.kind:'partner';
+        var nobody=pitch==='partner'?'Your partner':j.rel==='Friend'?'Your friend':'Your family member';
+        set('[data-t1]',function(e){e.textContent=name||nobody});
         words(name?'open':'noname');
       } else words(j.state==='used'||j.state==='expired'?j.state:'unknown');
     }).catch(function(){});
