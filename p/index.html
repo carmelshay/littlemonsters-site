@@ -344,7 +344,7 @@ function viewVote(){
   h += '</div>';
   if (pr.suggestNames) {
     if (!S.sugOpen) h += '<button type="button" class="sug" data-sug="open" aria-label="Suggest a name, optional"><span style="width:34px;height:34px;border-radius:11px;background:var(--tint);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--ink)">'+ic(I.plus,18,'currentColor',2.4)+'</span>Suggest a name<span style="margin-left:auto;height:22px;padding:0 9px;border-radius:11px;background:#eef2f8;font-size:10.5px;font-weight:600;color:#6b7f9c;display:inline-flex;align-items:center">Optional</span></button>'
-      + '<div style="margin-top:8px;text-align:center;font-size:11.5px;font-weight:500;color:#6b7f9c">'+(S.idea?'You suggested '+esc(S.idea)+'. It joins the poll when '+esc(firstOr('the owner'))+' next opens it':'Not on the list? Suggest it, and '+esc(firstOr('the poll\'s owner'))+' can add it')+'</div>';
+      + '<div style="margin-top:8px;text-align:center;font-size:11.5px;font-weight:500;color:#6b7f9c">'+(S.ideaSent?'You suggested '+esc(S.ideaSent)+'. '+esc(firstOr('The poll’s owner'))+' will see your idea':'Not on the list? Suggest it, and '+esc(firstOr('the poll\'s owner'))+' can add it')+'</div>';
     else h += '<div class="sugbox"><label for="wv-idea" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your name idea</label><input id="wv-idea" class="field" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Your name idea" value="'+esc(S.idea)+'"><div style="margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:6px"><button type="button" data-sug="close" style="padding:11px 16px;border:0;background:transparent;font-size:13.5px;font-weight:600;color:#6b7f9c">Cancel</button><button type="button" data-sug="add" class="cta" style="height:42px;width:auto;padding:0 18px;font-size:14px">Add to poll</button></div></div>';
   }
   if (pr.comments) {
@@ -362,25 +362,25 @@ function viewVote(){
 
 // ---- step 2 · Who's voting? (board WV3) ----
 function viewName(){
-  var forComment = S.after==='comments';
+  var forComment = S.after==='comments', forIdea = S.after==='idea';
   var picked = S.none ? 'none of these' : S.pick.join(', ');
   var cur = me.face==='initial' ? null : FACES.filter(function(f){return String(f[0])===String(me.face)})[0];
   var h = topBar() + '<div class="pad"><button type="button" class="back" data-go="'+(forComment?'comments':'vote')+'" aria-label="'+(forComment?'Back to the comments':'Back to the poll')+'">'+ic(I.back,18,'#182c4c',2.4)+'</button>'
     + '<div style="margin-top:-30px;display:flex;flex-direction:column;align-items:center;text-align:center">'
     + '<div data-mv style="position:relative;width:112px;height:112px;animation:wvPop .5s cubic-bezier(.3,.8,.3,1) both"><span id="bigface" style="position:absolute;inset:8px;border-radius:36px;background:'+(cur?cur[2]:'#E5DDFB')+';border:4px solid #fff;box-shadow:0 14px 28px rgba(24,44,76,.14);overflow:hidden;display:flex;align-items:center;justify-content:center">'
     + (cur ? img(art(cur[0]),'Your picture','width:100%;height:100%;object-fit:cover') : '<span class="j" style="font-size:40px;font-weight:700;color:#5b3fa6">'+esc(initials(me.name))+'</span>')+'</span></div>'
-    + (forComment ? '' : '<span style="margin-top:2px;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)">Your vote: '+esc(picked)+'</span>')
+    + (forComment ? '' : '<span style="margin-top:2px;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)">'+(forIdea?'Your idea: '+esc(S.idea):'Your vote: '+esc(picked))+'</span>')
     + '<h1 class="title">'+(forComment?'Who’s writing?':'Who’s voting?')+'</h1>'
-    + '<p class="lead">'+esc(firstOr('The poll’s owner'))+' sees your name next to your '+(forComment?'comment':'vote')+'</p></div>'
+    + '<p class="lead">'+esc(firstOr('The poll’s owner'))+' sees your name next to your '+(forComment?'comment':forIdea?'idea':'vote')+'</p></div>'
     + '<label for="wv-name" class="lbl" style="margin-top:18px">Your name</label><input id="wv-name" class="namefield'+(me.name.trim()?' ok':'')+'" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="First and last name" value="'+esc(me.name)+'">'
     + '<div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between"><span class="lbl">Pick a face</span><span style="font-size:12px;font-weight:500;color:#5c7396">Optional</span></div><div class="faces">'
     + '<button type="button" data-face="initial" class="'+(me.face==='initial'?'on':'')+'" aria-label="Your initials" style="background:#E5DDFB"><span class="j" id="ini" style="font-size:22px;font-weight:700;color:#5b3fa6">'+esc(initials(me.name))+'</span></button>';
   FACES.forEach(function(f){h += '<button type="button" data-face="'+f[0]+'" class="'+(String(me.face)===String(f[0])?'on':'')+'" aria-label="'+esc(f[1])+'’s monster" style="background:'+f[2]+'">'+img(art(f[0]),'')+'</button>'});
   h += '</div><p style="margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:500;line-height:1.5;color:#5c7396">Want your own photo? <button type="button" class="ul" data-go="get">Get the app</button></p>'
     + '<div aria-hidden="true" style="flex:1;min-height:18px"></div>'
-    + '<button type="button" id="sendvote" class="cta'+(me.name.trim()?'':' off')+'" data-send="1">'+(S.busy?'<span class="spin"></span>':(me.name.trim()?(forComment?'Continue':'Send my vote'):'Add your name to '+(forComment?'comment':'vote')))+'</button>'
+    + '<button type="button" id="sendvote" class="cta'+(me.name.trim()?'':' off')+'" data-send="1">'+(S.busy?'<span class="spin"></span>':(me.name.trim()?(forComment||forIdea?'Continue':'Send my vote'):'Add your name to '+(forComment?'comment':forIdea?'suggest':'vote')))+'</button>'
     + (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')
-    + (forComment?'':'<p style="margin:10px 0 0;text-align:center;font-size:12px;font-weight:500;line-height:1.5;color:#5c7396">One vote per phone. You can change it until the poll closes</p>')+'</div>';
+    + (forComment||forIdea?'':'<p style="margin:10px 0 0;text-align:center;font-size:12px;font-weight:500;line-height:1.5;color:#5c7396">One vote per phone. You can change it until the poll closes</p>')+'</div>';
   return h;
 }
 
@@ -588,9 +588,23 @@ function sendVote(){
   S.busy = true; S.err=''; render();
   rpc('web_vote',{p_code:CODE,p_browser:BROWSER,p_name:name,p_choices:choices,p_face:faceId()}).then(function(j){
     S.data = j; S.busy = false;
-    if (S.idea) return rpc('web_idea',{p_code:CODE,p_browser:BROWSER,p_name:name,p_idea:S.idea}).catch(function(){}).then(function(){ S.ideaSent = S.idea; S.idea=''; go('voted') });
     go('voted');
   }).catch(function(e){ S.busy=false; S.err = problem(e); if (/closed|private|unknown/.test(String(e.message))) load(false); else render(); });
+}
+// a name idea goes at once, with no vote (9 Dec 2026, tracker wv27): it waits for the owner's Add / No thanks in the app
+function sendIdea(){
+  if (S.busy || !S.idea) return;
+  var name = (me.name||'').trim(); if (!name) { S.after='idea'; go('name'); return; }
+  S.busy = true; S.err=''; render();
+  rpc('web_idea',{p_code:CODE,p_browser:BROWSER,p_name:name,p_idea:S.idea}).then(function(){
+    S.busy = false; S.ideaSent = S.idea; S.idea = ''; S.sugOpen = false;
+    if (S.view==='vote') render(); else go('vote');
+  }).catch(function(e){
+    var msg = problem(e); S.busy = false;
+    if (/closed|private|unknown/.test(String(e.message))) { S.view='vote'; load(false); return; }
+    S.sugOpen = true; if (S.view!=='vote') go('vote');
+    S.err = msg; render();
+  });
 }
 function postComment(){
   if (S.busy) return;
@@ -616,11 +630,11 @@ document.addEventListener('click', function(e){
   if (d.sug==='add') { var f=$('#wv-idea'), v=(f&&f.value||'').trim().replace(/\s+/g,' '); if(!v) return;
     v = v.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');
     if (names().some(function(x){return x.toLowerCase()===v.toLowerCase()})) { S.pick = perms().multiVote ? S.pick.concat([v]) : [names().filter(function(x){return x.toLowerCase()===v.toLowerCase()})[0]]; S.sugOpen=false; render(); return; }
-    S.idea = v; S.sugOpen=false; render(); return; }
+    S.idea = v; sendIdea(); return; }
   if (d.vote) { S.after='voted'; if (!(me.name||'').trim()) go('name'); else sendVote(); return; }
   if (d.face) { me.face = d.face; store('voter-face', d.face); render(); return; }
   if (d.send) { var nf=$('#wv-name'); me.name=(nf&&nf.value||'').trim().replace(/\s+/g,' '); if(!me.name) return; store('voter-name', me.name);
-    if (S.after==='comments') { go('comments'); setTimeout(postComment, 30); } else sendVote(); return; }
+    if (S.after==='comments') { go('comments'); setTimeout(postComment, 30); } else if (S.after==='idea') sendIdea(); else sendVote(); return; }
   if (d.menu) { S.menu = S.menu===d.menu ? null : d.menu; render(); return; }
   if (d.edit) { var c=(S.data.comments||[]).filter(function(x){return x.id===d.edit})[0]; S.menu=null; S.editing=d.edit; S.draft=c?c.text:''; render(); var b=$('#wv-com'); if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length)} return; }
   if (d.cancel) { S.editing=null; S.draft=''; render(); return; }
@@ -630,7 +644,7 @@ document.addEventListener('click', function(e){
   if (d.post) { postComment(); return; }
 });
 document.addEventListener('input', function(e){
-  if (e.target.id==='wv-name') { var v=e.target.value, ok=!!v.trim(); me.name=v; e.target.classList.toggle('ok',ok); var b=$('#sendvote'); if(b){b.classList.toggle('off',!ok); b.textContent = ok ? (S.after==='comments'?'Continue':'Send my vote') : 'Add your name to '+(S.after==='comments'?'comment':'vote')}
+  if (e.target.id==='wv-name') { var v=e.target.value, ok=!!v.trim(); me.name=v; e.target.classList.toggle('ok',ok); var b=$('#sendvote'); if(b){b.classList.toggle('off',!ok); b.textContent = ok ? (S.after==='comments'||S.after==='idea'?'Continue':'Send my vote') : 'Add your name to '+(S.after==='comments'?'comment':S.after==='idea'?'suggest':'vote')}
     var ini=$('#ini'); if(ini) ini.textContent = initials(v); if (me.face==='initial'){var bf=$('#bigface span'); if(bf) bf.textContent=initials(v)} }
   if (e.target.id==='wv-com') S.draft = e.target.value;
 });
