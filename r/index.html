@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby name poll results · Little Monsters</title>
+<meta name="description" content="See which name won">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Baby name poll results · Little Monsters">
+<meta property="og:description" content="See which name won">
+<meta property="og:image" content="https://littlemonsters.app/assets/share-poll.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bdeedd">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Jost:wght@500;600;700;800&family=Anton&display=swap">
+<!--
+  littlemonsters.app/p/?c=<code>  — a poll opened in a browser, no app (tracker acc5, step 2: wv21).
+  littlemonsters.app/r/?c=<code>  — the same page, reached from "Share the winner" (its own link picture).
+  Built 9 Dec 2026 from the approved boards WV2–WV6, WV9, WV10 (phone) and WV12–WV12-7 (computer),
+  Monster Pass Canvas, page 5 · Polls. Reads the online part (script 010): poll_page, web_vote,
+  web_comment, web_comment_edit, web_comment_delete, web_idea — with the app's PUBLIC key only.
+  The page is the same file in p/index.html and r/index.html: edit one, copy over the other.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',sans-serif;color:#182c4c;background:var(--page,#e3f6f0);min-height:100vh;min-height:100dvh}
+a{color:#182c4c}
+button{cursor:pointer;font-family:inherit;color:inherit}
+img{display:block}
+[hidden]{display:none!important}
+.j{font-family:'Jost',sans-serif}
+@keyframes wvPop{0%{opacity:0;transform:scale(.6) translateY(30px)}60%{opacity:1;transform:scale(1.06) translateY(-6px)}100%{opacity:1;transform:none}}
+@keyframes wvUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes wvBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wvConf{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120px) rotate(260deg)}}
+@keyframes wvFade{from{opacity:0}to{opacity:1}}
+@keyframes wUnfold{from{grid-template-rows:0fr}to{grid-template-rows:1fr}}
+@keyframes wShow{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes wvMedal{0%{opacity:0;transform:scale(.3) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(12deg)}}
+@keyframes wvGoldSweep{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
+@keyframes wvGlass{0%{transform:translateX(-160%) skewX(-18deg)}40%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes lmTwinkle{0%,70%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1.15) rotate(45deg)}84%,100%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@keyframes lmGlint{0%,62%{transform:translateX(-140%) skewX(-20deg)}78%,100%{transform:translateX(300%) skewX(-20deg)}}
+@keyframes lmBarA{0%,100%{transform:scaleY(.35)}25%{transform:scaleY(.8)}50%{transform:scaleY(.55)}75%{transform:scaleY(1)}}
+@keyframes lmBarB{0%,100%{transform:scaleY(.7)}30%{transform:scaleY(.4)}60%{transform:scaleY(.95)}85%{transform:scaleY(.6)}}
+@keyframes lmBarC{0%,100%{transform:scaleY(.5)}35%{transform:scaleY(1)}65%{transform:scaleY(.3)}85%{transform:scaleY(.75)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[data-mv],[data-mv] *{animation:none!important}}
+
+/* ---------- the phone page (also the right panel on a computer) ---------- */
+#app{position:relative;max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:19;height:48px;padding:0 14px 0 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.brand{font-family:'Jost',sans-serif;font-size:16px;font-weight:800;letter-spacing:-.01em;color:#182c4c;text-decoration:none}
+.getbtn{height:32px;padding:0 14px;border-radius:16px;background:#182c4c;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;text-decoration:none;border:0}
+.main{flex:1;display:flex;flex-direction:column}
+.cta{height:56px;border-radius:28px;background:linear-gradient(135deg,#4edcae,#2bbf9b);color:#fff;box-shadow:0 10px 24px rgba(43,191,155,.32);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;width:100%}
+.cta[disabled],.cta.off{background:rgba(24,44,76,.08);color:rgba(24,44,76,.45);box-shadow:none;cursor:default}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.5);border-top-color:#fff;animation:spin .8s linear infinite}
+.bar{position:sticky;bottom:0;z-index:18;padding:14px 22px calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.85);box-shadow:0 -8px 24px rgba(24,44,76,.06);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.small{margin-top:8px;text-align:center;font-size:12px;font-weight:500;color:#5c7396}
+.ul{color:#182c4c;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(24,44,76,.3);background:none;border:0;padding:0;font-size:inherit}
+.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.75);color:var(--ink);font-size:11.5px;font-weight:600}
+.face{border-radius:8px;object-fit:cover;background:#fdf3e4;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Jost',sans-serif;font-weight:700;color:#5b3fa6;flex-shrink:0}
+.err{margin-top:10px;text-align:center;font-size:13px;font-weight:500;color:#d6453a}
+.foot{padding:12px 22px calc(12px + env(safe-area-inset-bottom));text-align:center}
+.foot .links{margin-top:8px;font-size:11.5px;font-weight:500;color:#4a5d7e}
+.foot .links a{color:#4a5d7e;text-decoration:underline;text-underline-offset:2px}
+.foot .tm{margin-top:4px;font-size:8.5px;font-weight:500;line-height:1.4;color:#4a5d7e;opacity:.7}
+.badge{display:inline-block;height:56px;line-height:0}
+.badge img{height:56px;width:auto}
+
+/* vote */
+.hero{position:relative;height:212px;flex-shrink:0}
+.hero img{position:absolute;left:50%;top:18px;width:300px;height:210px;margin-left:-150px;object-fit:cover;object-position:50% 0%;filter:drop-shadow(0 14px 18px rgba(24,44,76,.22))}
+.sheet{position:relative;flex:1;padding:22px 22px 26px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0px,var(--tint88) 210px,rgba(255,255,255,.7) 300px);border-top:1px solid rgba(255,255,255,.85);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.row{position:relative;width:100%;height:68px;border-radius:20px;border:1.5px solid #e6edf6;background:linear-gradient(90deg,rgba(255,255,255,.82) 40%,var(--tint) 100%);overflow:hidden;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;transition:height .2s,border-color .2s}
+.row.on{height:80px;border:2px solid #2bbf9b}
+.row .art{position:absolute;right:10px;top:-16px;width:112px;height:112px;pointer-events:none}
+.row .art img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(24,44,76,.18))}
+.dot{position:relative;width:26px;height:26px;flex-shrink:0;border-radius:13px;border:2px solid #b9c7da;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center}
+.dot.sq{border-radius:8px}
+.on .dot{border:0;background:#2bbf9b}
+.rname{position:relative;font-family:'Jost',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.none{height:56px;border-radius:20px;border:1.5px solid #e6edf6;background:rgba(255,255,255,.6);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:15px;font-weight:600;color:#4a5d7e;text-align:left;width:100%}
+.none.on{border:2px solid #2bbf9b}
+.none .ring{width:26px;height:26px;flex-shrink:0;border-radius:13px;border:2px solid #b9c7da;background:#fff}
+.none.on .ring{border:7px solid #2bbf9b}
+.sug{margin-top:10px;width:100%;height:56px;border-radius:20px;border:1.5px dashed rgba(92,115,150,.35);background:rgba(255,255,255,.45);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:15px;font-weight:600;color:#182c4c;text-align:left}
+.sugbox{margin-top:10px;padding:12px;border-radius:20px;background:#f5f8fc;animation:wShow .22s ease-out both}
+.field{width:100%;height:48px;border-radius:15px;background:#fff;border:1.5px solid #e6edf6;padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;color:#182c4c;outline:none}
+.field:focus{border-color:#2bbf9b}
+
+/* name */
+.pad{padding:12px 24px 20px;display:flex;flex-direction:column;flex:1}
+.back{width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;border:0}
+.title{margin:14px 0 0;font-family:'Jost',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.lead{margin:8px 0 0;max-width:310px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e}
+.lbl{font-size:13px;font-weight:600;color:#4a5d7e}
+.namefield{margin-top:8px;height:56px;border-radius:18px;border:2px solid #dfe7f1;background:#fff;padding:0 18px;font-family:inherit;font-size:16px;font-weight:500;color:#182c4c;outline:none;width:100%}
+.namefield.ok{border-color:#2bbf9b}
+.faces{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.faces button{aspect-ratio:1;border-radius:18px;border:3px solid transparent;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.faces button.on{border-color:#2bbf9b}
+.faces img{width:100%;height:100%;object-fit:cover}
+
+/* results */
+.mcard{position:relative;width:286px;height:367px;margin-top:8px}
+.mcard .in{position:absolute;left:0;top:0;width:367px;height:470px;transform:scale(.78);transform-origin:0 0;overflow:hidden;box-shadow:0 18px 40px rgba(24,44,76,.16)}
+.glass2{position:relative;z-index:2;margin:18px -20px 0;min-height:420px;padding:20px 20px 28px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0px,var(--tint88) 220px,rgba(255,255,255,.78) 340px);border-top:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.res{position:relative;min-height:84px;border-radius:20px;border:1.5px solid #e6edf6;background:linear-gradient(90deg,rgba(255,255,255,.82) 38%,var(--tint) 100%);overflow:hidden;padding:13px 16px}
+.res.mine{border:2px solid #2b7fe0}
+.res .art{position:absolute;right:-2px;top:50%;margin-top:-60px;width:120px;height:120px}
+.res .art img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(24,44,76,.18))}
+.track{position:relative;margin-top:8px;display:block;height:6px;border-radius:3px;background:rgba(24,44,76,.08);overflow:hidden}
+.track span{display:block;height:6px;border-radius:3px;background:#b9c7da;transform-origin:0 50%;animation:wvBar .9s cubic-bezier(.22,.8,.24,1) both}
+
+/* comments */
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm .who{font-size:12px;font-weight:600;color:#4a5d7e;display:flex;align-items:center;gap:6px}
+.cm .who i{font-style:normal;font-weight:500;color:#5c7396}
+.bub{margin-top:4px;display:inline-block;max-width:100%;padding:10px 13px;border-radius:4px 16px 16px 16px;background:rgba(255,255,255,.85);color:#182c4c;font-size:14px;font-weight:500;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.bub.me{background:#2bbf9b;color:#fff}
+.dots{margin-left:auto;width:32px;height:32px;padding:0;border:0;border-radius:16px;background:transparent;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center}
+.dots span{width:4px;height:4px;border-radius:2px;background:#9bb0cc}
+.menu{position:absolute;z-index:8;right:0;bottom:calc(100% - 4px);transform-origin:100% 100%;width:168px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(24,44,76,.16);animation:wvUp .18s ease-out both}
+.menu button{width:100%;height:44px;padding:0 12px;border:0;border-radius:11px;background:transparent;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#182c4c;text-align:left}
+.menu button.red{color:#d6453a}
+.composer{position:sticky;bottom:0;z-index:31;min-height:76px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);border-top:1px solid #e6edf6;display:flex;align-items:center;gap:10px}
+.composer input{flex:1;min-width:0;height:46px;border-radius:23px;border:1.5px solid #dfe7f1;background:#f4f7fb;padding:0 16px;font-family:inherit;font-size:16px;font-weight:500;color:#182c4c;outline:none}
+.send{width:46px;height:46px;flex-shrink:0;border:0;border-radius:23px;background:linear-gradient(135deg,#4edcae,#2bbf9b);color:#fff;box-shadow:0 10px 24px rgba(43,191,155,.32);display:flex;align-items:center;justify-content:center}
+.editing{position:absolute;left:0;right:0;bottom:100%;height:36px;padding:0 16px;background:#e3f6f0;border-top:1px solid #c9eedd;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#1c6e58;animation:wvUp .2s ease-out both}
+.modal{position:fixed;z-index:40;inset:0;background:rgba(24,44,76,.38);display:flex;align-items:center;justify-content:center;padding:0 28px;animation:wvFade .2s ease-out both}
+.modal .box{width:100%;max-width:360px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(24,44,76,.28);animation:wvPop .32s cubic-bezier(.3,.8,.3,1) both}
+
+/* ended */
+.gold{position:relative;z-index:2;width:286px;height:56px;border-radius:0 0 24px 24px;background:linear-gradient(90deg,#f4c94f 0%,#fbe5a0 100%);box-shadow:0 12px 24px rgba(214,150,20,.24);display:flex;align-items:center;justify-content:center;gap:8px;animation:wvUp .5s ease-out .5s both}
+
+/* ---------- a computer: the poll on the left, the phone page in a panel on the right (WV12) ---------- */
+#left{display:none}
+@media (min-width:900px){
+  body{background:var(--deskbg)}
+  #wrap{display:flex;min-height:100vh}
+  #left{display:block;flex:1;min-width:0;padding:40px 48px 40px 96px}
+  #app{flex:0 0 470px;max-width:470px;margin:0;height:100vh;overflow-y:auto;position:sticky;top:0;box-shadow:-18px 0 40px rgba(24,44,76,.08);border-radius:0}
+  #app .top{display:none}
+  #app .pollhead{display:none}
+  #app .sheet.deskflat{border-radius:28px 28px 0 0}
+  #app .getlink{display:none}
+}
+@media (min-width:900px) and (max-width:1200px){#left{padding-left:56px}}
+.dl{max-width:560px}
+.dl h1{margin:42px 0 0;font-family:'Jost',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.dl .glass{border-radius:26px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <aside id="left" aria-label="About this poll"></aside>
+  <div id="app"><div class="main" id="view"><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:80px 0"><span class="spin" style="border-color:rgba(24,44,76,.15);border-top-color:#2bbf9b;width:28px;height:28px"></span></div></div></div>
+</div>
+<div id="layer"></div>
+<script src="/assets/qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+// ---- the app's online part (public key: the rules decide what a browser can see) ----
+var SB = 'https://zpygdyhmybugukkewarm.supabase.co', KEY = 'sb_publishable_hyjUNKnptGJbjz-s7YL-eg_OnBCVa-P';
+var ART = SB + '/storage/v1/object/public/art/monsters/monster-';
+var PLAY = 'https://play.google.com/store/apps/details?id=app.littlemonsters.mobile';
+var PKG = 'app.littlemonsters.mobile';
+
+// ---- the 14 poll looks (src/store/pollLooks.ts) and their designed monsters ----
+var LOOKS = {
+  sky:{top:['#b4cbf2','#9dbbee'],ink:'#3d63b8',tint:'#eaf1fd'}, mint:{top:['#bdeedd','#8fdcc3'],ink:'#1c6e58',tint:'#e3f6f0'},
+  pink:{top:['#fccbe0','#f5a9cb'],ink:'#a8346f',tint:'#fde7f1'}, sunny:{top:['#fde7a8','#f7d57a'],ink:'#8a6420',tint:'#fdf3e4'},
+  lilac:{top:['#d7cbf5','#bba7ec'],ink:'#5b3fa6',tint:'#efe9fb'}, peach:{top:['#fdd5c1','#f7b493'],ink:'#a8532e',tint:'#fdece4'},
+  coral:{top:['#ffc9bf','#fca596'],ink:'#a83a2a',tint:'#feebe7'}, aqua:{top:['#bfeef0','#8fdde3'],ink:'#17707a',tint:'#e2f7f8'},
+  lime:{top:['#e2f3b0','#c9e67e'],ink:'#4f6b12',tint:'#f2f9dd'}, orchid:{top:['#f0c6f2','#e0a2e6'],ink:'#8a2f93',tint:'#fbe9fc'},
+  sand:{top:['#f1e2c9','#e3caa2'],ink:'#7a5a2c',tint:'#f9f2e6'}, slate:{top:['#cfd8e6','#b1bfd4'],ink:'#3c4d68',tint:'#eef2f7'},
+  midnight:{top:['#2c3e66','#1d2a4a'],ink:'#2f4a85',tint:'#e8eefb',dark:1}, plum:{top:['#4a2f63','#33204a'],ink:'#5b3fa6',tint:'#f1eafb',dark:1}
+};
+var LOOK_ART = {mint:[1991,1],sky:[2331],sunny:[1950],pink:[2444],lilac:[1336],peach:[1820],coral:[2491],aqua:[2542],lime:[2001],orchid:[1660],sand:[2565],slate:[533],midnight:[975]};
+// the free faces a browser voter can pick (board WV3)
+var FACES = [[64,'Eira','#e3f6f0'],[7,'Nova','#eaf0fd'],[1648,'Estella','#fdf3e4'],[66,'Eloise','#fde7f1'],[109,'Winifred','#efe9fb'],[2044,'Zendaya','#ffe9d6'],[778,'Jesus','#e3f0ff'],[115,'Anders','#fff4dc']];
+// the Match card's colours when the poll's copy doesn't carry a name's own card colour (mint, as on the boards)
+var CARD = {main:'#1FA878', lite:'#7FD6B3'};
+var TILES = ['#fdf3e4','#fde7f1','#eaf0fd','#e3f6f0','#efe9fb','#ffe9d6'];
+
+// ---- small helpers ----
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(s,r){return (r||document).querySelector(s)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem('lm-'+k);if(v===null)localStorage.removeItem('lm-'+k);else localStorage.setItem('lm-'+k,v)}catch(e){return null}}
+function mix(hex,a){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(255+(r-255)*a)+','+Math.round(255+(g-255)*a)+','+Math.round(255+(b-255)*a)+')'}
+function rgba(hex,a){var n=parseInt(hex.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function art(id){return id==null||id===''?'':ART+id+'.webp'}
+function img(src,alt,style){return src?'<img src="'+esc(src)+'" alt="'+esc(alt||'')+'" style="'+(style||'')+'" onerror="this.style.visibility=\'hidden\'">':''}
+function initials(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean);return w.length>=2?(w[0][0]+w[1][0]).toUpperCase():w.length?w[0][0].toUpperCase():'?'}
+function tileOf(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return TILES[h%TILES.length]}
+function ago(ms){var s=(Date.now()-ms)/1000;if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<172800)return 'yesterday';return Math.floor(s/86400)+' days ago'}
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dayOf(ms){var d=new Date(ms),now=new Date();var diff=(d-now)/86400000;if(diff<6.5)return DAYS[d.getDay()];return d.getDate()+' '+MONTHS[d.getMonth()]}
+function left(ms){var s=(ms-Date.now())/1000;if(s<=0)return 'Closing now';if(s<3600)return Math.max(1,Math.round(s/60))+' min left';if(s<86400){var h=Math.round(s/3600);return h+(h===1?' hour left':' hours left')}var d=Math.round(s/86400);return d+(d===1?' day left':' days left')}
+
+// ---- icons (the boards' 24-unit line icons) ----
+function ic(d,size,stroke,w){return '<svg aria-hidden="true" width="'+(size||16)+'" height="'+(size||16)+'" viewBox="0 0 24 24" fill="none" stroke="'+(stroke||'currentColor')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var I = {
+  down:'<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  back:'<path d="m15 5-7 7 7 7"/>',
+  plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  send:'<path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5z"/>',
+  pencil:'<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>',
+  bin:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  swipe:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  crown:'<path d="M4 18h16l-1.5-10-4.5 4-2-6-2 6-4.5-4z" fill="#f2b01e" stroke="#f2b01e"/>',
+  spark:'<path d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z" fill="#fff6c8" stroke="none"/>'
+};
+var MEDAL = '<svg width="68" height="84" viewBox="0 0 68 84"><path d="M20 40 L10 76 L20 70 L26 80 L34 50 Z" fill="#e2353f"></path><path d="M48 40 L58 76 L48 70 L42 80 L34 50 Z" fill="#f04650"></path><path d="M34 50 L26 80 L30 72 Z" fill="#b8222c" opacity=".35"></path><circle cx="34" cy="31" r="28" fill="#ffd84d"></circle><circle cx="34" cy="31" r="21.5" fill="#f9b928"></circle><svg x="19" y="16" width="30" height="30" viewBox="0 0 24 24"><path d="M7 4h10v4.5a5 5 0 0 1-10 0z" fill="#ffe873"></path><path d="M7 6H4.5a.5.5 0 0 0-.5.5C4 9 5.5 10.5 7.6 10.8M17 6h2.5a.5.5 0 0 1 .5.5c0 2.5-1.5 4-3.6 4.3" fill="none" stroke="#ffe873" stroke-width="1.7" stroke-linecap="round"></path><path d="M10.5 13.2h3l.5 3.3h-4z" fill="#ffe873"></path><rect x="7.5" y="16.5" width="9" height="3.2" rx="1.2" fill="#ffe873"></rect><path d="M9.2 5.6v2.6" stroke="#fffbe0" stroke-width="1.4" stroke-linecap="round"></path></svg></svg>';
+
+// ---- who this browser is: a random id it keeps (never shown to anyone), the name typed once, the face picked ----
+function browserId(){var b=store('browser');if(b&&/^[A-Za-z0-9_-]{16,64}$/.test(b))return b;var a=new Uint8Array(18);(window.crypto||window.msCrypto).getRandomValues(a);b=Array.prototype.map.call(a,function(x){return 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'[x&63]}).join('');store('browser',b);return b}
+var BROWSER = browserId();
+var me = {name: store('voter-name')||'', face: store('voter-face')||'initial'};
+// the face picked, as saved online (script 017): a name id, or null for "your initials"
+function faceId(){ return /^\d+$/.test(String(me.face)) ? Number(me.face) : null }
+
+// ---- the link: /p/?c=K7M2QX4P or /r/?c=…; an older /p/<code> path still works ----
+var q = new URLSearchParams(location.search);
+var CODE = String(q.get('c')||q.get('code')||(location.pathname.match(/\/[pr]\/([A-Za-z0-9]{8})/)||[])[1]||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+var WINNER_LINK = /^\/r\//.test(location.pathname);
+var IS_ANDROID = /android/i.test(navigator.userAgent);
+function openApp(){ // the app opens the poll from its link; with no app, Google Play
+  var path = 'littlemonsters.app/p/?c=' + CODE;
+  if (IS_ANDROID) location.href = 'intent://' + path + '#Intent;scheme=https;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  else location.href = PLAY;
+}
+
+// ---- talking to the online part ----
+function rpc(fn,args){
+  return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})
+    .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){var m=(j&&(j.message||j.hint))||'failed';throw new Error(m)}return j})});
+}
+var PROBLEM = {
+  'name needed':'Add your name first', 'pick a name':'Pick a name first', 'one name only':'This poll takes one name',
+  'not in the poll':"That name isn't in the poll", 'poll closed':'This poll has closed', 'private poll':'This poll is for invited people',
+  'unknown poll':"This poll isn't here any more", 'too many votes':'This poll is full', 'comments off':'Comments are off for this poll',
+  'empty comment':'Write something first', 'comment too long':'That comment is too long (500 letters at most)', 'too many comments':'Too many comments for now. Try again in a few minutes',
+  'not your comment':"That comment can't be changed from here", 'ideas off':"This poll doesn't take name ideas", 'bad idea':'Type one first name (30 letters at most)',
+  'already in the poll':"That name is already in the poll", 'already suggested':'Someone already suggested that name', 'too many ideas':"That's all the ideas this poll takes"
+};
+function problem(e){var m=String(e&&e.message||'');for(var k in PROBLEM)if(m.indexOf(k)>=0)return PROBLEM[k];return navigator.onLine===false?'No connection. Check your internet and try again':'Something went wrong. Try again in a moment'}
+
+// ---- the page's state ----
+var S = {data:null, view:'vote', pick:[], none:false, idea:'', sugOpen:false, busy:false, err:'', after:'voted', menu:null, editing:null, confirm:null, draft:''};
+var P = function(){return S.data && S.data.poll || {}};
+function perms(){return P().permissions||{}}
+function names(){return (P().options&&P().options.names)||[]}
+function optArt(n){var o=P().options||{};if(P().showMonsters===false)return '';return art(o.art&&o.art[n])}
+function owner(){return (S.data&&S.data.owner)||{}}
+function first(){return owner().name||''}
+function ownerFull(){var o=owner();return [o.name,o.lastName].filter(Boolean).join(' ')}
+function firstOr(word){return first()||word}
+function look(){return LOOKS[P().look]||LOOKS.mint}
+function isOpen(){return S.data && S.data.state==='open'}
+function myChoices(){var m=S.data&&S.data.mine;return (m&&m.choices)||[]}
+
+function paint(){
+  var L = look(), root = document.documentElement.style;
+  root.setProperty('--ink', L.ink); root.setProperty('--tint', L.tint); root.setProperty('--tint88', rgba(L.tint,.88));
+  var bg;
+  if (S.view==='vote') bg = 'linear-gradient(180deg,'+L.top[0]+' 0px,'+L.top[1]+' 360px,'+L.tint+' 100%)';
+  else bg = 'linear-gradient(180deg,'+L.top[0]+' 0px,'+L.tint+' 420px,#f6fbf9 100%)';
+  root.setProperty('--bg', bg); root.setProperty('--page', L.tint);
+  root.setProperty('--deskbg', 'linear-gradient(180deg,'+mix(L.top[0],.55)+' 0%,'+L.tint+' 100%)');
+  var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', L.top[0]);
+}
+
+// ---- pieces shared by the steps ----
+function topBar(){return '<div class="top"><a class="brand" href="/">Little Monsters</a><button class="getbtn" type="button" data-go="get">'+ic(I.down,13,'#fff',2.4)+'Get the app</button></div>'}
+function ownerFace(size,r){var o=owner(),s='width:'+size+'px;height:'+size+'px;border-radius:'+(r||Math.round(size/3))+'px;';
+  if(o.photo) return img(o.photo,'','object-fit:cover;flex-shrink:0;'+s);
+  if(o.monster!=null) return img(art(o.monster),'','object-fit:cover;background:#fdf3e4;flex-shrink:0;'+s);
+  return '<span class="face" style="'+s+'font-size:'+Math.round(size*.42)+'px;border:0">'+esc(initials(ownerFull()))+'</span>'}
+function voterFace(name,size,face){
+  var s='width:'+size+'px;height:'+size+'px;border-radius:'+Math.round(size*.33)+'px;';
+  var f = face!=null && face!=='initial' ? FACES.filter(function(x){return String(x[0])===String(face)})[0] : null;
+  // a face saved online that isn't one of the 8 (a name id) still shows its monster
+  if (!f && face!=null && face!=='initial' && /^\d+$/.test(String(face))) f = [Number(face),'','#fdf3e4'];
+  if (f) return '<span class="face" style="'+s+'background:'+f[2]+'">'+img(art(f[0]),'','width:100%;height:100%;object-fit:cover')+'</span>';
+  return '<span class="face" style="'+s+'background:'+tileOf(name||'?')+';font-size:'+Math.round(size*.36)+'px">'+esc(initials(name))+'</span>';
+}
+function footer(){return '<div class="foot"><a class="badge" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a><div class="links"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></div><div class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</div></div>'}
+function headLine(){ // "by Iris Bloom · 36 voted · 2 days left"
+  var bits = []; if (ownerFull()) bits.push('by '+ownerFull());
+  bits.push((S.data.voteCount||0)+' voted');
+  if (S.data.state==='closed') bits.push('Closed'); else if (S.data.endsAt) bits.push(left(S.data.endsAt));
+  return '<div class="pollhead"><div style="display:flex;align-items:center;gap:8px">'+ownerFace(24,8)+'<span style="font-size:12.5px;font-weight:600;color:#4a5d7e">'+esc(bits.join(' · '))+'</span></div><h1 style="margin:8px 0 0;font-size:20px;font-weight:600;line-height:1.3">'+esc(P().title||'Baby name poll')+'</h1></div>'}
+function matchCard(name, won){ // the Match card at 78 % (board WV5 / WV10)
+  var o=P().options||{}, c=(o.colour&&o.colour[name])||CARD, mean=o.meaning&&o.meaning[name];
+  var a = optArt(name);
+  var h = '<div class="mcard" data-mv style="animation:wvPop .55s cubic-bezier(.3,.8,.3,1) both"><div class="in" style="border-radius:'+(won?'30px 30px 0 0':'30px')+';background:'+mix(c.main,.16)+'">'
+    + (a ? img(a, name+"'s monster", 'position:absolute;left:13px;top:31px;width:340px;height:305px;object-fit:contain;filter:drop-shadow(0 22px 15px rgba(24,44,76,.34))') : '')
+    + '<div class="j" style="position:absolute;left:0;right:0;top:'+(a?341:160)+'px;height:60px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;line-height:1.3;text-transform:uppercase;white-space:nowrap;color:'+c.main+'">'+esc(name)+'</div>'
+    + (mean ? '<div style="position:absolute;left:18px;right:18px;top:403px;bottom:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span aria-hidden="true" style="width:28px;height:2px;margin-bottom:6px;border-radius:1px;background:'+c.lite+'"></span><div style="font-size:15px;font-style:italic;font-weight:400;line-height:1.4;color:#6b7f9c">“'+esc(String(mean).toLowerCase().replace(/^\w/,function(x){return x}))+'”</div></div>' : '')
+    + '</div>';
+  if (won) h += '<span aria-hidden="true" style="position:absolute;z-index:5;inset:0;border-radius:30px 30px 0 0;padding:7px 7px 0 7px;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 40%,rgba(255,250,228,.85) 47%,#fff 50%,rgba(255,250,228,.85) 53%,rgba(255,255,255,0) 60%,rgba(255,255,255,0) 100%) 100% 0/320% 100% no-repeat,linear-gradient(90deg,#f4c94f 0%,#fbe5a0 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:wvGoldSweep 1.6s ease-in-out .7s both;pointer-events:none"></span>'
+    + '<span aria-hidden="true" data-mv style="position:absolute;z-index:6;right:-20px;top:-18px;width:68px;height:84px;transform-origin:50% 30%;animation:wvMedal .7s cubic-bezier(.3,1.5,.5,1) .9s both;filter:drop-shadow(0 8px 10px rgba(24,44,76,.22))">'+MEDAL+'</span>';
+  return h + '</div>';
+}
+
+// ---- step 1 · Vote (board WV2) ----
+function viewVote(){
+  var p = P(), L = look(), pr = perms(), multi = !!pr.multiVote, la = LOOK_ART[p.look||'mint'];
+  var topArt = p.showMonsters===false ? '' : (p.art!=null ? art(p.art) : la ? art(la[0]) : '');
+  var flip = p.art==null && la && la[1];
+  var h = topBar() + '<div class="hero deskhide">' + (topArt ? img(topArt,'', 'transform:'+(flip?'scaleX(-1)':'none')) : '') + '</div>';
+  h += '<div class="sheet deskflat"><div class="pollhead">'
+    + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="display:inline-flex;align-items:center;gap:8px">'+ownerFace(28,10)+'<span style="font-size:12.5px;font-weight:600;color:#5c7396">'+(ownerFull()?'by '+esc(ownerFull()):'')+'</span></span>'
+    + '<span style="font-size:11.5px;font-weight:600;color:#5c7396;white-space:nowrap">'+(S.data.voteCount||0)+' voted</span></div>'
+    + '<h1 style="margin:12px 0 0;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.2px">'+esc(p.title||'Baby name poll')+'</h1>'
+    + (p.desc ? '<p style="margin:4px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#5c7396">'+esc(p.desc)+'</p>' : '')
+    + '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">'+(S.data.endsAt?'<span class="chip">'+ic(I.clock,12)+esc(left(S.data.endsAt))+'</span>':'')+'<span class="chip">'+ic(I.check,12)+'No app needed</span></div></div>';
+  h += '<h2 style="margin:24px 0 0;font-size:17px;font-weight:600">'+(multi?'Pick the names you like':'Pick a name')+'</h2><div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">';
+  names().forEach(function(n){
+    var on = S.pick.indexOf(n)>=0;
+    h += '<button type="button" class="row'+(on?' on':'')+'" data-pick="'+esc(n)+'" aria-pressed="'+on+'">'
+      + (optArt(n) ? '<span class="art">'+img(optArt(n), n+"'s monster")+'</span>' : '')
+      + '<span class="dot'+(multi?' sq':'')+'">'+(on?ic(I.check,14,'#fff',3):'')+'</span><span class="rname">'+esc(n)+'</span></button>';
+  });
+  if (pr.noneOfAbove) h += '<button type="button" class="none'+(S.none?' on':'')+'" data-none="1" aria-pressed="'+S.none+'"><span class="ring"></span>None of the above</button>';
+  h += '</div>';
+  if (pr.suggestNames) {
+    if (!S.sugOpen) h += '<button type="button" class="sug" data-sug="open" aria-label="Suggest a name, optional"><span style="width:34px;height:34px;border-radius:11px;background:var(--tint);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--ink)">'+ic(I.plus,18,'currentColor',2.4)+'</span>Suggest a name<span style="margin-left:auto;height:22px;padding:0 9px;border-radius:11px;background:#eef2f8;font-size:10.5px;font-weight:600;color:#6b7f9c;display:inline-flex;align-items:center">Optional</span></button>'
+      + '<div style="margin-top:8px;text-align:center;font-size:11.5px;font-weight:500;color:#6b7f9c">'+(S.idea?'You suggested '+esc(S.idea)+'. It joins the poll when '+esc(firstOr('the owner'))+' next opens it':'Not on the list? Suggest it, and '+esc(firstOr('the poll\'s owner'))+' can add it')+'</div>';
+    else h += '<div class="sugbox"><label for="wv-idea" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your name idea</label><input id="wv-idea" class="field" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Your name idea" value="'+esc(S.idea)+'"><div style="margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:6px"><button type="button" data-sug="close" style="padding:11px 16px;border:0;background:transparent;font-size:13.5px;font-weight:600;color:#6b7f9c">Cancel</button><button type="button" data-sug="add" class="cta" style="height:42px;width:auto;padding:0 18px;font-size:14px">Add to poll</button></div></div>';
+  }
+  if (pr.comments) {
+    var cs = S.data.comments||[], last = cs[cs.length-1];
+    h += '<button type="button" data-go="comments" style="margin-top:22px;display:flex;align-items:center;gap:10px;color:#182c4c;background:none;border:0;padding:0;text-align:left;width:100%"><span style="width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;color:var(--ink);flex-shrink:0">'+ic(I.chat,18)+'</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:14.5px;font-weight:600">'+(cs.length? cs.length+(cs.length===1?' comment':' comments') : 'Comments')+'</span><span style="font-size:12.5px;font-weight:500;color:#5c7396;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(last?'“'+esc(last.text)+'” · '+esc(last.who):'Be the first to say something')+'</span></span><span style="margin-left:auto;color:#6b7f9c">'+ic(I.arrow,16)+'</span></button>';
+  }
+  h += '</div>';
+  var has = S.pick.length || S.none;
+  var label = S.none ? 'Vote: none of these' : S.pick.length===1 ? 'Vote for '+S.pick[0] : S.pick.length ? 'Vote for '+S.pick.length+' names' : '';
+  h += '<div class="bar">'+(has?'<button type="button" class="cta" data-vote="1" data-mv style="animation:wvUp .25s ease-out both">'+(S.busy?'<span class="spin"></span>':esc(label))+'</button>':'<span class="cta off">Pick a name to vote</span>')
+    + (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')
+    + '<div class="small">No app or sign-up · <button type="button" class="ul" data-open="1">Have the app? Open it</button></div></div>';
+  return h;
+}
+
+// ---- step 2 · Who's voting? (board WV3) ----
+function viewName(){
+  var forComment = S.after==='comments';
+  var picked = S.none ? 'none of these' : S.pick.join(', ');
+  var cur = me.face==='initial' ? null : FACES.filter(function(f){return String(f[0])===String(me.face)})[0];
+  var h = topBar() + '<div class="pad"><button type="button" class="back" data-go="'+(forComment?'comments':'vote')+'" aria-label="'+(forComment?'Back to the comments':'Back to the poll')+'">'+ic(I.back,18,'#182c4c',2.4)+'</button>'
+    + '<div style="margin-top:-30px;display:flex;flex-direction:column;align-items:center;text-align:center">'
+    + '<div data-mv style="position:relative;width:112px;height:112px;animation:wvPop .5s cubic-bezier(.3,.8,.3,1) both"><span id="bigface" style="position:absolute;inset:8px;border-radius:36px;background:'+(cur?cur[2]:'#E5DDFB')+';border:4px solid #fff;box-shadow:0 14px 28px rgba(24,44,76,.14);overflow:hidden;display:flex;align-items:center;justify-content:center">'
+    + (cur ? img(art(cur[0]),'Your picture','width:100%;height:100%;object-fit:cover') : '<span class="j" style="font-size:40px;font-weight:700;color:#5b3fa6">'+esc(initials(me.name))+'</span>')+'</span></div>'
+    + (forComment ? '' : '<span style="margin-top:2px;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)">Your vote: '+esc(picked)+'</span>')
+    + '<h1 class="title">'+(forComment?'Who’s writing?':'Who’s voting?')+'</h1>'
+    + '<p class="lead">'+esc(firstOr('The poll’s owner'))+' sees your name next to your '+(forComment?'comment':'vote')+'</p></div>'
+    + '<label for="wv-name" class="lbl" style="margin-top:18px">Your name</label><input id="wv-name" class="namefield'+(me.name.trim()?' ok':'')+'" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="First and last name" value="'+esc(me.name)+'">'
+    + '<div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between"><span class="lbl">Pick a face</span><span style="font-size:12px;font-weight:500;color:#5c7396">Optional</span></div><div class="faces">'
+    + '<button type="button" data-face="initial" class="'+(me.face==='initial'?'on':'')+'" aria-label="Your initials" style="background:#E5DDFB"><span class="j" id="ini" style="font-size:22px;font-weight:700;color:#5b3fa6">'+esc(initials(me.name))+'</span></button>';
+  FACES.forEach(function(f){h += '<button type="button" data-face="'+f[0]+'" class="'+(String(me.face)===String(f[0])?'on':'')+'" aria-label="'+esc(f[1])+'’s monster" style="background:'+f[2]+'">'+img(art(f[0]),'')+'</button>'});
+  h += '</div><p style="margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:500;line-height:1.5;color:#5c7396">Want your own photo? <button type="button" class="ul" data-go="get">Get the app</button></p>'
+    + '<div aria-hidden="true" style="flex:1;min-height:18px"></div>'
+    + '<button type="button" id="sendvote" class="cta'+(me.name.trim()?'':' off')+'" data-send="1">'+(S.busy?'<span class="spin"></span>':(me.name.trim()?(forComment?'Continue':'Send my vote'):'Add your name to '+(forComment?'comment':'vote')))+'</button>'
+    + (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')
+    + (forComment?'':'<p style="margin:10px 0 0;text-align:center;font-size:12px;font-weight:500;line-height:1.5;color:#5c7396">One vote per phone. You can change it until the poll closes</p>')+'</div>';
+  return h;
+}
+
+// ---- step 3 · Your vote is in! (board WV4) ----
+function viewVoted(){
+  var pick = myChoices(), shown = pick[0]==='~none' ? 'none of these' : pick.join(', ');
+  var colours = ['#2bbf9b','#f2b01e','#e0559a','#5c8ade','#8b6fd6','#f08a5d'], conf = '';
+  for (var i=0;i<16;i++){var k=i%3;conf += '<span aria-hidden="true" data-mv style="position:absolute;left:'+(4+i*6)+'%;top:'+(70+((i*37)%57))+'px;width:'+(k===0?8:k===1?7:10)+'px;height:'+(k===0?12:k===1?7:5)+'px;border-radius:'+(k===1?'50%':k===0?'3px':'1px')+';background:'+colours[i%6]+';opacity:0;animation:wvConf 2.4s ease-in '+((i*0.17)%1.4).toFixed(2)+'s both"></span>'}
+  var noLimit = !S.data.endsAt;
+  var endLine = noLimit ? 'Open this link again once '+firstOr('the owner')+' closes the poll to see who won' : 'Open this link again after '+dayOf(S.data.endsAt)+' to see who won';
+  var h = topBar() + '<div style="position:relative;flex:1;display:flex;flex-direction:column"><div style="position:absolute;left:0;right:0;top:0;height:200px;overflow:hidden;pointer-events:none">'+conf+'</div>'
+    + '<div style="padding:26px 22px 18px;display:flex;flex-direction:column;flex:1"><div style="display:flex;flex-direction:column;align-items:center;text-align:center">'
+    + '<div data-mv style="position:relative;width:120px;height:120px;animation:wvPop .55s cubic-bezier(.3,.8,.3,1) both"><span style="position:absolute;inset:8px">'+voterFace(me.name,104,me.face).replace('class="face" style="','class="face" style="border:4px solid #fff;box-shadow:0 14px 28px rgba(24,44,76,.16);border-radius:38px;font-size:40px;')+'</span><span style="position:absolute;right:0;bottom:2px;width:40px;height:40px;border-radius:20px;background:#2bbf9b;border:3px solid #fff;display:flex;align-items:center;justify-content:center">'+ic(I.check,18,'#fff',3)+'</span></div>'
+    + '<h1 class="j" style="margin:14px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05">Your vote is in!</h1>'
+    + '<p style="margin:8px 0 0;font-size:15px;font-weight:500;line-height:1.5;color:#1c4a3e">You voted for <b style="font-weight:700">'+esc(shown)+'</b>.'+(first()?' '+esc(first())+' will see it':'')+'</p>'
+    + '<button type="button" data-go="results" style="margin-top:14px;height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#182c4c;border:0">See the results'+ic(I.arrow,16)+'</button>'
+    + '<p style="margin:18px 0 0;max-width:330px;text-align:center;font-size:13px;font-weight:500;line-height:1.45;color:#1c4a3e;text-wrap:balance">'+ic(I.clock,13,'#1c4a3e',2.2).replace('<svg','<svg style="vertical-align:-2px;margin-right:5px"')+esc(endLine)+'</p></div>'
+    + '<div data-mv style="position:relative;z-index:3;margin-top:58px;height:148px;flex-shrink:0;animation:wvUp .4s ease-out .25s both"><div style="position:absolute;inset:0;border-radius:26px;background:linear-gradient(135deg,#ece4fd 0%,#dde9fd 100%);box-shadow:0 14px 28px rgba(110,96,200,.16)"></div>'
+    + phonePic(pick[0])
+    + '<button type="button" data-go="get" style="position:absolute;inset:0;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;color:#182c4c;background:none;border:0"><span style="font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.2px">Who will win?</span><span style="margin-top:4px;width:180px;font-size:13px;font-weight:500;line-height:1.45;color:#4a5d7e">We’ll tell you as soon as the poll closes</span><span class="cta" style="margin-top:12px;height:44px;width:auto;padding:0 18px;font-size:15px">Get the app</span></button></div>'
+    + '<button type="button" data-go="get" data-mv style="margin-top:12px;border-radius:24px;padding:14px 16px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;gap:12px;color:#182c4c;animation:wvUp .4s ease-out .4s both;text-align:left;width:100%"><span style="position:relative;width:52px;height:52px;flex-shrink:0;border-radius:16px;background:var(--tint);overflow:hidden">'+img(art(1991),'','position:absolute;left:-10px;top:-2px;width:72px;height:54px;object-fit:cover;object-position:50% 0%;transform:scaleX(-1)')+'</span><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Make your own poll</span><span style="font-size:12.5px;font-weight:500;color:#4a5d7e">Expecting too? Ask your people in the app</span></span>'+ic(I.arrow,16,'#4a5d7e')+'</button>'
+    + '</div></div>' + footer();
+  return h;
+}
+function phonePic(name){ // the phone with the Match page on the "Who will win?" banner (WV4, tweak Phone)
+  var a = name && name!=='~none' ? optArt(name) : '';
+  return '<div aria-hidden="true" style="position:absolute;right:0;top:-60px;width:150px;bottom:0;overflow:hidden;pointer-events:none"><div style="position:absolute;right:8px;top:32px;width:150px;height:300px;border-radius:30px;background:#1d2638;padding:6px;transform:rotate(6deg) scale(.72);transform-origin:80% 0;box-shadow:0 18px 30px rgba(24,44,76,.3)"><div style="position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#eef3f9"><span style="position:absolute;left:50%;top:7px;width:36px;height:10px;margin-left:-18px;border-radius:5px;background:#1d2638"></span>'
+    + '<span style="position:absolute;left:22px;right:22px;top:46px;height:156px;border-radius:12px;background:#d3c4fa"></span><span style="position:absolute;left:17px;right:17px;top:37px;height:156px;border-radius:12px;background:#fcd9e8"></span>'
+    + '<div style="position:absolute;left:12px;right:12px;top:28px;height:156px;border-radius:12px;background:#fdf3e4;overflow:hidden">'+(a?img(a,'','position:absolute;left:50%;top:8px;width:96px;height:96px;margin-left:-48px;object-fit:contain'):'')+'<span class="j" style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:22px;font-weight:800;color:#182c4c">'+esc(name&&name!=='~none'?name:'')+'</span></div>'
+    + '<span style="position:absolute;left:0;right:0;top:210px;bottom:0;background:rgba(255,255,255,.5);border-top:1px solid rgba(255,255,255,.85)"></span><div style="position:absolute;left:0;right:0;top:218px;display:flex;align-items:center;justify-content:center;gap:9px"><span style="width:34px;height:34px;border-radius:17px;background:linear-gradient(160deg,#ea7266,#e05a52)"></span><span style="width:27px;height:27px;border-radius:14px;background:linear-gradient(160deg,#f8d46a,#f2a91e)"></span><span style="width:34px;height:34px;border-radius:17px;background:linear-gradient(160deg,#3fd3ac,#25b899)"></span></div></div></div></div>';
+}
+
+// ---- step 4 · Results (board WV5), and the closed poll (board WV10) ----
+function sortedResults(){
+  var r = S.data.results; if (!r) return null;
+  var list = names().map(function(n){return {n:n, v:(r.votes&&r.votes[n])||0, who:(r.voters&&r.voters[n])||null}});
+  list.sort(function(a,b){return b.v-a.v});
+  var total = list.reduce(function(s,x){return s+x.v},0) + (r.none||0);
+  return {list:list, total:total, none:r.none||0};
+}
+function viewResults(){
+  var closed = S.data.state==='closed', R = sortedResults(), mine = myChoices();
+  var winners = R && R.list.length && R.list[0].v>0 ? R.list.filter(function(x){return x.v===R.list[0].v}) : [];
+  var h = topBar() + '<div style="padding:18px 20px 0;flex:1;overflow-x:clip">' + headLine();
+  if (closed && winners.length) {
+    var w = winners[0].n, tie = winners.length>1;
+    h += '<div style="margin-top:18px;display:flex;flex-direction:column;align-items:center">' + matchCard(w, true)
+      + '<div class="gold"><span class="j" style="font-weight:700;font-size:26px;letter-spacing:-.02em;color:#5c3b00">'+esc(tie ? winners.map(function(x){return x.n}).join(' & ')+' tie!' : w+' won!')+'</span><span aria-hidden="true" style="position:absolute;inset:0;border-radius:0 0 24px 24px;overflow:hidden;pointer-events:none"><span style="position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-18deg);animation:wvGlass 3.4s ease-in-out 2.2s infinite"></span></span></div></div>';
+  } else if (mine.length && mine[0]!=='~none') {
+    h += '<div style="margin-top:18px;display:flex;flex-direction:column;align-items:center"><span style="font-size:12.5px;font-weight:600;color:var(--ink)">'+(mine.length>1?'You picked '+mine.length+' names':'You picked')+'</span>' + matchCard(mine[0], false) + '</div>';
+  } else if (closed) {
+    h += '<div style="margin-top:18px;text-align:center;font-size:14px;font-weight:600;color:#4a5d7e">The poll has closed</div>';
+  }
+  h += '<div class="glass2">';
+  if (R) {
+    h += '<section><div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px"><h2 style="margin:0;font-size:17px;font-weight:600">'+(closed?'Final results':'Results so far')+'</h2><span style="font-size:11.5px;font-weight:500;color:#5c7396">'+R.total+(R.total===1?' vote':' votes')+'</span></div><div style="display:flex;flex-direction:column;gap:10px">';
+    R.list.forEach(function(x,i){
+      var pct = R.total ? Math.round(x.v*100/R.total) : 0, top = winners.length && x.v===R.list[0].v, my = mine.indexOf(x.n)>=0;
+      var faces = '';
+      if (x.who && x.who.length) { faces = '<span style="display:inline-flex">'; x.who.slice(0,3).forEach(function(n,k){faces += '<span style="margin-left:'+(k?-6:0)+'px;display:inline-flex">'+voterFace(n,22).replace('class="face" style="','class="face" style="border-radius:7px;')+'</span>'}); faces += '</span>'; }
+      h += '<div class="res'+(my?' mine':'')+'"><div style="position:relative;padding-right:'+(optArt(x.n)?116:0)+'px">'+(optArt(x.n)?'<span class="art">'+img(optArt(x.n),x.n+"'s monster")+'</span>':'')
+        + '<span style="position:relative;display:flex;align-items:center;gap:7px"><span style="font-size:16px;font-weight:600">'+esc(x.n)+'</span>'+(top?ic(I.crown,14):'')+(my?'<span style="height:20px;padding:0 8px;border-radius:10px;background:#e6f0fd;color:#2b7fe0;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center">Your pick</span>':'')+'<span style="margin-left:auto;font-size:15px;font-weight:700;color:'+(top?'#1c8a6e':'#182c4c')+'">'+pct+'%</span></span>'
+        + '<span class="track"><span style="width:'+(R.list[0].v?Math.max(2,Math.round(x.v/R.list[0].v*86)):0)+'%;max-width:100%;background:'+(top?'#2bbf9b':'#b9c7da')+';animation-delay:'+(0.2+i*0.1).toFixed(1)+'s"></span></span>'
+        + '<span style="position:relative;margin-top:7px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;color:#5c7396">'+faces+x.v+(x.v===1?' vote':' votes')+'</span></div></div>';
+    });
+    if (perms().noneOfAbove && R.none) h += '<div style="padding:4px 6px;font-size:12.5px;font-weight:500;color:#5c7396">None of the above · '+R.none+(R.none===1?' vote':' votes')+'</div>';
+    h += '</div></section>';
+  } else {
+    var until = S.data.endsAt ? 'until '+dayOf(S.data.endsAt) : 'until the poll closes';
+    h += '<section style="border-radius:26px;padding:22px 18px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;gap:14px"><span style="width:46px;height:46px;flex-shrink:0;border-radius:16px;background:#fdf3e4;color:#8a6420;display:flex;align-items:center;justify-content:center">'+ic(I.lock,20)+'</span><span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Results show when the poll closes</span><span style="font-size:13px;font-weight:500;color:#4a5d7e">'+esc(firstOr('The owner'))+' keeps them hidden '+esc(until)+'</span></span></section>';
+  }
+  if (perms().comments) h += '<button type="button" data-go="comments" style="margin-top:16px;width:100%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:12px 14px;text-align:left"><span style="width:36px;height:36px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--ink)">'+ic(I.chat,18)+'</span><span style="font-size:14.5px;font-weight:600">'+((S.data.comments||[]).length?(S.data.comments.length+(S.data.comments.length===1?' comment':' comments')):'Comments')+'</span><span style="margin-left:auto;color:#6b7f9c">'+ic(I.arrow,16)+'</span></button>';
+  if (isOpen()) h += '<button type="button" class="ul" data-go="vote" style="margin:16px auto 0;display:block;font-size:13px">'+(mine.length?'Change my vote':'Vote on this poll')+'</button>';
+  if (closed) h += '<div style="margin-top:22px;text-align:center"><p style="margin:0 0 12px;font-size:14px;font-weight:600">Make your own poll in the app</p></div>';
+  h += '</div></div>' + footer();
+  return h;
+}
+
+// ---- Comments (board WV6) ----
+function viewComments(){
+  var cs = S.data.comments||[], open = isOpen();
+  var h = topBar() + '<div style="padding:16px 20px 20px;flex:1"><button type="button" data-go="'+(myChoices().length||!open?'results':'vote')+'" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#182c4c;background:none;border:0;padding:0">'+ic(I.back,15,'#182c4c',2.4)+'Back to the poll</button>'
+    + '<h2 style="margin:18px 0 12px;font-size:16px;font-weight:600">Comments <span style="font-weight:500;color:#5c7396">· '+cs.length+'</span></h2><div style="display:flex;flex-direction:column;gap:14px">';
+  if (!cs.length) h += '<p style="margin:0;font-size:13.5px;font-weight:500;color:#5c7396">No comments yet.'+(open?' Say what you think!':'')+'</p>';
+  cs.forEach(function(c){
+    var isMe = !!c.mine, face = isMe ? me.face : c.face;
+    h += '<div style="position:relative" data-mv'+(isMe?' class="mine"':'')+'><div class="cm">'+voterFace(c.who,34,face).replace('class="face" style="','class="face" style="border-radius:12px;')+'<div style="flex:1;min-width:0"><div class="who">'+esc(c.who)+(isMe?' (you)':'')+' <i>· '+esc(ago(c.when))+(c.edited?' · edited':'')+'</i>'
+      + (isMe ? '<button type="button" class="dots" data-menu="'+esc(c.id)+'" aria-label="Your comment: edit or delete" aria-expanded="'+(S.menu===c.id)+'"><span></span><span></span><span></span></button>' : '')
+      + '</div><div class="bub'+(isMe?' me':'')+'"'+(S.editing===c.id?' style="background:#9adfc9"':'')+'>'+esc(c.text)+'</div></div></div>'
+      + (S.menu===c.id ? '<div class="menu" role="menu">'+(open?'<button type="button" role="menuitem" data-edit="'+esc(c.id)+'">'+ic(I.pencil,17)+'Edit</button>':'')+'<button type="button" role="menuitem" class="red" data-askdel="'+esc(c.id)+'">'+ic(I.bin,17,'#d6453a')+'Delete</button></div>' : '')
+      + '</div>';
+  });
+  h += '</div>'+(S.err&&!open?'<div class="err">'+esc(S.err)+'</div>':'')+'</div>';
+  if (open && perms().comments) {
+    h += '<div class="composer">'+(S.editing?'<div class="editing">'+ic(I.pencil,14)+'Editing your comment<button type="button" data-cancel="1" style="margin-left:auto;padding:6px 4px;border:0;background:transparent;font-size:12.5px;font-weight:600;color:#4a5d7e">Cancel</button></div>':'')
+      + (me.name ? voterFace(me.name,38,me.face).replace('class="face" style="','class="face" style="border:0;border-radius:13px;') : '')
+      + '<label for="wv-com" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Add a comment</label><input id="wv-com" maxlength="500" autocomplete="off" placeholder="'+(me.name?'Add a comment as '+esc(me.name.split(' ')[0])+'…':'Add a comment…')+'" value="'+esc(S.draft)+'">'
+      + '<button type="button" class="send" data-post="1" aria-label="'+(S.editing?'Save comment':'Send comment')+'">'+(S.busy?'<span class="spin"></span>':S.editing?ic(I.check,18,'#fff',3):ic(I.send,18,'#fff',2.2))+'</button></div>'
+      + (S.err?'<div class="err" role="alert" style="position:sticky;bottom:80px;margin:0 16px 8px">'+esc(S.err)+'</div>':'');
+  } else h += footer();
+  return h;
+}
+function confirmBox(){
+  if (!S.confirm) return '';
+  return '<div class="modal" data-keep="1"><div class="box" role="dialog" aria-modal="true" aria-label="Delete your comment?"><div aria-hidden="true" style="position:relative;height:124px;overflow:hidden;background:linear-gradient(135deg,#fdece4 0%,#fde3ef 55%,#efe6fd 100%)">'+img(art(859),'','position:absolute;left:50%;bottom:-40px;width:156px;height:164px;margin-left:-78px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 12px rgba(24,44,76,.18))')+'</div>'
+    + '<div style="padding:24px 22px 20px;text-align:center"><div class="j" style="font-size:22px;font-weight:700">Delete your comment?</div><p style="margin:6px 0 0;font-size:13.5px;font-weight:500;color:#4a5d7e">It will be removed for everyone in the poll</p>'
+    + '<button type="button" data-del="1" style="margin-top:20px;width:100%;height:52px;border:0;border-radius:26px;background:linear-gradient(135deg,#f07a6c,#e05a52);color:#fff;font-size:15px;font-weight:600;box-shadow:0 10px 24px rgba(224,90,82,.3)">Delete</button><button type="button" data-keep="1" style="margin-top:6px;width:100%;height:44px;border:0;background:transparent;font-size:14.5px;font-weight:600;color:#182c4c">Keep it</button></div></div></div>';
+}
+
+// ---- Get the app (board WV9) ----
+function viewGet(){
+  var h = '<div class="top" style="justify-content:center;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none"><a class="brand" href="/" style="font-size:17px">Little Monsters</a></div>'
+    + '<div style="position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px">'
+    + '<div aria-hidden="true" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;font-family:Anton,sans-serif;font-size:190px;line-height:.9;color:#AEE6CE">MATCH</div>'
+    + '<img data-mv src="/assets/hatchling.webp" alt="A baby monster in its egg" style="position:relative;margin-top:20px;height:230px;width:auto;animation:wvPop .6s cubic-bezier(.3,.8,.3,1) both">'
+    + '<h1 class="j" style="position:relative;margin:18px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Find the<br>baby name together</h1>'
+    + '<div style="position:relative;margin-top:22px;width:100%;max-width:364px;padding:18px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(24,44,76,.08);display:flex;flex-direction:column;gap:14px;text-align:left">'
+    + perk('#e3f6f0','#1c6e58',I.swipe,'Swipe baby names with your partner') + perk('#fde7f1','#a8346f',I.heart,'See the names you both like') + perk('#fdf3e4','#8a6420',I.bell,'Hear who wins '+(first()?esc(first())+'’s poll':'the poll'))
+    + '</div><a class="badge" style="margin-top:22px" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a>'
+    + '<p style="margin:22px 0 0;font-size:13.5px;font-weight:500;color:#4a5d7e">Already have the app? <button type="button" class="ul" data-open="1">Open it</button> · <button type="button" class="ul" data-go="back">Back to the poll</button></p>'
+    + '<div class="tm" style="margin-top:14px;font-size:8.5px;opacity:.7;color:#4a5d7e">Google Play and the Google Play logo are trademarks of Google LLC.</div>'
+    + '<div style="margin:10px 0 18px;font-size:11.5px;font-weight:500;color:#4a5d7e"><a href="/terms/" style="color:#4a5d7e">Terms</a> · <a href="/privacy/" style="color:#4a5d7e">Privacy</a> · <a href="mailto:hello@littlemonsters.app" style="color:#4a5d7e">hello@littlemonsters.app</a></div></div>';
+  return h;
+}
+function perk(bg,ink,icon,text){return '<div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;border-radius:11px;background:'+bg+';color:'+ink+';display:flex;align-items:center;justify-content:center;flex-shrink:0">'+ic(icon,17)+'</span><span style="font-size:14.5px;font-weight:600">'+text+'</span></div>'}
+
+// ---- The link doesn't work / a private poll (board WV10, the other two states) ----
+function viewEmpty(kind){
+  var gone = kind==='unknown', bg = gone ? 'linear-gradient(180deg,#fdf3e4 0px,#fffaf2 100%)' : 'linear-gradient(180deg,#e6defa 0px,#f7f4fd 100%)';
+  document.documentElement.style.setProperty('--bg', bg); document.documentElement.style.setProperty('--deskbg', bg); document.documentElement.style.setProperty('--page', gone?'#fffaf2':'#f7f4fd');
+  var who = (S.data && S.data.owner && S.data.owner.name) || '';
+  var pic = gone
+    ? '<span style="position:relative;display:inline-block;line-height:0">'+img(art(2060),"Bishop's monster, in a trench coat, searching through binoculars",'height:190px;width:auto;max-width:280px;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(24,44,76,.20))')
+      + '<span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span style="position:absolute;left:19.7%;top:38.4%;width:10.8%;height:10.8%;border-radius:50%;overflow:hidden"><span style="position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:translateX(-140%) skewX(-20deg);animation:lmGlint 3.6s ease-in-out 0s infinite"></span></span><span style="position:absolute;left:56%;top:38.4%;width:10.8%;height:10.8%;border-radius:50%;overflow:hidden"><span style="position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:translateX(-140%) skewX(-20deg);animation:lmGlint 3.6s ease-in-out -1.8s infinite"></span></span></span></span>'
+    : '<span style="position:relative;display:inline-block;line-height:0"><span aria-hidden="true" style="position:absolute;left:-2%;right:-2%;top:-14%;bottom:12%;z-index:0;pointer-events:none">'
+      + [[4,'A',15,0],[19,'B',17.3,-4],[34,'C',16.2,-8],[53,'A',18.4,-10.1],[68,'B',16.6,-2.1],[83,'C',14.4,-6.1]].map(function(b){return '<span style="position:absolute;left:'+b[0]+'%;bottom:0;width:13%;height:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#dfe8f5,#bccbe3);transform-origin:50% 100%;transform:scaleY(.4);animation:lmBar'+b[1]+' '+b[2]+'s ease-in-out '+b[3]+'s infinite"></span>'}).join('')
+      + '<span style="position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:1px;background:#c9d6ea"></span></span>'+img(art(830),"Presley's monster, pointing right at you",'position:relative;z-index:1;height:190px;width:auto;max-width:280px;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(24,44,76,.20))')+'</span>';
+  var title = gone ? 'This poll isn’t here' : 'This poll is for invited people';
+  var line = gone ? 'It may have been deleted, or the link is missing a letter. Ask whoever sent it for the link again'
+    : (who ? who+' shares it in the Little Monsters app. Get the app, and ask '+who+' to invite you' : 'It’s shared in the Little Monsters app. Get the app, and ask for an invite');
+  var cta = gone ? 'Picking a name? Little Monsters helps' : 'Make polls like this in the app';
+  return topBar() + '<div style="flex:1;padding:22px 24px 18px;display:flex;flex-direction:column;align-items:center;text-align:center"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:20px">'
+    + '<div data-mv style="animation:wvPop .6s cubic-bezier(.3,.8,.3,1) both">'+pic+'</div><h1 class="j" style="margin:24px 0 0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1">'+title+'</h1><p style="margin:10px 0 0;max-width:320px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e">'+esc(line)+'</p></div>'
+    + '<p style="margin:0 0 12px;font-size:14px;font-weight:600">'+cta+'</p></div>' + footer();
+}
+
+// ---- the computer's left side (board WV12): welcome, the poll in a glass card, the QR card ----
+function leftSide(){
+  var el = $('#left'); if (!el) return;
+  if (!S.data || (S.data.state!=='open' && S.data.state!=='closed')) { el.innerHTML = '<a class="brand" href="/" style="font-size:22px">Little Monsters</a>'; return; }
+  var p = P(), o = owner(), closed = S.data.state==='closed';
+  var exp = o.expecting==='boy' ? 'a baby boy' : o.expecting==='girl' ? 'a baby girl' : 'a baby';
+  var his = o.expecting==='boy' ? 'his' : o.expecting==='girl' ? 'her' : 'the baby’s';
+  var h = '<div class="dl"><a class="brand" href="/" style="font-size:22px">Little Monsters</a>'
+    + '<h1>'+(closed ? 'The poll has closed' : (first()?'Welcome to '+esc(first())+'’s<br>baby name poll!':'Welcome to the<br>baby name poll!'))+'</h1>';
+  if (ownerFull()) h += '<div style="margin-top:18px;display:flex;align-items:center;gap:12px">'+ownerFace(50,17)+'<div><div style="font-size:16px;font-weight:500"><b style="font-weight:700">'+esc(ownerFull())+'</b> is expecting '+exp+'</div><div style="margin-top:2px;font-size:13.5px;font-weight:500;color:#4a5d7e">'+(closed?'Thanks for helping pick '+his+' first name':esc(first())+' is choosing '+his+' first name and wants your vote')+'</div></div></div>';
+  h += '<div class="glass" style="margin-top:22px;padding:22px 22px 20px">'+(first()?'<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink)">'+esc(first().toUpperCase())+' ASKS</div>':'')
+    + '<div style="margin-top:6px;font-size:26px;font-weight:600;line-height:1.25">'+esc(p.title||'Baby name poll')+'</div>'+(p.desc?'<div style="margin-top:6px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e">'+esc(p.desc)+'</div>':'')
+    + '<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">'+(closed?'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.lock,14)+'Poll closed</span>':S.data.endsAt?'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.clock,14)+esc(left(S.data.endsAt))+'</span>':'')
+    + '<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.people,14)+(S.data.voteCount||0)+' voted</span>'+(closed?'':'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.check,14)+'No app needed</span>')+'</div></div>'
+    + '<div class="glass" style="margin-top:18px;padding:14px;display:flex;align-items:center;gap:16px"><div id="qr" style="width:88px;height:88px;flex-shrink:0;border-radius:14px;background:#fff;padding:6px;box-shadow:0 6px 14px rgba(24,44,76,.1)"></div>'
+    + '<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">'+(closed?'Make your own poll':'Rather vote on your phone?')+'</div><div style="margin-top:2px;font-size:13px;font-weight:500;line-height:1.45;color:#4a5d7e">Point your phone’s camera here, or get the app</div></div>'
+    + '<a href="'+PLAY+'" aria-label="Get it on Google Play" style="line-height:0;flex-shrink:0"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" style="height:48px;width:auto"></a></div>'
+    + '<div style="margin-top:40px;font-size:12px;font-weight:500;color:#4a5d7e"><a href="/terms/" style="color:#4a5d7e">Terms</a> · <a href="/privacy/" style="color:#4a5d7e">Privacy</a> · <a href="mailto:hello@littlemonsters.app" style="color:#4a5d7e">hello@littlemonsters.app</a><div class="tm" style="margin-top:4px;font-size:9.5px;opacity:.7">Google Play and the Google Play logo are trademarks of Google LLC.</div></div></div>';
+  el.innerHTML = h;
+  try { if (window.qrcode) { var qr = qrcode(0,'M'); qr.addData(location.origin + '/p/?c=' + CODE); qr.make(); $('#qr').innerHTML = qr.createSvgTag({cellSize:3,margin:0,scalable:true}); var s=$('#qr svg'); if(s){s.style.width='100%';s.style.height='100%'} } } catch(e){}
+}
+
+// ---- drawing and moving between steps ----
+var prevView = 'vote';
+function go(v){ if (v==='back') v = prevView || 'vote'; if (v!=='get') prevView = S.view; S.view = v; S.err=''; S.menu=null; render(true) }
+function render(scroll){
+  if (!S.data) return;
+  var st = S.data.state, h;
+  if (st==='unknown' || st==='private') h = viewEmpty(st);
+  else { paint();
+    if (st==='closed' && S.view!=='comments' && S.view!=='get') S.view = 'results';
+    h = S.view==='name' ? viewName() : S.view==='voted' ? viewVoted() : S.view==='results' ? viewResults() : S.view==='comments' ? viewComments() : S.view==='get' ? viewGet() : viewVote(); }
+  $('#view').innerHTML = h; $('#layer').innerHTML = confirmBox(); leftSide();
+  if (scroll) { window.scrollTo(0,0); var a=$('#app'); if (a) a.scrollTop = 0; }
+  var nf = $('#wv-name'); if (nf && scroll) setTimeout(function(){ if(!me.name) nf.focus() }, 350);
+}
+function load(first){
+  if (CODE.length!==8) { S.data = {state:'unknown'}; render(true); return Promise.resolve(); }
+  return rpc('poll_page',{p_code:CODE,p_browser:BROWSER}).then(function(j){
+    S.data = j || {state:'unknown'};
+    if (first) {
+      var mine = myChoices();
+      if (mine.length) { if (mine[0]==='~none') S.none = true; else S.pick = mine.filter(function(n){return names().indexOf(n)>=0}); }
+      // a winner link, a closed poll, or someone who already voted lands on the results
+      S.view = (S.data.state==='closed' || WINNER_LINK || mine.length) ? 'results' : 'vote';
+      if (S.data.state==='open' && WINNER_LINK && !mine.length) S.view = 'vote';
+    }
+    render(first);
+  }).catch(function(){ if (first) { S.data = null; $('#view').innerHTML = topBar()+'<div style="flex:1;padding:60px 28px;text-align:center"><h1 class="j" style="font-size:28px;font-weight:800;margin:0">Can’t open the poll</h1><p class="lead" style="margin:10px auto 0">No connection, or our side is busy. Check your internet and try again</p><button type="button" class="cta" style="margin:26px auto 0;max-width:260px" onclick="location.reload()">Try again</button></div>'; } });
+}
+
+// ---- what a tap does ----
+function sendVote(){
+  if (S.busy) return;
+  var name = (me.name||'').trim(); if (!name) { go('name'); return; }
+  var choices = S.none ? ['~none'] : S.pick.slice(); if (!choices.length) { S.after='voted'; go('vote'); return; }
+  S.busy = true; S.err=''; render();
+  rpc('web_vote',{p_code:CODE,p_browser:BROWSER,p_name:name,p_choices:choices,p_face:faceId()}).then(function(j){
+    S.data = j; S.busy = false;
+    if (S.idea) return rpc('web_idea',{p_code:CODE,p_browser:BROWSER,p_name:name,p_idea:S.idea}).catch(function(){}).then(function(){ S.ideaSent = S.idea; S.idea=''; go('voted') });
+    go('voted');
+  }).catch(function(e){ S.busy=false; S.err = problem(e); if (/closed|private|unknown/.test(String(e.message))) load(false); else render(); });
+}
+function postComment(){
+  if (S.busy) return;
+  var box = $('#wv-com'), text = (box && box.value || '').trim(); S.draft = box ? box.value : S.draft;
+  if (!text) return;
+  if (!me.name.trim()) { S.after='comments'; go('name'); return; }
+  S.busy = true; S.err=''; render();
+  var call = S.editing ? rpc('web_comment_edit',{p_code:CODE,p_browser:BROWSER,p_id:S.editing,p_text:text}) : rpc('web_comment',{p_code:CODE,p_browser:BROWSER,p_name:me.name.trim(),p_text:text,p_face:faceId()});
+  call.then(function(j){ S.data=j; S.busy=false; S.draft=''; S.editing=null; render(); var a=$('#app'); window.scrollTo(0,document.body.scrollHeight); if(a)a.scrollTop=a.scrollHeight; })
+    .catch(function(e){ S.busy=false; S.err=problem(e); render(); });
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button,a,[data-keep]');
+  if (S.menu && !(e.target.closest('.menu')||e.target.closest('[data-menu]'))) { S.menu=null; render(); if(!t) return; }
+  if (!t) return;
+  var d = t.dataset;
+  if (d.go) { if (d.go==='vote' && !isOpen()) return; go(d.go); return; }
+  if (d.open) { openApp(); return; }
+  if (d.pick) { var n=d.pick, multi=!!perms().multiVote; S.none=false; if (multi) { var i=S.pick.indexOf(n); if(i>=0)S.pick.splice(i,1); else S.pick.push(n) } else S.pick=[n]; S.err=''; render(); return; }
+  if (d.none) { S.none=!S.none; if (S.none) S.pick=[]; render(); return; }
+  if (d.sug==='open') { S.sugOpen=true; render(); setTimeout(function(){var f=$('#wv-idea');if(f)f.focus()},60); return; }
+  if (d.sug==='close') { S.sugOpen=false; render(); return; }
+  if (d.sug==='add') { var f=$('#wv-idea'), v=(f&&f.value||'').trim().replace(/\s+/g,' '); if(!v) return;
+    v = v.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');
+    if (names().some(function(x){return x.toLowerCase()===v.toLowerCase()})) { S.pick = perms().multiVote ? S.pick.concat([v]) : [names().filter(function(x){return x.toLowerCase()===v.toLowerCase()})[0]]; S.sugOpen=false; render(); return; }
+    S.idea = v; S.sugOpen=false; render(); return; }
+  if (d.vote) { S.after='voted'; if (!(me.name||'').trim()) go('name'); else sendVote(); return; }
+  if (d.face) { me.face = d.face; store('voter-face', d.face); render(); return; }
+  if (d.send) { var nf=$('#wv-name'); me.name=(nf&&nf.value||'').trim().replace(/\s+/g,' '); if(!me.name) return; store('voter-name', me.name);
+    if (S.after==='comments') { go('comments'); setTimeout(postComment, 30); } else sendVote(); return; }
+  if (d.menu) { S.menu = S.menu===d.menu ? null : d.menu; render(); return; }
+  if (d.edit) { var c=(S.data.comments||[]).filter(function(x){return x.id===d.edit})[0]; S.menu=null; S.editing=d.edit; S.draft=c?c.text:''; render(); var b=$('#wv-com'); if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length)} return; }
+  if (d.cancel) { S.editing=null; S.draft=''; render(); return; }
+  if (d.askdel) { S.menu=null; S.confirm=d.askdel; render(); return; }
+  if (d.del) { var id=S.confirm; S.confirm=null; render(); rpc('web_comment_delete',{p_code:CODE,p_browser:BROWSER,p_id:id}).then(function(j){S.data=j;render()}).catch(function(e){S.err=problem(e);render()}); return; }
+  if (d.keep && (t===e.target || t.tagName==='BUTTON')) { S.confirm=null; render(); return; }
+  if (d.post) { postComment(); return; }
+});
+document.addEventListener('input', function(e){
+  if (e.target.id==='wv-name') { var v=e.target.value, ok=!!v.trim(); me.name=v; e.target.classList.toggle('ok',ok); var b=$('#sendvote'); if(b){b.classList.toggle('off',!ok); b.textContent = ok ? (S.after==='comments'?'Continue':'Send my vote') : 'Add your name to '+(S.after==='comments'?'comment':'vote')}
+    var ini=$('#ini'); if(ini) ini.textContent = initials(v); if (me.face==='initial'){var bf=$('#bigface span'); if(bf) bf.textContent=initials(v)} }
+  if (e.target.id==='wv-com') S.draft = e.target.value;
+});
+document.addEventListener('keydown', function(e){
+  if (e.key==='Escape' && S.confirm) { S.confirm=null; render(); return; }
+  if (e.key!=='Enter') return;
+  if (e.target.id==='wv-com') { e.preventDefault(); postComment(); }
+  else if (e.target.id==='wv-name') { e.preventDefault(); var b=$('#sendvote'); if (b) b.click(); }
+  else if (e.target.id==='wv-idea') { e.preventDefault(); var a=document.querySelector('[data-sug=add]'); if (a) a.click(); }
+});
+// coming back to the tab: take in new votes and comments
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && S.data && S.data.state==='open' && !S.busy && S.view!=='name') load(false); });
+
+load(true);
+})();
+</script>
+</body>
+</html>

@@ -61,3 +61,20 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
 - No computer layout on the board: on a wide screen the phone column sits in the middle.
 - Still to follow: the Privacy page's "Delete your account" line (docs/website-legal/content.py) and the Play Console
   data-safety form point to https://littlemonsters.app/delete/.
+
+## Poll pages: web voting (9 Dec 2026, tracker wv21) — LIVE
+- `p/index.html` → littlemonsters.app/p/?c=<code> (the vote link) and `r/index.html` → /r/?c=<code> (the winner link from
+  "Share the winner"). The same file except the link lines at the top (title, description, picture): edit p/index.html,
+  copy it over r/index.html, then put r's lines back ("Baby name poll results · Little Monsters", "See which name won",
+  assets/share-poll.jpg). Link pictures: assets/share-vote.jpg (VOTE + the egg monster) for /p/, assets/share-poll.jpg
+  (POLL) for /r/, made like share.jpg (HELLO). Voters' faces are saved online (script 017, p_face).
+- Built from the approved boards WV2–WV6, WV9, WV10 (phone) and WV12 (computer, 900 px wide or more: the poll on the left,
+  the phone page in a panel on the right), Monster Pass Canvas, page 5 · Polls.
+- Talks only to the online functions of script 010 (poll_page, web_vote, web_comment, web_comment_edit,
+  web_comment_delete, web_idea) with the app's publishable key. A browser keeps a random id (localStorage lm-browser),
+  and the name and face it typed (lm-voter-name, lm-voter-face).
+- Monster pictures come from Supabase Storage (art/monsters/monster-<id>.webp); the poll's copy (`card`, written by the app)
+  gives each name's monster (options.art), meaning (options.meaning) and, if the app sends it, its card colour
+  (options.colour {name: {main, lite}}; without it the Match card is mint).
+- LIVE since 9 Dec 2026 (Shay's yes 08:12): p/, r/ and the two pictures are in the repo carmelshay/littlemonsters-site.
+- A poll gets its code once the app update with web voting (wv22) is on the phone and the poll is shared; until then an old title link shows "This poll isn't here".
