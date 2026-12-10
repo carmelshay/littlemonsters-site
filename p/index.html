@@ -596,7 +596,7 @@ function sendIdea(){
   if (S.busy || !S.idea) return;
   var name = (me.name||'').trim(); if (!name) { S.after='idea'; go('name'); return; }
   S.busy = true; S.err=''; render();
-  rpc('web_idea',{p_code:CODE,p_browser:BROWSER,p_name:name,p_idea:S.idea}).then(function(){
+  rpc('web_idea',{p_code:CODE,p_browser:BROWSER,p_name:name,p_idea:S.idea,p_face:faceId()}).then(function(){
     S.busy = false; S.ideaSent = S.idea; S.idea = ''; S.sugOpen = false;
     if (S.view==='vote') render(); else go('vote');
   }).catch(function(e){
