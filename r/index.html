@@ -500,7 +500,7 @@ function viewGet(){
     + '<div style="position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px">'
     + '<div aria-hidden="true" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;font-family:Anton,sans-serif;font-size:190px;line-height:.9;color:#AEE6CE">MATCH</div>'
     + '<img data-mv src="/assets/hatchling.webp" alt="A baby monster in its egg" style="position:relative;margin-top:20px;height:230px;width:auto;animation:wvPop .6s cubic-bezier(.3,.8,.3,1) both">'
-    + '<h1 class="j" style="position:relative;margin:18px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Find the<br>baby name together</h1>'
+    + '<h1 class="j" style="position:relative;margin:18px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Find the <br>baby name together</h1>'
     + '<div style="position:relative;margin-top:22px;width:100%;max-width:364px;padding:18px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(24,44,76,.08);display:flex;flex-direction:column;gap:14px;text-align:left">'
     + perk('#e3f6f0','#1c6e58',I.swipe,'Swipe baby names with your partner') + perk('#fde7f1','#a8346f',I.heart,'See the names you both like') + perk('#fdf3e4','#8a6420',I.bell,'Hear who wins '+(first()?esc(first())+'’s poll':'the poll'))
     + '</div><a class="badge" style="margin-top:22px" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a>'
@@ -539,7 +539,7 @@ function leftSide(){
   var exp = o.expecting==='boy' ? 'a baby boy' : o.expecting==='girl' ? 'a baby girl' : 'a baby';
   var his = o.expecting==='boy' ? 'his' : o.expecting==='girl' ? 'her' : 'the baby’s';
   var h = '<div class="dl"><a class="brand" href="/" style="font-size:22px">Little Monsters</a>'
-    + '<h1>'+(closed ? 'The poll has closed' : (first()?'Welcome to '+esc(first())+'’s<br>baby name poll!':'Welcome to the<br>baby name poll!'))+'</h1>';
+    + '<h1>'+(closed ? 'The poll has closed' : (first()?'Welcome to '+esc(first())+'’s <br>baby name poll!':'Welcome to the <br>baby name poll!'))+'</h1>';
   if (ownerFull()) h += '<div style="margin-top:18px;display:flex;align-items:center;gap:12px">'+ownerFace(50,17)+'<div><div style="font-size:16px;font-weight:500"><b style="font-weight:700">'+esc(ownerFull())+'</b> is expecting '+exp+'</div><div style="margin-top:2px;font-size:13.5px;font-weight:500;color:#4a5d7e">'+(closed?'Thanks for helping pick '+his+' first name':esc(first())+' is choosing '+his+' first name and wants your vote')+'</div></div></div>';
   h += '<div class="glass" style="margin-top:22px;padding:22px 22px 20px">'+(first()?'<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink)">'+esc(first().toUpperCase())+' ASKS</div>':'')
     + '<div style="margin-top:6px;font-size:26px;font-weight:600;line-height:1.25">'+esc(p.title||'Baby name poll')+'</div>'+(p.desc?'<div style="margin-top:6px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e">'+esc(p.desc)+'</div>':'')
