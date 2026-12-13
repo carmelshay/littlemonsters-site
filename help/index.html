@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help &amp; questions · Little Monsters</title>
+<meta name="description" content="Quick answers about Little Monsters: inviting your partner, Monster Pass, matches, polls, signing in and your account.">
+<meta name="theme-color" content="#ECE5FC">
+<link rel="canonical" href="https://littlemonsters.app/help/">
+<meta property="og:site_name" content="Little Monsters">
+<meta property="og:title" content="Help &amp; questions · Little Monsters">
+<meta property="og:description" content="Quick answers about Little Monsters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlemonsters.app/help/">
+<meta property="og:image" content="https://littlemonsters.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Jost:wght@700;800&family=Anton&display=swap">
+<style>
+/*
+  littlemonsters.app/help/ — Help & questions (13 Dec 2026, tracker hlp1 → hlp2/hlp3).
+  Boards: Monster Pass Canvas, page 6 · Profile, HQ2 (HQ-Web-Help, phone) and HQ3 (HQ-Web-Help-Desktop, computer),
+  approved by Shay 13 Dec 2026: the Privacy / Terms pages' look in lilac, HELP as the giant word, Hugo (#15) on top,
+  one glass card per topic with every question in its own glass row (opens in place, motion D), Kynlee (#1771) in Still stuck?.
+  The words are the app's (src/data/helpTopics.ts in little-monsters-app): change both together.
+  Hand-made page (not from make_legal.py); the source is docs/website-help/ in the app folder.
+*/
+*{box-sizing:border-box}
+:root{--bg:#ECE5FC;--word:#D9CCF9;--ink:#182c4c;--soft:#4a5d7e;--body:#2e4466;--lilac:#5b3fa6;--line:#8f7ce8}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(24,44,76,.35)}
+a:hover{text-decoration-color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Jost',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:22px;background:rgba(255,255,255,.55)}
+.tabs a{height:34px;padding:0 14px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
+.tabs a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(24,44,76,.08)}
+.hero{position:relative;margin:0 -20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:min(41vw,170px);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
+.mon{position:relative;z-index:1;width:210px;animation:lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both;transform-origin:50% 85%}
+.mon img{display:block;width:100%;height:auto}
+.head{position:relative;z-index:2;text-align:center;padding:14px 24px 0}
+h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-height:1.04;letter-spacing:-.025em}
+.sub{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft)}
+/* search */
+.search{margin-top:24px;height:52px;border-radius:26px;background:#fff;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(24,44,76,.08);display:flex;align-items:center;gap:10px;padding:0 8px 0 18px}
+.search.on{border-color:var(--line)}
+.search input{flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink)}
+.search input::placeholder{color:#8fa2be}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{width:36px;height:36px;padding:0;border:0;border-radius:18px;background:#f0ebfd;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.clear[hidden]{display:none}
+/* topic chips (phone) */
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chips[hidden]{display:none}
+.chip{height:38px;padding:0 15px;border-radius:19px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);font-size:13.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--line);background:#fff;color:var(--lilac)}
+/* topic cards */
+.groups{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.g{padding:16px 12px 12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:0 14px 34px rgba(24,44,76,.07),inset 0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.g h2{margin:0 0 4px;padding:0 2px;display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.ic{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.ht{display:flex;flex-direction:column}
+.hc{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0;color:#6b7f9c}
+.none{padding:24px 18px;text-align:center}
+.nt{font-family:'Jost',sans-serif;font-size:20px;font-weight:700}
+.ns{margin-top:6px;font-size:14px;font-weight:500;color:var(--soft)}
+/* one question in its own glass row; it opens in place (motion D: 320 ms unfold, the answer fades in at 55 %; 260 ms fold) */
+.q{margin-top:8px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:16px;box-shadow:0 4px 12px rgba(24,44,76,.04)}
+.qb{width:100%;min-height:56px;padding:12px 14px;margin:0;border:0;background:transparent;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink)}
+.qt{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.38}
+.qt mark{background:rgba(143,124,232,.26);color:inherit;border-radius:4px;padding:0 1px}
+.chev{flex-shrink:0;transition:transform .26s cubic-bezier(.65,0,.35,1)}
+.q.open .chev{transform:rotate(180deg);transition-duration:.32s}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.65,0,.35,1)}
+.q.open .fold{grid-template-rows:1fr;transition-duration:.32s}
+.in{overflow:hidden;min-height:0}
+.ans{padding:0 14px 14px;opacity:0;transform:translateY(-4px);transition:opacity .13s ease-in}
+.q.open .ans{opacity:1;transform:none;transition:opacity .22s ease-out .176s,transform .22s ease-out .176s}
+.ans p{margin:0;font-size:14.5px;font-weight:500;line-height:1.62;color:var(--body)}
+.tt{margin-bottom:4px;font-size:12px;font-weight:600;color:var(--lilac)}
+/* still stuck */
+.stuck{margin-top:18px;padding:0 22px 22px;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,#e2d6fb 0%,#d6e6fb 100%);text-align:center}
+.stuck .art{margin:0 -22px;height:118px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.stuck .art div{padding:0 28px;margin-bottom:-34px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 94%);mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 94%)}
+.stuck img{display:block;width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(24,44,76,.18))}
+.stuck h2{margin:8px 0 0;font-family:'Jost',sans-serif;font-size:22px;font-weight:700}
+.stuck p{margin:6px 0 0;font-size:14px;font-weight:500;line-height:1.55;color:var(--soft)}
+.btn{margin:14px auto 0;max-width:320px;height:50px;border-radius:25px;background:linear-gradient(135deg,#4edcae,#2bbf9b);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 22px rgba(37,184,153,.32)}
+.btn:hover{color:#fff}
+.stuck .inapp{margin-top:10px;font-size:13px}
+.fun{margin:16px 16px 0;text-align:center;font-size:12.5px;font-weight:500;line-height:1.55;color:var(--soft)}
+.side-list{display:none}
+.foot{margin:26px 0 0;padding:0 0 30px;text-align:center;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.9}
+.foot a{color:var(--soft)}
+.foot .links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px}
+.top-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+@media (min-width:980px){
+  .wrap{padding:0 40px}
+  .top{height:76px}
+  .brand{font-size:22px}
+  .hero{min-height:320px;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .word{left:auto;right:10px;top:14px;transform:none;font-size:260px;animation-name:lmWordInDk}
+  .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:300px;justify-self:center}
+  .head{grid-column:1;grid-row:1;align-self:start;text-align:left;padding:15px 0 40px}
+  h1{font-size:76px;line-height:1}
+  h1 .br{display:block}
+  .sub{font-size:15px;margin-top:12px}
+  .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:30px;align-items:start}
+  .side-list{display:block;position:sticky;top:20px}
+  .side-list .st{padding:0 8px;margin-bottom:8px;font-family:'Jost',sans-serif;font-size:18px;font-weight:700}
+  .side{width:100%;display:flex;align-items:center;gap:10px;padding:7px 8px;margin-bottom:2px;border:0;border-radius:12px;background:transparent;text-align:left;font-size:14px;font-weight:500;color:var(--soft)}
+  .side[aria-pressed=true]{background:rgba(255,255,255,.85);color:var(--ink)}
+  .side .ic{width:28px;height:28px;border-radius:9px}
+  .side .sn{flex:1}
+  .side .sc{font-size:12.5px;font-weight:600;color:#8fa2be}
+  .search{margin-top:0;height:54px;border-radius:27px}
+  .chips{display:none}
+  .groups{gap:16px}
+  .g{padding:20px 18px 16px}
+  .qt{font-size:16px}
+  .ans p{font-size:15px}
+}
+@media (prefers-reduced-motion: reduce){.word,.mon{animation:none!important}html{scroll-behavior:auto}.fold,.ans,.chev{transition:none!important}}
+@keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes lmWordInDk{0%{opacity:0;transform:translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:none}}
+@keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Little Monsters</a>
+    <nav class="tabs" aria-label="Pages"><a href="/help/" aria-current="page">Help</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+  <div class="hero">
+    <div class="word" aria-hidden="true">HELP</div>
+    <div class="mon"><img src="/assets/monster-help.webp" alt="A red monster with glasses and a light bulb, holding books" width="986" height="1024"></div>
+    <div class="head">
+      <h1>Help &amp;<span class="br"></span> questions</h1>
+      <p class="sub">Quick answers about Little Monsters</p>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="side-list" aria-label="Topics"><div class="st">Topics</div><div id="side"><button type="button" class="side" data-chip="partner" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#fdeaf3"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c2417f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span class="sn">Partner &amp; invites</span><span class="sc">8</span></button><button type="button" class="side" data-chip="pass" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#fdf3e4"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M2.5 7.5 L7.6 12.2 L12 4.5 L16.4 12.2 L21.5 7.5 L19.4 18 H4.6 Z" fill="#f2b01e" stroke="#f2b01e" stroke-width="1.6" stroke-linejoin="round"/><rect x="4.6" y="19.4" width="14.8" height="2.6" rx="1.3" fill="#f2b01e"/></svg></span><span class="sn">Monster Pass</span><span class="sc">5</span></button><button type="button" class="side" data-chip="names" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#e3f6f0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1f8f76" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.5L12 16.8l-6.5 3.7V5A1.5 1.5 0 0 1 7 3.5Z"/></svg></span><span class="sn">Matches &amp; names</span><span class="sc">6</span></button><button type="button" class="side" data-chip="polls" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#eaf0fd"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3d63c4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></span><span class="sn">Polls &amp; sharing</span><span class="sc">3</span></button><button type="button" class="side" data-chip="account" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#efe9fb"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5b3fa6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="sn">Account &amp; sign-in</span><span class="sc">5</span></button><button type="button" class="side" data-chip="privacy" aria-pressed="false"><span class="ic" aria-hidden="true" style="background:#fdece4"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c0532a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></span><span class="sn">Privacy &amp; your account</span><span class="sc">2</span></button></div></aside>
+    <div>
+      <label class="search" id="searchBox">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b7f9c" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" aria-label="Search help" placeholder="Search, e.g. code, partner, delete" autocomplete="off">
+        <button type="button" class="clear" id="clear" aria-label="Clear search" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b3fa6" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Topics"><button type="button" class="chip" data-chip="all" aria-pressed="true">All</button><button type="button" class="chip" data-chip="partner" aria-pressed="false">Partner &amp; invites</button><button type="button" class="chip" data-chip="pass" aria-pressed="false">Monster Pass</button><button type="button" class="chip" data-chip="names" aria-pressed="false">Matches &amp; names</button><button type="button" class="chip" data-chip="polls" aria-pressed="false">Polls &amp; sharing</button><button type="button" class="chip" data-chip="account" aria-pressed="false">Account &amp; sign-in</button><button type="button" class="chip" data-chip="privacy" aria-pressed="false">Privacy &amp; your account</button></div>
+      <main class="groups" id="groups" aria-live="polite"><section class="g" id="partner"><h2><span class="ic" aria-hidden="true" style="background:#fdeaf3"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2417f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span class="ht"><span>Partner &amp; invites</span><span class="hc">8 questions</span></span></h2><div class="q" data-k="partner0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner0" id="q-partner0"><span class="qt">How do I invite my partner?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner0" role="region" aria-labelledby="q-partner0"><div class="in"><div class="ans"><p>Go to Profile › Invite someone › Partner. Send the invite link, or show your QR code if you’re together. Your partner opens the link, joins with Google or email, and you’re connected.</p></div></div></div></div><div class="q" data-k="partner1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner1" id="q-partner1"><span class="qt">I got an invite. Where do I put the code?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner1" role="region" aria-labelledby="q-partner1"><div class="in"><div class="ans"><p>Tap the link and the app opens on the invite. Or go to Profile › Got an invite? and type the 8-character code, or scan your partner’s QR code.</p></div></div></div></div><div class="q" data-k="partner2"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner2" id="q-partner2"><span class="qt">“That code didn’t work”</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner2" role="region" aria-labelledby="q-partner2"><div class="in"><div class="ans"><p>Check the code letter by letter. If it still doesn’t work, the invite may have been cancelled or already used: ask for a new one.</p></div></div></div></div><div class="q" data-k="partner3"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner3" id="q-partner3"><span class="qt">Can I use Little Monsters on my own?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner3" role="region" aria-labelledby="q-partner3"><div class="in"><div class="ans"><p>Yes. In setup, pick Just me. You can invite someone any time later from Profile › Invite someone.</p></div></div></div></div><div class="q" data-k="partner4"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner4" id="q-partner4"><span class="qt">Can I swipe with more than one person?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner4" role="region" aria-labelledby="q-partner4"><div class="in"><div class="ans"><p>You swipe with one person at a time. Your partner shares your Monster Pass. Family and friends can vote on your polls for free, and with Monster Pass they can swipe and match with you too.</p></div></div></div></div><div class="q" data-k="partner5"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner5" id="q-partner5"><span class="qt">My partner’s names keep coming up. Why?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner5" role="region" aria-labelledby="q-partner5"><div class="in"><div class="ans"><p>Names your partner already liked come up early in your deck, so you find your first matches sooner. Names they super-liked come first.</p></div></div></div></div><div class="q" data-k="partner6"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner6" id="q-partner6"><span class="qt">How do I cancel an invite I sent?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner6" role="region" aria-labelledby="q-partner6"><div class="in"><div class="ans"><p>In Profile › Your people, tap the person who hasn’t joined yet, then Cancel invite.</p></div></div></div></div><div class="q" data-k="partner7"><button type="button" class="qb" aria-expanded="false" aria-controls="a-partner7" id="q-partner7"><span class="qt">How do I disconnect a partner?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-partner7" role="region" aria-labelledby="q-partner7"><div class="in"><div class="ans"><p>Open your partner in Profile › Your people and tap Disconnect. Either of you can do it, and it’s free. Your partner sees a short note. The matches you had together are gone, and your partner loses your Monster Pass.</p></div></div></div></div></section><section class="g" id="pass"><h2><span class="ic" aria-hidden="true" style="background:#fdf3e4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M2.5 7.5 L7.6 12.2 L12 4.5 L16.4 12.2 L21.5 7.5 L19.4 18 H4.6 Z" fill="#f2b01e" stroke="#f2b01e" stroke-width="1.6" stroke-linejoin="round"/><rect x="4.6" y="19.4" width="14.8" height="2.6" rx="1.3" fill="#f2b01e"/></svg></span><span class="ht"><span>Monster Pass</span><span class="hc">5 questions</span></span></h2><div class="q" data-k="pass0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-pass0" id="q-pass0"><span class="qt">Who does Monster Pass cover?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-pass0" role="region" aria-labelledby="q-pass0"><div class="in"><div class="ans"><p>You and your partner. One purchase unlocks it on both your phones.</p></div></div></div></div><div class="q" data-k="pass1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-pass1" id="q-pass1"><span class="qt">What do I get without it?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-pass1" role="region" aria-labelledby="q-pass1"><div class="in"><div class="ans"><p>30 names a day, with ads. After your names run out, you can watch a short video for 10 more, twice a day. Polls are free for everyone.</p></div></div></div></div><div class="q" data-k="pass2"><button type="button" class="qb" aria-expanded="false" aria-controls="a-pass2" id="q-pass2"><span class="qt">My new partner doesn’t have Monster Pass yet. Why?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-pass2" role="region" aria-labelledby="q-pass2"><div class="in"><div class="ans"><p>Your Monster Pass can move to a new partner once every 6 months. The Monster Pass page shows the date it reaches them. If they don’t want to wait, they can get their own.</p></div></div></div></div><div class="q" data-k="pass4"><button type="button" class="qb" aria-expanded="false" aria-controls="a-pass4" id="q-pass4"><span class="qt">I have a code. Where do I use it?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-pass4" role="region" aria-labelledby="q-pass4"><div class="in"><div class="ans"><p>On the Monster Pass page, tap Have a code? It opens Google Play, where you type the code.</p></div></div></div></div><div class="q" data-k="pass6"><button type="button" class="qb" aria-expanded="false" aria-controls="a-pass6" id="q-pass6"><span class="qt">Do I need to pay again for my next baby?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-pass6" role="region" aria-labelledby="q-pass6"><div class="in"><div class="ans"><p>No. Lifetime is one payment, with no renewals.</p></div></div></div></div></section><section class="g" id="names"><h2><span class="ic" aria-hidden="true" style="background:#e3f6f0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f8f76" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.5L12 16.8l-6.5 3.7V5A1.5 1.5 0 0 1 7 3.5Z"/></svg></span><span class="ht"><span>Matches &amp; names</span><span class="hc">6 questions</span></span></h2><div class="q" data-k="names0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names0" id="q-names0"><span class="qt">What is a match?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names0" role="region" aria-labelledby="q-names0"><div class="in"><div class="ans"><p>A name you and your partner both liked. You’ll find all of them in Lists › Matches. A match that came in while you were away shows under New matches.</p></div></div></div></div><div class="q" data-k="names1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names1" id="q-names1"><span class="qt">Is a monster making fun of my name?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names1" role="region" aria-labelledby="q-names1"><div class="in"><div class="ans"><p>Never. The monsters are playful drawings, made for fun and with love. They’re not a comment on any name, person, culture or belief. If a picture bothers you, tell us (Still stuck?, below) and we’ll look at it.</p></div></div></div></div><div class="q" data-k="names2"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names2" id="q-names2"><span class="qt">Where do the numbers on a name come from?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names2" role="region" aria-labelledby="q-names2"><div class="in"><div class="ans"><p>Rank, trend and the girls/boys split come from official US records for the latest year. They’re a guide, not an exact count.</p></div></div></div></div><div class="q" data-k="names3"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names3" id="q-names3"><span class="qt">Why do I see names from my country first?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names3" role="region" aria-labelledby="q-names3"><div class="in"><div class="ans"><p>The deck starts with names that are used where you live. You can change the country in Filters › Your country.</p></div></div></div></div><div class="q" data-k="names4"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names4" id="q-names4"><span class="qt">Can I change how the names look?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names4" role="region" aria-labelledby="q-names4"><div class="in"><div class="ans"><p>Yes: Profile › Appearance › Picture style. Pick baby monsters, human babies, monsters, or just the names.</p></div></div></div></div><div class="q" data-k="names5"><button type="button" class="qb" aria-expanded="false" aria-controls="a-names5" id="q-names5"><span class="qt">A famous person is on a name card and shouldn’t be</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-names5" role="region" aria-labelledby="q-names5"><div class="in"><div class="ans"><p>Write to us (Still stuck?, below) and we’ll take them off.</p></div></div></div></div></section><section class="g" id="polls"><h2><span class="ic" aria-hidden="true" style="background:#eaf0fd"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d63c4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></span><span class="ht"><span>Polls &amp; sharing</span><span class="hc">3 questions</span></span></h2><div class="q" data-k="polls0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-polls0" id="q-polls0"><span class="qt">How do I make a poll?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-polls0" role="region" aria-labelledby="q-polls0"><div class="in"><div class="ans"><p>Go to Polls › New poll, add the names you’re thinking about, then share the link. Polls are free.</p></div></div></div></div><div class="q" data-k="polls1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-polls1" id="q-polls1"><span class="qt">Can people vote without the app?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-polls1" role="region" aria-labelledby="q-polls1"><div class="in"><div class="ans"><p>Yes. Anyone with your poll’s link can vote in their browser. They type their name and pick a name. No app or account needed.</p></div></div></div></div><div class="q" data-k="polls2"><button type="button" class="qb" aria-expanded="false" aria-controls="a-polls2" id="q-polls2"><span class="qt">How do I share a name?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-polls2" role="region" aria-labelledby="q-polls2"><div class="in"><div class="ans"><p>Tap Share on a name card. Pick a style and a colour, then send the picture or save it to your photos.</p></div></div></div></div></section><section class="g" id="account"><h2><span class="ic" aria-hidden="true" style="background:#efe9fb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b3fa6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="ht"><span>Account &amp; sign-in</span><span class="hc">5 questions</span></span></h2><div class="q" data-k="account0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-account0" id="q-account0"><span class="qt">How do I sign in?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-account0" role="region" aria-labelledby="q-account0"><div class="in"><div class="ans"><p>With Google, or with your email: we send you a 6-digit code. You can also skip signing in and swipe right away. Sign in later to save your names and to connect with your partner.</p></div></div></div></div><div class="q" data-k="account1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-account1" id="q-account1"><span class="qt">The email code didn’t come</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-account1" role="region" aria-labelledby="q-account1"><div class="in"><div class="ans"><p>Look in Spam and Promotions. The email comes from hello@littlemonsters.app. After 45 seconds you can tap Resend code. A code works for 10 minutes.</p></div></div></div></div><div class="q" data-k="account2"><button type="button" class="qb" aria-expanded="false" aria-controls="a-account2" id="q-account2"><span class="qt">“That code ran out”</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-account2" role="region" aria-labelledby="q-account2"><div class="in"><div class="ans"><p>Tap Resend code and use the newest email.</p></div></div></div></div><div class="q" data-k="account3"><button type="button" class="qb" aria-expanded="false" aria-controls="a-account3" id="q-account3"><span class="qt">Will I lose my names if I sign out?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-account3" role="region" aria-labelledby="q-account3"><div class="in"><div class="ans"><p>No. Your profile, name lists, filters, polls and people are saved in your account, and they come back when you sign in again.</p></div></div></div></div><div class="q" data-k="account4"><button type="button" class="qb" aria-expanded="false" aria-controls="a-account4" id="q-account4"><span class="qt">Can I use the same account on two phones?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-account4" role="region" aria-labelledby="q-account4"><div class="in"><div class="ans"><p>Yes. What you do on one phone shows on the other when you open the app there.</p></div></div></div></div></section><section class="g" id="privacy"><h2><span class="ic" aria-hidden="true" style="background:#fdece4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c0532a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></span><span class="ht"><span>Privacy &amp; your account</span><span class="hc">2 questions</span></span></h2><div class="q" data-k="privacy0"><button type="button" class="qb" aria-expanded="false" aria-controls="a-privacy0" id="q-privacy0"><span class="qt">How do I delete my account?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-privacy0" role="region" aria-labelledby="q-privacy0"><div class="in"><div class="ans"><p>In the app: Profile › Edit profile › Delete account. Without the app: littlemonsters.app/delete. It’s deleted right away, with everything in it, and it can’t be undone. If you have a partner, they keep their own account and their likes.</p></div></div></div></div><div class="q" data-k="privacy1"><button type="button" class="qb" aria-expanded="false" aria-controls="a-privacy1" id="q-privacy1"><span class="qt">What do you do with my data?</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="fold" id="a-privacy1" role="region" aria-labelledby="q-privacy1"><div class="in"><div class="ans"><p>It’s all in our Privacy policy: littlemonsters.app/privacy. The Terms of use are at littlemonsters.app/terms.</p></div></div></div></div></section></main>
+      <div class="stuck" id="contact">
+        <div class="art" aria-hidden="true"><div><img src="/assets/monster-help-stuck.webp" alt="" width="1024" height="1024"></div></div>
+        <h2>Still stuck?</h2>
+        <p>Write to us. A real person reads every note.</p>
+        <a class="btn" href="mailto:hello@littlemonsters.app">Email hello@littlemonsters.app</a>
+        <p class="inapp">In the app: Profile › Help &amp; feedback › Give us feedback</p>
+      </div>
+      <p class="fun">Little Monsters is just for fun. The monsters are playful drawings, never meant to make fun of a name, a person, a culture or a belief.</p>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="links"><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/">Get Little Monsters</a></div>
+    <a class="top-link" href="#">Back to top ↑</a>
+  </footer>
+</div>
+<script>
+var SHOW_LATER = false; // the two questions about buying show once real purchases are live (as in the app)
+var TOPICS = [
+      { id: 'partner', t: 'Partner & invites', short: 'Partner', ink: '#c2417f', webBg: '#fdeaf3', qs: [
+        { q: 'How do I invite my partner?', a: 'Go to Profile › Invite someone › Partner. Send the invite link, or show your QR code if you’re together. Your partner opens the link, joins with Google or email, and you’re connected.' },
+        { q: 'I got an invite. Where do I put the code?', a: 'Tap the link and the app opens on the invite. Or go to Profile › Got an invite? and type the 8-character code, or scan your partner’s QR code.' },
+        { q: '“That code didn’t work”', a: 'Check the code letter by letter. If it still doesn’t work, the invite may have been cancelled or already used: ask for a new one.' },
+        { q: 'Can I use Little Monsters on my own?', a: 'Yes. In setup, pick Just me. You can invite someone any time later from Profile › Invite someone.', isNew: true },
+        { q: 'Can I swipe with more than one person?', a: 'You swipe with one person at a time. Your partner shares your Monster Pass. Family and friends can vote on your polls for free, and with Monster Pass they can swipe and match with you too.' },
+        { q: 'My partner’s names keep coming up. Why?', a: 'Names your partner already liked come up early in your deck, so you find your first matches sooner. Names they super-liked come first.' },
+        { q: 'How do I cancel an invite I sent?', a: 'In Profile › Your people, tap the person who hasn’t joined yet, then Cancel invite.' },
+        { q: 'How do I disconnect a partner?', a: 'Open your partner in Profile › Your people and tap Disconnect. Either of you can do it, and it’s free. Your partner sees a short note. The matches you had together are gone, and your partner loses your Monster Pass.' }
+      ] },
+      { id: 'pass', t: 'Monster Pass', short: 'Monster Pass', ink: '#a87410', webBg: '#fdf3e4', qs: [
+        { q: 'Who does Monster Pass cover?', a: 'You and your partner. One purchase unlocks it on both your phones.' },
+        { q: 'What do I get without it?', a: '30 names a day, with ads. After your names run out, you can watch a short video for 10 more, twice a day. Polls are free for everyone.' },
+        { q: 'My new partner doesn’t have Monster Pass yet. Why?', a: 'Your Monster Pass can move to a new partner once every 6 months. The Monster Pass page shows the date it reaches them. If they don’t want to wait, they can get their own.' },
+        { q: 'I bought Monster Pass but it isn’t showing', a: 'Open the Monster Pass page and tap Restore purchases. Make sure you’re signed in with the same account you bought it with.', later: true },
+        { q: 'I have a code. Where do I use it?', a: 'On the Monster Pass page, tap Have a code? It opens Google Play, where you type the code.' },
+        { q: 'How do I cancel the Monthly plan?', a: 'In the Google Play app: your profile picture › Payments & subscriptions › Subscriptions › Little Monsters › Cancel. Deleting your Little Monsters account doesn’t cancel it.', later: true },
+        { q: 'Do I need to pay again for my next baby?', a: 'No. Lifetime is one payment, with no renewals.' }
+      ] },
+      { id: 'names', t: 'Matches & names', short: 'Names', ink: '#1f8f76', webBg: '#e3f6f0', qs: [
+        { q: 'What is a match?', a: 'A name you and your partner both liked. You’ll find all of them in Lists › Matches. A match that came in while you were away shows under New matches.' },
+        { q: 'Is a monster making fun of my name?', a: 'Never. The monsters are playful drawings, made for fun and with love. They’re not a comment on any name, person, culture or belief. If a picture bothers you, tell us (Still stuck?, below) and we’ll look at it.', isNew: true },
+        { q: 'Where do the numbers on a name come from?', a: 'Rank, trend and the girls/boys split come from official US records for the latest year. They’re a guide, not an exact count.' },
+        { q: 'Why do I see names from my country first?', a: 'The deck starts with names that are used where you live. You can change the country in Filters › Your country.' },
+        { q: 'Can I change how the names look?', a: 'Yes: Profile › Appearance › Picture style. Pick baby monsters, human babies, monsters, or just the names.' },
+        { q: 'A famous person is on a name card and shouldn’t be', a: 'Write to us (Still stuck?, below) and we’ll take them off.' }
+      ] },
+      { id: 'polls', t: 'Polls & sharing', short: 'Polls', ink: '#3d63c4', webBg: '#eaf0fd', qs: [
+        { q: 'How do I make a poll?', a: 'Go to Polls › New poll, add the names you’re thinking about, then share the link. Polls are free.', isNew: true },
+        { q: 'Can people vote without the app?', a: 'Yes. Anyone with your poll’s link can vote in their browser. They type their name and pick a name. No app or account needed.', isNew: true },
+        { q: 'How do I share a name?', a: 'Tap Share on a name card. Pick a style and a colour, then send the picture or save it to your photos.', isNew: true }
+      ] },
+      { id: 'account', t: 'Account & sign-in', short: 'Account', ink: '#5b3fa6', webBg: '#efe9fb', qs: [
+        { q: 'How do I sign in?', a: 'With Google, or with your email: we send you a 6-digit code. You can also skip signing in and swipe right away. Sign in later to save your names and to connect with your partner.' },
+        { q: 'The email code didn’t come', a: 'Look in Spam and Promotions. The email comes from hello@littlemonsters.app. After 45 seconds you can tap Resend code. A code works for 10 minutes.' },
+        { q: '“That code ran out”', a: 'Tap Resend code and use the newest email.' },
+        { q: 'Will I lose my names if I sign out?', a: 'No. Your profile, name lists, filters, polls and people are saved in your account, and they come back when you sign in again.' },
+        { q: 'Can I use the same account on two phones?', a: 'Yes. What you do on one phone shows on the other when you open the app there.' }
+      ] },
+      { id: 'privacy', t: 'Privacy & your account', short: 'Privacy', ink: '#c0532a', webBg: '#fdece4', qs: [
+        { q: 'How do I delete my account?', a: 'In the app: Profile › Edit profile › Delete account. Without the app: littlemonsters.app/delete. It’s deleted right away, with everything in it, and it can’t be undone. If you have a partner, they keep their own account and their likes.' },
+        { q: 'What do you do with my data?', a: 'It’s all in our Privacy policy: littlemonsters.app/privacy. The Terms of use are at littlemonsters.app/terms.' }
+      ] }
+    ];
+var ICONS = {
+  partner: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  pass: '',
+  names: '<path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.5L12 16.8l-6.5 3.7V5A1.5 1.5 0 0 1 7 3.5Z"/>',
+  polls: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
+  account: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  privacy: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/>'
+};
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function icon(T, sz) {
+  if (T.id === 'pass') return '<svg aria-hidden="true" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24"><path d="M2.5 7.5 L7.6 12.2 L12 4.5 L16.4 12.2 L21.5 7.5 L19.4 18 H4.6 Z" fill="#f2b01e" stroke="#f2b01e" stroke-width="1.6" stroke-linejoin="round"/><rect x="4.6" y="19.4" width="14.8" height="2.6" rx="1.3" fill="#f2b01e"/></svg>';
+  return '<svg aria-hidden="true" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="' + T.ink + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[T.id] + '</svg>';
+}
+function shownQs(T) { return T.qs.map(function (x, n) { return { x: x, n: n }; }).filter(function (o) { return SHOW_LATER || !o.x.later; }); }
+function mark(text, low) {
+  var i = low ? text.toLowerCase().indexOf(low) : -1;
+  if (i < 0) return esc(text);
+  return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + low.length)) + '</mark>' + esc(text.slice(i + low.length));
+}
+function rowHtml(T, o, low, small) {
+  var id = T.id + o.n;
+  return '<div class="q" data-k="' + id + '"><button type="button" class="qb" aria-expanded="false" aria-controls="a-' + id + '" id="q-' + id + '"><span class="qt">' + mark(o.x.q, low) + '</span>' +
+    '<svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fa2be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    '<div class="fold" id="a-' + id + '" role="region" aria-labelledby="q-' + id + '"><div class="in"><div class="ans">' + (small ? '<div class="tt">' + esc(T.t) + '</div>' : '') + '<p>' + esc(o.x.a) + '</p></div></div></div></div>';
+}
+function groupsHtml(query, chip) {
+  var low = (query || '').trim().toLowerCase();
+  if (low) {
+    var rows = [];
+    TOPICS.forEach(function (T) { shownQs(T).forEach(function (o) { if ((o.x.q + ' ' + o.x.a).toLowerCase().indexOf(low) >= 0) rows.push(rowHtml(T, o, low, true)); }); });
+    if (!rows.length) return '<section class="g none"><div class="nt">No answer for “' + esc(query.trim()) + '” yet</div><div class="ns">Try another word, or write to us below.</div></section>';
+    return '<section class="g" id="results"><h2><span class="ht"><span>' + rows.length + (rows.length === 1 ? ' answer' : ' answers') + ' for “' + esc(query.trim()) + '”</span><span class="hc">Tap a question to see the answer</span></span></h2>' + rows.join('') + '</section>';
+  }
+  return TOPICS.filter(function (T) { return chip === 'all' || T.id === chip; }).map(function (T) {
+    var qs = shownQs(T);
+    return '<section class="g" id="' + T.id + '"><h2><span class="ic" aria-hidden="true" style="background:' + T.webBg + '">' + icon(T, 18) + '</span><span class="ht"><span>' + esc(T.t) + '</span><span class="hc">' + qs.length + ' questions</span></span></h2>' +
+      qs.map(function (o) { return rowHtml(T, o, '', false); }).join('') + '</section>';
+  }).join('');
+}
+function chipsHtml(chip) {
+  return [{ id: 'all', t: 'All' }].concat(TOPICS).map(function (T) {
+    return '<button type="button" class="chip" data-chip="' + T.id + '" aria-pressed="' + (T.id === chip) + '">' + esc(T.t) + '</button>';
+  }).join('');
+}
+function sideHtml(chip) {
+  return TOPICS.map(function (T) {
+    return '<button type="button" class="side" data-chip="' + T.id + '" aria-pressed="' + (T.id === chip) + '"><span class="ic" aria-hidden="true" style="background:' + T.webBg + '">' + icon(T, 15) + '</span><span class="sn">' + esc(T.t) + '</span><span class="sc">' + shownQs(T).length + '</span></button>';
+  }).join('');
+}
+(function () {
+  var st = { q: '', chip: 'all' };
+  var $ = function (id) { return document.getElementById(id); };
+  function draw() {
+    $('groups').innerHTML = groupsHtml(st.q, st.chip);
+    $('chips').innerHTML = chipsHtml(st.chip);
+    $('side').innerHTML = sideHtml(st.chip);
+    var searching = !!st.q.trim();
+    $('chips').hidden = searching;
+    $('clear').hidden = !st.q;
+    $('searchBox').classList.toggle('on', !!st.q);
+  }
+  $('q').addEventListener('input', function (e) { st.q = e.target.value; draw(); });
+  $('clear').addEventListener('click', function () { st.q = ''; $('q').value = ''; draw(); $('q').focus(); });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-chip]');
+    if (c) {
+      var id = c.getAttribute('data-chip');
+      // a topic on the computer's list: tap again to show all
+      st.chip = c.classList.contains('side') && st.chip === id ? 'all' : id;
+      st.q = ''; $('q').value = ''; draw(); return;
+    }
+    var b = e.target.closest('.qb');
+    if (!b) return;
+    var row = b.parentNode, open = !row.classList.contains('open');
+    [].forEach.call(document.querySelectorAll('.q.open'), function (r) { r.classList.remove('open'); r.querySelector('.qb').setAttribute('aria-expanded', 'false'); });
+    if (open) { row.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+  // littlemonsters.app/help/#pass and the like: show that topic
+  var h = (location.hash || '').slice(1);
+  if (TOPICS.some(function (T) { return T.id === h; })) { st.chip = h; draw(); }
+})();
+</script>
+</body>
+</html>
