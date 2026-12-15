@@ -78,3 +78,15 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
   (options.colour {name: {main, lite}}; without it the Match card is mint).
 - LIVE since 9 Dec 2026 (Shay's yes 08:12): p/, r/ and the two pictures are in the repo carmelshay/littlemonsters-site.
 - A poll gets its code once the app update with web voting (wv22) is on the phone and the poll is shared; until then an old title link shows "This poll isn't here".
+
+## The App Store badge (15 Dec 2026, tracker ip6)
+- `assets/stores.js` holds the two stores for EVERY page (index.html and its three copies, p/, r/, swipe/). One switch:
+  `APP_STORE`. Empty (today) = no iPhone app: the site acts exactly as before (Google Play only; iPhones get "Not on iPhone yet").
+- The day the App Store page exists: put Apple's OFFICIAL black badge at `assets/app-store-badge.svg` (from
+  developer.apple.com/app-store/marketing/guidelines; never redrawn), then paste the App Store address into `APP_STORE`.
+- Then: App Store badge first, Google Play next to it at the same height (Apple: App Store first; Google: Play never smaller),
+  a quarter-height gap; iPhones see only the App Store, Android only Google Play, computers both; the footer gets Apple's
+  credit line ("Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.") for
+  whoever sees Apple's badge; the computer QR card says "for iPhone and Android"; on an iPhone the invite card says
+  "Type this code in the app" (an iPhone can't open the app from a link on this same site).
+- Canvas: Monster Pass Canvas, page 6 · Profile, boards GL4-A, tweak appStore.

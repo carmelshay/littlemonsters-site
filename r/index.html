@@ -165,6 +165,7 @@ img{display:block}
   <div id="app"><div class="main" id="view"><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:80px 0"><span class="spin" style="border-color:rgba(24,44,76,.15);border-top-color:#2bbf9b;width:28px;height:28px"></span></div></div></div>
 </div>
 <div id="layer"></div>
+<script src="/assets/stores.js"></script>
 <script src="/assets/qrcode.js"></script>
 <script>
 (function(){
@@ -174,6 +175,14 @@ var SB = 'https://zpygdyhmybugukkewarm.supabase.co', KEY = 'sb_publishable_hyjUN
 var ART = SB + '/storage/v1/object/public/art/monsters/monster-';
 var PLAY = 'https://play.google.com/store/apps/details?id=app.littlemonsters.mobile';
 var PKG = 'app.littlemonsters.mobile';
+// the App Store (tracker ip6): one switch for the whole site in assets/stores.js; off = Google Play only, as before
+var ST = window.LMStores || null;
+var PLAY_A = '<a class="badge" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a>';
+var TM_G = 'Google Play and the Google Play logo are trademarks of Google LLC.';
+function badgeRow(h, style){ return ST ? ST.row(h, style) : PLAY_A }                 // App Store first, same height
+function badgeCol(h){ return ST ? '<div style="display:flex;flex-direction:column;align-items:flex-start;gap:'+ST.gap(h)+'px;flex-shrink:0">'+ST.badges(h)+'</div>'
+  : '<a href="'+PLAY+'" aria-label="Get it on Google Play" style="line-height:0;flex-shrink:0"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" style="height:'+h+'px;width:auto"></a>' }
+function tmLine(){ return ST ? ST.tm() : TM_G }
 
 // ---- the 14 poll looks (src/store/pollLooks.ts) and their designed monsters ----
 var LOOKS = {
@@ -246,7 +255,7 @@ var IS_ANDROID = /android/i.test(navigator.userAgent);
 function openApp(){ // the app opens the poll from its link; with no app, Google Play
   var path = 'littlemonsters.app/p/?c=' + CODE;
   if (IS_ANDROID) location.href = 'intent://' + path + '#Intent;scheme=https;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
-  else location.href = PLAY;
+  else location.href = ST ? ST.store : PLAY;
 }
 
 // ---- talking to the online part ----
@@ -303,7 +312,7 @@ function voterFace(name,size,face){
   if (f) return '<span class="face" style="'+s+'background:'+f[2]+'">'+img(art(f[0]),'','width:100%;height:100%;object-fit:cover')+'</span>';
   return '<span class="face" style="'+s+'background:'+tileOf(name||'?')+';font-size:'+Math.round(size*.36)+'px">'+esc(initials(name))+'</span>';
 }
-function footer(){return '<div class="foot"><a class="badge" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a><div class="links"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></div><div class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</div></div>'}
+function footer(){return '<div class="foot">'+badgeRow(56)+'<div class="links"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></div><div class="tm">'+tmLine()+'</div></div>'}
 function headLine(){ // "by Iris Bloom · 36 voted · 2 days left"
   var bits = []; if (ownerFull()) bits.push('by '+ownerFull());
   bits.push((S.data.voteCount||0)+' voted');
@@ -509,9 +518,9 @@ function viewGet(){
     + '<h1 class="j" style="position:relative;margin:18px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1">Find the <br>baby name together</h1>'
     + '<div style="position:relative;margin-top:22px;width:100%;max-width:364px;padding:18px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(24,44,76,.08);display:flex;flex-direction:column;gap:14px;text-align:left">'
     + perk('#e3f6f0','#1c6e58',I.swipe,'Swipe baby names with your partner') + perk('#fde7f1','#a8346f',I.heart,'See the names you both like') + perk('#fdf3e4','#8a6420',I.bell,'Hear who wins '+(first()?esc(first())+'’s poll':'the poll'))
-    + '</div><a class="badge" style="margin-top:22px" href="'+PLAY+'" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a>'
+    + '</div>'+badgeRow(56,'margin-top:22px')
     + '<p style="margin:22px 0 0;font-size:13.5px;font-weight:500;color:#4a5d7e">Already have the app? <button type="button" class="ul" data-open="1">Open it</button> · <button type="button" class="ul" data-go="back">Back to the poll</button></p>'
-    + '<div class="tm" style="margin-top:14px;font-size:8.5px;opacity:.7;color:#4a5d7e">Google Play and the Google Play logo are trademarks of Google LLC.</div>'
+    + '<div class="tm" style="margin-top:14px;font-size:8.5px;opacity:.7;color:#4a5d7e">'+tmLine()+'</div>'
     + '<div style="margin:10px 0 18px;font-size:11.5px;font-weight:500;color:#4a5d7e"><a href="/terms/" style="color:#4a5d7e">Terms</a> · <a href="/privacy/" style="color:#4a5d7e">Privacy</a> · <a href="mailto:hello@littlemonsters.app" style="color:#4a5d7e">hello@littlemonsters.app</a></div></div>';
   return h;
 }
@@ -553,8 +562,8 @@ function leftSide(){
     + '<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.people,14)+(S.data.voteCount||0)+' voted</span>'+(closed?'':'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.check,14)+'No app needed</span>')+'</div></div>'
     + '<div class="glass" style="margin-top:18px;padding:14px;display:flex;align-items:center;gap:16px"><div id="qr" style="width:88px;height:88px;flex-shrink:0;border-radius:14px;background:#fff;padding:6px;box-shadow:0 6px 14px rgba(24,44,76,.1)"></div>'
     + '<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">'+(closed?'Make your own poll':'Rather vote on your phone?')+'</div><div style="margin-top:2px;font-size:13px;font-weight:500;line-height:1.45;color:#4a5d7e">Point your phone’s camera here, or get the app</div></div>'
-    + '<a href="'+PLAY+'" aria-label="Get it on Google Play" style="line-height:0;flex-shrink:0"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" style="height:48px;width:auto"></a></div>'
-    + '<div style="margin-top:40px;font-size:12px;font-weight:500;color:#4a5d7e"><a href="/terms/" style="color:#4a5d7e">Terms</a> · <a href="/privacy/" style="color:#4a5d7e">Privacy</a> · <a href="mailto:hello@littlemonsters.app" style="color:#4a5d7e">hello@littlemonsters.app</a><div class="tm" style="margin-top:4px;font-size:9.5px;opacity:.7">Google Play and the Google Play logo are trademarks of Google LLC.</div></div></div>';
+    + badgeCol(48) + '</div>'
+    + '<div style="margin-top:40px;font-size:12px;font-weight:500;color:#4a5d7e"><a href="/terms/" style="color:#4a5d7e">Terms</a> · <a href="/privacy/" style="color:#4a5d7e">Privacy</a> · <a href="mailto:hello@littlemonsters.app" style="color:#4a5d7e">hello@littlemonsters.app</a><div class="tm" style="margin-top:4px;font-size:9.5px;opacity:.7">'+tmLine()+'</div></div></div>';
   el.innerHTML = h;
   try { if (window.qrcode) { var qr = qrcode(0,'M'); qr.addData(location.origin + '/p/?c=' + CODE); qr.make(); $('#qr').innerHTML = qr.createSvgTag({cellSize:3,margin:0,scalable:true}); var s=$('#qr svg'); if(s){s.style.width='100%';s.style.height='100%'} } } catch(e){}
 }

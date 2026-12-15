@@ -90,6 +90,7 @@ img{display:block}
   <div class="foot" id="foot">See name trends, filter, and swipe thousands of names with your partner. <a id="get2" href="#" style="font-weight:600;color:#182c4c;white-space:nowrap">Get the app</a></div>
   <div class="end" id="end" hidden><div style="font-size:14px;font-weight:600;line-height:1.4;color:#182c4c">Keep swiping in the free app</div><a id="get3" href="#" aria-label="Get it on Google Play" style="display:block;height:64px;line-height:0"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" style="height:64px;width:auto"></a></div>
 </div>
+<script src="/assets/stores.js"></script>
 <script>
 (function(){
 'use strict';
@@ -100,7 +101,10 @@ var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)'
 var $=function(id){return document.getElementById(id)};
 // links: back to the poll this came from; Get the app = the store
 $('back').href=CODE.test(code)?'/p/?c='+code:'/';
-['get1','get2','get3'].forEach(function(id){$(id).href=PLAY});
+// the App Store (tracker ip6): one switch for the whole site in assets/stores.js; off = Google Play only, as before
+var ST=window.LMStores||null;
+['get1','get2','get3'].forEach(function(id){$(id).href=ST?ST.store:PLAY});
+if(ST&&ST.on){var g3=$('get3'),row=document.createElement('div');row.innerHTML=ST.row(64);g3.parentNode.replaceChild(row.firstChild,g3)}
 
 // the six names of the board (the onboarding swipe cards' monsters), with the Match page's card tints
 var A='/assets/swipe/';

@@ -60,13 +60,13 @@ body.m-pair .hero-pair,body.m-look .hero-look,body.m-egg .hero-egg{display:block
 .ph-info{margin-top:14px;max-width:340px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e;text-wrap:pretty}
 .ph-info b{color:#182c4c}
 .ph-spacer{flex:1;min-height:12px}
-.badge{display:flex;justify-content:center;padding-top:18px}
+.badge{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding-top:18px}
 .badge img{height:56px;width:auto;display:block}
 .foot{text-align:center;font-size:12px;font-weight:500;color:#4a5d7e;padding-top:12px;line-height:1.5}
 .foot a{color:#4a5d7e}
 .foot .tm{font-size:8.5px;opacity:.6;margin-top:2px}
 .dk-foot [data-tm]{font-size:9.5px;opacity:.6}
-.dk-badge{margin-top:24px}
+.dk-badge{margin-top:24px;display:flex;align-items:center;gap:12px}
 .dk-badge img{height:48px;width:auto;display:block}
 /* the sign-in code page (tracker acc60): the code in the email's mint pill, and the email's green button */
 .spill{padding:8px 16px 8px 22px;border-radius:16px;background:#f2fbf8;border:2.5px solid #2bbf9b;font-family:'Poppins',sans-serif;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:.3em;color:#182c4c;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -178,6 +178,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
     <div class="dk-foot"><span><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></span><span data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
   </div>
 </div>
+<script src="/assets/stores.js"></script>
 <script src="/assets/qrcode.js"></script>
 <script>
 (function(){
@@ -188,6 +189,8 @@ var set=function(s,f){$$(s).forEach(f)};
 var ua=navigator.userAgent||'';
 var iphone=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 var android=/Android/i.test(ua);
+// the App Store (tracker ip6): one switch for the whole site in assets/stores.js. Until it's on, iPhones get "Not on iPhone yet"
+var ST=window.LMStores||null, ios=!!(ST&&ST.on), noapp=iphone&&!ios;
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var path=location.pathname.replace(/\/+$/,'')||'/';
 // an invite: littlemonsters.app/join/?code=K7M2QX4P (since 2 Dec: a real page, so chats show the link picture)
@@ -211,7 +214,7 @@ var here='https://littlemonsters.app'+(invite?'/join/?code='+code:signin&&scode?
 document.body.classList.add(invite?'m-pair':signin&&!scode?'m-look':'m-egg');
 set('[data-word]',function(e){e.textContent=invite?'JOIN':signin?'CODE':'HELLO'});
 set('[data-nf]',function(e){e.classList.toggle('hidden',!wrong)});
-set('[data-tm]',function(e){e.classList.toggle('hidden',iphone)});
+set('[data-tm]',function(e){e.classList.toggle('hidden',noapp)});
 // phone hero size: the boards' box (359 x 370) at 80% (invite) / 90% (home), 48 px lower, smaller on narrow phones
 function fit(){
   var k=invite||signin?.8:.9, w=Math.min(window.innerWidth,520)-56, s=Math.min(1,w/359)*k, r=document.documentElement.style;
@@ -233,24 +236,24 @@ var PITCH={partner:['A baby name app for two.','The names you both like become m
 function words(st){ // st: 'wait' | 'open' | 'noname' | 'used' | 'expired' | 'unknown'
   var good=st==='wait'||st==='open'||st==='noname', named=st==='open'||st==='noname', pl=PITCH[pitch]||PITCH.partner;
   var t2=named?'invited you!':st==='wait'?'You’re invited!':st==='used'?'This invite was already used':st==='expired'?'This invite ran out':'That invite didn’t work';
-  var more=iphone?'':' You can get the app in the meantime';
+  var more=noapp?'':' You can get the app in the meantime';
   var line=good?pl[0]+' '+pl[1]:st==='unknown'?'Check the link, or ask for a new one.'+more:'Ask them to send you a new one.'+more;
   set('[data-t1]',function(e){e.classList.toggle('hidden',!named)});
   set('[data-t2]',function(e){e.textContent=t2});
   set('[data-line]',function(e){e.textContent=line});
   set('[data-dline]',function(e){ if(good){e.textContent='';e.appendChild(document.createTextNode(pl[0]));e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(pl[1]))} else e.textContent=line });
   document.body.classList.toggle('m-pair',good); document.body.classList.toggle('m-look',!good);
-  set('[data-card]',function(e){e.classList.toggle('hidden',!good||iphone)});
+  set('[data-card]',function(e){e.classList.toggle('hidden',!good||noapp)});
   set('[data-dcode]',function(e){e.classList.toggle('hidden',!good)});
-  set('[data-info]',function(e){e.classList.toggle('hidden',!(good&&iphone))});
-  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!(good&&noapp))});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',noapp)});
 }
 function homeWords(){
   set('[data-t2]',function(e){e.textContent='Welcome to Little Monsters'});
   set('[data-line]',function(e){e.textContent='Turn picking your baby’s name into a game you play together.'});
   set('[data-dline]',function(e){e.textContent='Turn picking your baby’s name into a game you play together.'});
-  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
-  set('[data-info]',function(e){e.classList.toggle('hidden',!iphone)});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',noapp)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!noapp)});
 }
 function signinWords(){ // the code page (acc60)
   var ok=!!scode;
@@ -262,13 +265,17 @@ function signinWords(){ // the code page (acc60)
   set('[data-dscode]',function(e){e.classList.toggle('hidden',!ok)});
   set('.dk-qr',function(e){e.classList.toggle('hidden',!ok)});
   set('[data-sopen],[data-sor]',function(e){e.classList.toggle('hidden',iphone)});
-  set('[data-badge]',function(e){e.classList.toggle('hidden',iphone)});
-  set('[data-info]',function(e){e.classList.toggle('hidden',!iphone)});
+  set('[data-badge]',function(e){e.classList.toggle('hidden',noapp)});
+  set('[data-info]',function(e){e.classList.toggle('hidden',!noapp)});
 }
 set('[data-infot]',function(e){e.textContent='Not on iPhone yet.'});
 set('[data-infos]',function(e){e.textContent=signin?'Little Monsters is on Android for now. Type this code in the app on your Android phone':invite?'Little Monsters is on Android for now. Have an Android phone? Open your invite there':'Little Monsters is on Android for now. The iPhone app comes later'});
 set('[data-qrt]',function(e){e.textContent=signin?'Signing in on your phone?':invite?'Open your invite on your phone':'Get it on your phone'});
-set('[data-qrs]',function(e){e.textContent=signin?'Point your phone’s camera here. Little Monsters opens with your code':'Little Monsters is a phone app for Android. Point your phone’s camera here'});
+set('[data-qrs]',function(e){e.textContent=signin?'Point your phone’s camera here. Little Monsters opens with your code':'Little Monsters is a phone app for '+(ios?'iPhone and Android':'Android')+'. Point your phone’s camera here'});
+// the store badges and their trademark lines (App Store first, same height as Google Play; a phone sees only its own store)
+if(ST){set('[data-badge]',function(e){e.innerHTML=ST.badges(e.classList.contains('dk-badge')?48:56)});set('[data-tm]',function(e){e.textContent=ST.tm()})}
+// an iPhone can't open the app from a link on this same site, so it only offers the code
+if(ios&&iphone)set('[data-card] .lead span',function(e){e.textContent='Type this code in the app'});
 // ---- the code
 set('.code .c',function(e){e.textContent=code.charAt(+e.getAttribute('data-c'))||''});
 set('.code',function(e){e.setAttribute('aria-label','Invite code '+code.slice(0,4)+' '+code.slice(4))});
