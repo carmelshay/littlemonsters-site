@@ -109,7 +109,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
 .dk-foot a{color:#4a5d7e}
 .qr{position:relative}
 .qr svg{display:block}
-.qr .mid{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#bff2df,#8fe3c7)}
+.qr .mid{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .qr .mid img{display:block}
 @media (max-width:379px){.ph-card .code .c{width:25px;height:36px;font-size:16px}.ph-card .code .g{gap:4px}.ph-card .code{gap:6px}.ph-card .coderow{gap:6px}.copy{width:34px;height:34px}}
 @media (prefers-reduced-motion: reduce){[data-mv],.ph-word,.dk-word{animation:none!important}}
@@ -292,16 +292,16 @@ set('[data-copy]',function(b){b.addEventListener('click',function(){
   var done=function(){set('[data-copied]',function(c){c.classList.remove('hidden');setTimeout(function(){c.classList.add('hidden')},1600)})};
   if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,function(){})}
 })});
-// ---- QR with the egg in the middle (as the app's QrCode: level H, a clear square ~19% wide)
+// ---- QR with the logo symbol in the middle (as the app's QrCode: level H, a clear square ~19% wide)
 function drawQR(el,value,size){
   if(typeof qrcode!=='function')return;
   var q=qrcode(0,'H'); q.addData(value); q.make();
   var n=q.getModuleCount(), hole=Math.max(5,Math.round(n*.19)|1), lo=(n-hole)/2, hi=lo+hole, d='';
   for(var r=0;r<n;r++)for(var c=0;c<n;c++){ if(!q.isDark(r,c))continue; if(r>=lo&&r<hi&&c>=lo&&c<hi)continue; d+='M'+c+' '+r+'h1v1h-1z'; }
-  var tile=size*hole/n-4;
+  var tile=size*hole/n-2.4;
   el.style.width=size+'px'; el.style.height=size+'px';
   el.innerHTML='<svg role="img" aria-label="QR code that opens this page on a phone" width="'+size+'" height="'+size+'" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#182c4c"/></svg>'+
-    '<div class="mid" style="left:'+(size-tile)/2+'px;top:'+(size-tile)/2+'px;width:'+tile+'px;height:'+tile+'px;border-radius:'+(tile*.3)+'px"><img src="/assets/hatchling.webp" alt="" style="width:'+(tile*1.08)+'px;height:'+(tile*1.08)+'px;object-fit:contain"></div>';
+    '<div class="mid" style="left:'+(size-tile)/2+'px;top:'+(size-tile)/2+'px;width:'+tile+'px;height:'+tile+'px"><img src="/assets/logo-egg.svg" alt="" style="width:auto;height:100%"></div>';
 }
 set('[data-qr]',function(e){drawQR(e,here,116)});
 // ---- the egg: the hatch plays once, then the still egg with random blinks (only one picture at a time)
