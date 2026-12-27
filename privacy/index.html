@@ -163,6 +163,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li>Your email address.</li>
 <li>If you sign in with Google: the name, email address and profile picture your Google account shares with us.</li>
+<li>If you sign in with Apple: your email address, or the private address Apple makes for you. We also keep a sign-in key from Apple, used only to disconnect Little Monsters from your Apple Account when you delete your account.</li>
 <li>A random account number that links everything below to you.</li>
 </ul>
 <h3>Your profile and setup answers</h3>
@@ -189,12 +190,18 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <h3>Monster Pass</h3>
 <ul>
 <li>Whether you have Monster Pass, which kind, since when, until when, whether a monthly plan renews by itself, and whether you share it with your partner.</li>
-<li>Google Play handles the payment itself. We never see your card or bank details.</li>
+<li>Google Play or Apple's App Store handles the payment itself. We never see your card or bank details.</li>
 </ul>
 <h3>Messages</h3>
 <ul>
 <li>When you sign in with your email, we send you a code by email.</li>
 <li>When you write to us, we keep your email and our reply.</li>
+</ul>
+<h3>Notifications</h3>
+<ul>
+<li>If you allow notifications, we save your phone's notification address in your account, and which kinds you switched on.</li>
+<li>We use them to tell you about a new match or a poll that closed.</li>
+<li>Signing out or deleting your account removes the address.</li>
 </ul>
 <h3>Technical details</h3>
 <ul>
@@ -205,6 +212,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li><b>Camera</b>: only when you take a profile photo or scan a partner's invite QR code. The scan happens on your phone. Only the photo you choose to save is uploaded.</li>
 <li><b>Photos</b>: only the one photo you pick for your profile picture.</li>
 <li><b>Voice</b>: “hear the name” plays a recording from our storage. If there is no recording, or your phone is offline, your phone's own voice reads the name. Nothing about you is sent with it.</li>
+<li><b>Notifications</b>: only if you allow them. You can switch them off in Profile or in your phone's settings.</li>
 <li>The app does not use your phone's location (GPS) and does not ask for your contacts. It only keeps the country you choose (see above).</li>
 </ul></section><section id="use"><h2>How we use it</h2><ul>
 <li><b>To run the app</b>: keep your names, find matches with your partner, run your polls, and bring everything back when you sign in on another phone.</li>
@@ -227,9 +235,10 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li><b>Supabase</b>: our database, sign-in and photo storage.</li>
 <li><b>Resend</b>: sends the sign-in code emails.</li>
-<li><b>RevenueCat</b>: keeps track of Monster Pass purchases. It receives your account's random number and the purchase details Google Play sends for it (which plan, when it started, when it ends or renews). It never sees your card or bank details.</li>
-<li><b>Google</b>: Google sign-in; Google Play, for downloads and payments; Google AdMob, for ads on the free plan; Gmail, where our email lands.</li>
-<li><b>Expo</b>: delivers app updates to your phone.</li>
+<li><b>RevenueCat</b>: keeps track of Monster Pass purchases. It receives your account's random number and the purchase details Google Play or the App Store sends for it (which plan, when it started, when it ends or renews). It never sees your card or bank details.</li>
+<li><b>Google</b>: Google sign-in; Google Play, for downloads and payments; Google AdMob, for ads on the free plan; Firebase Cloud Messaging, for delivering notifications to Android phones; Gmail, where our email lands.</li>
+<li><b>Apple</b>: Sign in with Apple; the App Store, for downloads and payments; and delivering notifications to iPhones and iPads.</li>
+<li><b>Expo</b>: delivers app updates to your phone, and passes on notifications. For that it receives your phone's notification address and the notification's words, such as your partner's first name and the name you both liked.</li>
 <li><b>GitHub</b>: hosts this website.</li>
 <li><b>Wikipedia</b>: when you open a famous person's details, the app asks Wikipedia for the first lines of that person's article. Wikipedia sees only that a phone asked for the page, not who you are or anything about your account.</li>
 </ul>
@@ -243,7 +252,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li>Google explains how it uses information at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
 </ul></section><section id="where"><h2>Where your information is kept</h2><p>Our services keep information on servers in different countries, including the United States and countries of the European Union. When information leaves your country, we rely on the protections the law provides, such as the European Commission's standard contractual clauses.</p></section><section id="keep"><h2>How long we keep it</h2><ul>
 <li><b>Your account</b>: as long as you have it.</li>
-<li><b>When you delete your account</b>: everything in it is deleted from our database right away. Copies in backups are gone within 30 days.</li>
+<li><b>When you delete your account</b>: everything in it is deleted from our database right away. Copies in backups are gone within 30 days. If you signed in with Apple, we also ask Apple to disconnect Little Monsters from your Apple Account.</li>
 <li><b>Invites</b> run out after 30 days if nobody uses them.</li>
 <li><b>Emails to us</b>: as long as we need them to help you.</li>
 <li><b>Without an account</b>: your information stays on your phone until you delete the app or use “Sign out &amp; reset”.</li>

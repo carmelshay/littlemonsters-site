@@ -164,6 +164,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li>Il tuo indirizzo email.</li>
 <li>Se accedi con Google: il nome, l’indirizzo email e la foto del profilo che il tuo account Google condivide con noi.</li>
+<li>Se accedi con Apple: il tuo indirizzo email, o l’indirizzo privato che Apple crea per te. Conserviamo anche una chiave di accesso di Apple, usata solo per scollegare Little Monsters dal tuo account Apple quando elimini il tuo account.</li>
 <li>Un numero di account casuale che collega a te tutto quello che segue.</li>
 </ul>
 <h3>Il tuo profilo e le risposte iniziali</h3>
@@ -190,12 +191,18 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <h3>Monster Pass</h3>
 <ul>
 <li>Se hai Monster Pass, di che tipo, da quando, fino a quando, se il piano mensile si rinnova da solo e se lo condividi con la tua metà.</li>
-<li>Del pagamento si occupa Google Play. Non vediamo mai i dati della tua carta o della tua banca.</li>
+<li>Del pagamento si occupa Google Play o l’App Store di Apple. Non vediamo mai i dati della tua carta o della tua banca.</li>
 </ul>
 <h3>Messaggi</h3>
 <ul>
 <li>Quando accedi con la tua email, ti mandiamo un codice via email.</li>
 <li>Quando ci scrivi, conserviamo la tua email e la nostra risposta.</li>
+</ul>
+<h3>Notifiche</h3>
+<ul>
+<li>Se consenti le notifiche, salviamo nel tuo account l’indirizzo di notifica del tuo telefono e quali tipi hai attivato.</li>
+<li>Le usiamo per avvisarti di un nuovo match o di un sondaggio chiuso.</li>
+<li>Se esci o elimini il tuo account, l’indirizzo viene rimosso.</li>
 </ul>
 <h3>Dati tecnici</h3>
 <ul>
@@ -206,6 +213,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li><b>Fotocamera</b>: solo quando scatti una foto per il profilo o scansioni il QR code di un invito. La scansione avviene sul tuo telefono. Viene caricata solo la foto che scegli di salvare.</li>
 <li><b>Foto</b>: solo la foto che scegli come immagine del profilo.</li>
 <li><b>Voce</b>: «ascolta il nome» riproduce una registrazione dal nostro archivio. Se non c’è una registrazione, o il telefono è offline, il nome lo legge la voce del tuo telefono. Non viene inviato niente su di te.</li>
+<li><b>Notifiche</b>: solo se le consenti. Puoi disattivarle in Profilo o nelle impostazioni del telefono.</li>
 <li>L’app non usa la posizione del telefono (GPS) e non chiede i tuoi contatti. Conserva solo il Paese che scegli (vedi sopra).</li>
 </ul></section><section id="use"><h2>Come usiamo i dati</h2><ul>
 <li><b>Per far funzionare l’app</b>: conservare i tuoi nomi, trovare i match con la tua metà, gestire i tuoi sondaggi e riportare tutto quando accedi su un altro telefono.</li>
@@ -228,9 +236,10 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li><b>Supabase</b>: il nostro database, l’accesso e l’archivio delle foto.</li>
 <li><b>Resend</b>: invia le email con il codice di accesso.</li>
-<li><b>RevenueCat</b>: tiene traccia degli acquisti di Monster Pass. Riceve il numero casuale del tuo account e i dettagli dell’acquisto che Google Play invia (quale piano, quando è iniziato, quando finisce o si rinnova). Non vede mai i dati della tua carta o della tua banca.</li>
-<li><b>Google</b>: l’accesso con Google; Google Play, per download e pagamenti; Google AdMob, per gli annunci nel piano gratis; Gmail, dove arriva la nostra posta.</li>
-<li><b>Expo</b>: porta gli aggiornamenti dell’app sul tuo telefono.</li>
+<li><b>RevenueCat</b>: tiene traccia degli acquisti di Monster Pass. Riceve il numero casuale del tuo account e i dettagli dell’acquisto inviati da Google Play o dall’App Store (quale piano, quando è iniziato, quando finisce o si rinnova). Non vede mai i dati della tua carta o della tua banca.</li>
+<li><b>Google</b>: l’accesso con Google; Google Play, per download e pagamenti; Google AdMob, per gli annunci nel piano gratis; Firebase Cloud Messaging, per consegnare le notifiche ai telefoni Android; Gmail, dove arriva la nostra posta.</li>
+<li><b>Apple</b>: l’accesso con Apple; l’App Store, per download e pagamenti; e la consegna delle notifiche su iPhone e iPad.</li>
+<li><b>Expo</b>: porta gli aggiornamenti dell’app sul tuo telefono e trasmette le notifiche. Per farlo riceve l’indirizzo di notifica del tuo telefono e il testo della notifica, come il nome del/la partner e il nome che piace a entrambi.</li>
 <li><b>GitHub</b>: ospita questo sito.</li>
 <li><b>Wikipedia</b>: quando apri i dettagli di una persona famosa, l’app chiede a Wikipedia le prime righe della voce su quella persona. Wikipedia vede solo che un telefono ha chiesto la pagina, non chi sei né altro sul tuo account.</li>
 </ul>
@@ -244,7 +253,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li>Google spiega come usa i dati su <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
 </ul></section><section id="where"><h2>Dove sono conservati i tuoi dati</h2><p>I nostri servizi conservano i dati su server in diversi Paesi, tra cui gli Stati Uniti e Paesi dell’Unione europea. Quando i dati lasciano il tuo Paese, ci basiamo sulle protezioni previste dalla legge, come le clausole contrattuali tipo della Commissione europea.</p></section><section id="keep"><h2>Per quanto tempo li conserviamo</h2><ul>
 <li><b>Il tuo account</b>: finché lo hai.</li>
-<li><b>Quando elimini il tuo account</b>: tutto il suo contenuto viene eliminato subito dal nostro database. Le copie nei backup spariscono entro 30 giorni.</li>
+<li><b>Quando elimini il tuo account</b>: tutto il suo contenuto viene eliminato subito dal nostro database. Le copie nei backup spariscono entro 30 giorni. Se usi l’accesso con Apple, chiediamo anche ad Apple di scollegare Little Monsters dal tuo account Apple.</li>
 <li><b>Gli inviti</b> scadono dopo 30 giorni se nessuno li usa.</li>
 <li><b>Le email che ci mandi</b>: finché servono per aiutarti.</li>
 <li><b>Senza un account</b>: i tuoi dati restano sul telefono finché non elimini l’app o usi «Esci e cancella».</li>

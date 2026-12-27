@@ -164,6 +164,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li>Votre adresse e-mail.</li>
 <li>Si vous vous connectez avec Google : le nom, l’adresse e-mail et la photo de profil que votre compte Google partage avec nous.</li>
+<li>Si vous vous connectez avec Apple : votre adresse e-mail, ou l’adresse privée qu’Apple crée pour vous. Nous gardons aussi une clé de connexion d’Apple, qui sert uniquement à dissocier Little Monsters de votre compte Apple quand vous supprimez votre compte.</li>
 <li>Un numéro de compte aléatoire qui relie à vous tout ce qui suit.</li>
 </ul>
 <h3>Votre profil et vos réponses de départ</h3>
@@ -190,12 +191,18 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <h3>Monster Pass</h3>
 <ul>
 <li>Si vous avez Monster Pass, lequel, depuis quand, jusqu’à quand, si une formule mensuelle se renouvelle d’elle-même et si vous le partagez avec votre partenaire.</li>
-<li>Le paiement est géré par Google Play. Nous ne voyons jamais vos données de carte ou de banque.</li>
+<li>Le paiement est géré par Google Play ou par l’App Store d’Apple. Nous ne voyons jamais vos données de carte ou de banque.</li>
 </ul>
 <h3>Messages</h3>
 <ul>
 <li>Quand vous vous connectez avec votre e-mail, nous vous envoyons un code par e-mail.</li>
 <li>Quand vous nous écrivez, nous gardons votre e-mail et notre réponse.</li>
+</ul>
+<h3>Notifications</h3>
+<ul>
+<li>Si vous autorisez les notifications, nous gardons dans votre compte l’adresse de notification de votre téléphone et les types que vous avez activés.</li>
+<li>Elles servent à vous prévenir d’un nouveau match ou d’un sondage terminé.</li>
+<li>Cette adresse est effacée quand vous vous déconnectez ou supprimez votre compte.</li>
 </ul>
 <h3>Données techniques</h3>
 <ul>
@@ -206,6 +213,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li><b>Appareil photo</b> : seulement quand vous prenez une photo de profil ou scannez le QR code d’une invitation. Le scan se fait sur votre téléphone. Seule la photo que vous choisissez d’enregistrer est envoyée.</li>
 <li><b>Photos</b> : seulement la photo que vous choisissez comme image de profil.</li>
 <li><b>Voix</b> : « écouter le prénom » lit un enregistrement depuis notre espace de stockage. S’il n’y a pas d’enregistrement, ou si votre téléphone est hors ligne, la voix de votre téléphone lit le prénom. Rien sur vous n’est envoyé.</li>
+<li><b>Notifications</b> : seulement si vous les autorisez. Vous pouvez les désactiver dans Profil ou dans les réglages de votre téléphone.</li>
 <li>L’app n’utilise pas la position de votre téléphone (GPS) et ne demande pas vos contacts. Elle garde seulement le pays que vous choisissez (voir plus haut).</li>
 </ul></section><section id="use"><h2>Comment nous les utilisons</h2><ul>
 <li><b>Pour faire fonctionner l’app</b> : garder vos prénoms, trouver vos matchs avec votre partenaire, gérer vos sondages et tout retrouver quand vous vous connectez sur un autre téléphone.</li>
@@ -228,9 +236,10 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li><b>Supabase</b> : notre base de données, la connexion et le stockage des photos.</li>
 <li><b>Resend</b> : envoie les e-mails avec le code de connexion.</li>
-<li><b>RevenueCat</b> : suit les achats de Monster Pass. Il reçoit le numéro aléatoire de votre compte et les détails de l’achat envoyés par Google Play (quelle formule, quand elle a commencé, quand elle se termine ou se renouvelle). Il ne voit jamais vos données de carte ou de banque.</li>
-<li><b>Google</b> : la connexion Google ; Google Play, pour les téléchargements et les paiements ; Google AdMob, pour les publicités de la formule gratuite ; Gmail, où arrivent nos e-mails.</li>
-<li><b>Expo</b> : livre les mises à jour de l’app sur votre téléphone.</li>
+<li><b>RevenueCat</b> : suit les achats de Monster Pass. Il reçoit le numéro aléatoire de votre compte et les détails de l’achat envoyés par Google Play ou l’App Store (quelle formule, quand elle a commencé, quand elle se termine ou se renouvelle). Il ne voit jamais vos données de carte ou de banque.</li>
+<li><b>Google</b> : la connexion Google ; Google Play, pour les téléchargements et les paiements ; Google AdMob, pour les publicités de la formule gratuite ; Firebase Cloud Messaging, pour envoyer les notifications aux téléphones Android ; Gmail, où arrivent nos e-mails.</li>
+<li><b>Apple</b> : la connexion avec Apple ; l’App Store, pour les téléchargements et les paiements ; et l’envoi des notifications aux iPhone et iPad.</li>
+<li><b>Expo</b> : livre les mises à jour de l’app sur votre téléphone et transmet les notifications. Pour cela, il reçoit l’adresse de notification de votre téléphone et le texte de la notification, comme le prénom de votre partenaire et le prénom que vous avez aimé tous les deux.</li>
 <li><b>GitHub</b> : héberge ce site.</li>
 <li><b>Wikipédia</b> : quand vous ouvrez la fiche d’une personne célèbre, l’app demande à Wikipédia les premières lignes de son article. Wikipédia voit seulement qu’un téléphone a demandé la page, pas qui vous êtes ni quoi que ce soit sur votre compte.</li>
 </ul>
@@ -244,7 +253,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li>Google explique comment il utilise les données sur <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
 </ul></section><section id="where"><h2>Où sont gardées vos données</h2><p>Nos services gardent des données sur des serveurs situés dans différents pays, dont les États-Unis et des pays de l’Union européenne. Quand des données quittent votre pays, nous nous appuyons sur les protections prévues par la loi, comme les clauses contractuelles types de la Commission européenne.</p></section><section id="keep"><h2>Combien de temps nous les gardons</h2><ul>
 <li><b>Votre compte</b> : tant que vous l’avez.</li>
-<li><b>Quand vous supprimez votre compte</b> : tout son contenu est effacé aussitôt de notre base de données. Les copies de sauvegarde disparaissent sous 30 jours.</li>
+<li><b>Quand vous supprimez votre compte</b> : tout son contenu est effacé aussitôt de notre base de données. Les copies de sauvegarde disparaissent sous 30 jours. Si vous utilisez la connexion avec Apple, nous demandons aussi à Apple de dissocier Little Monsters de votre compte Apple.</li>
 <li><b>Les invitations</b> expirent après 30 jours si personne ne les utilise.</li>
 <li><b>Les e-mails que vous nous envoyez</b> : tant que nous en avons besoin pour vous aider.</li>
 <li><b>Sans compte</b> : vos données restent sur votre téléphone jusqu’à ce que vous supprimiez l’app ou utilisiez « Se déconnecter et effacer ».</li>

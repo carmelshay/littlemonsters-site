@@ -164,6 +164,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li>Deine E-Mail-Adresse.</li>
 <li>Wenn du dich mit Google anmeldest: Name, E-Mail-Adresse und Profilbild, die dein Google-Konto mit uns teilt.</li>
+<li>Wenn du dich mit Apple anmeldest: deine E-Mail-Adresse oder die private Adresse, die Apple für dich erstellt. Wir speichern außerdem einen Anmeldeschlüssel von Apple. Er dient nur dazu, Little Monsters von deinem Apple Account zu trennen, wenn du dein Konto löschst.</li>
 <li>Eine zufällige Kontonummer, die alles Folgende mit dir verknüpft.</li>
 </ul>
 <h3>Dein Profil und deine Angaben beim Einrichten</h3>
@@ -190,12 +191,18 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <h3>Monster Pass</h3>
 <ul>
 <li>Ob du Monster Pass hast, welche Art, seit wann, bis wann, ob ein Monatsabo sich von selbst verlängert und ob du ihn mit deinem Partner oder deiner Partnerin teilst.</li>
-<li>Die Zahlung selbst wickelt Google Play ab. Wir sehen nie deine Karten- oder Bankdaten.</li>
+<li>Die Zahlung selbst wickelt Google Play oder der App Store von Apple ab. Wir sehen nie deine Karten- oder Bankdaten.</li>
 </ul>
 <h3>Nachrichten</h3>
 <ul>
 <li>Wenn du dich mit deiner E-Mail anmeldest, senden wir dir einen Code per E-Mail.</li>
 <li>Wenn du uns schreibst, bewahren wir deine E-Mail und unsere Antwort auf.</li>
+</ul>
+<h3>Mitteilungen</h3>
+<ul>
+<li>Wenn du Mitteilungen erlaubst, speichern wir in deinem Konto die Mitteilungsadresse deines Handys und welche Arten du eingeschaltet hast.</li>
+<li>Wir nutzen sie, um dir ein neues Match oder eine beendete Umfrage zu melden.</li>
+<li>Wenn du dich abmeldest oder dein Konto löschst, wird die Adresse entfernt.</li>
 </ul>
 <h3>Technische Angaben</h3>
 <ul>
@@ -206,6 +213,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li><b>Kamera</b>: nur wenn du ein Profilfoto aufnimmst oder den QR-Code einer Einladung scannst. Das Scannen passiert auf deinem Handy. Hochgeladen wird nur das Foto, das du speichern willst.</li>
 <li><b>Fotos</b>: nur das eine Foto, das du als Profilbild auswählst.</li>
 <li><b>Stimme</b>: „Name anhören“ spielt eine Aufnahme aus unserem Speicher ab. Gibt es keine Aufnahme oder ist dein Handy offline, liest die Stimme deines Handys den Namen. Dabei wird nichts über dich gesendet.</li>
+<li><b>Mitteilungen</b>: nur wenn du sie erlaubst. Du kannst sie im Profil oder in den Einstellungen deines Handys ausschalten.</li>
 <li>Die App nutzt nicht den Standort deines Handys (GPS) und fragt nicht nach deinen Kontakten. Sie speichert nur das Land, das du auswählst (siehe oben).</li>
 </ul></section><section id="use"><h2>Wofür wir es verwenden</h2><ul>
 <li><b>Um die App zu betreiben</b>: deine Namen aufbewahren, gemeinsame Matches finden, deine Umfragen durchführen und alles zurückbringen, wenn du dich auf einem anderen Handy anmeldest.</li>
@@ -228,9 +236,10 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li><b>Supabase</b>: unsere Datenbank, Anmeldung und Fotospeicher.</li>
 <li><b>Resend</b>: versendet die E-Mails mit dem Anmeldecode.</li>
-<li><b>RevenueCat</b>: verwaltet die Käufe von Monster Pass. Es erhält die zufällige Nummer deines Kontos und die Kaufangaben, die Google Play dafür sendet (welcher Tarif, wann er begann, wann er endet oder sich verlängert). Deine Karten- oder Bankdaten sieht es nie.</li>
-<li><b>Google</b>: Google-Anmeldung; Google Play für Downloads und Zahlungen; Google AdMob für Werbung im Gratis-Tarif; Gmail, wo unsere E-Mails ankommen.</li>
-<li><b>Expo</b>: liefert App-Updates auf dein Handy.</li>
+<li><b>RevenueCat</b>: verwaltet die Käufe von Monster Pass. Es erhält die zufällige Nummer deines Kontos und die Kaufangaben, die Google Play oder der App Store dafür sendet (welcher Tarif, wann er begann, wann er endet oder sich verlängert). Deine Karten- oder Bankdaten sieht es nie.</li>
+<li><b>Google</b>: Google-Anmeldung; Google Play für Downloads und Zahlungen; Google AdMob für Werbung im Gratis-Tarif; Firebase Cloud Messaging, um Mitteilungen an Android-Handys zuzustellen; Gmail, wo unsere E-Mails ankommen.</li>
+<li><b>Apple</b>: Anmeldung mit Apple; der App Store für Downloads und Zahlungen; und die Zustellung von Mitteilungen an iPhones und iPads.</li>
+<li><b>Expo</b>: liefert App-Updates auf dein Handy und leitet Mitteilungen weiter. Dafür erhält es die Mitteilungsadresse deines Handys und den Text der Mitteilung, zum Beispiel den Vornamen der Person, mit der du swipst, und den Namen, der euch beiden gefällt.</li>
 <li><b>GitHub</b>: hostet diese Website.</li>
 <li><b>Wikipedia</b>: Wenn du die Details einer berühmten Person öffnest, fragt die App bei Wikipedia nach den ersten Zeilen des Artikels über sie. Wikipedia sieht nur, dass ein Handy die Seite abgerufen hat, nicht, wer du bist, und nichts über dein Konto.</li>
 </ul>
@@ -244,7 +253,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li>Wie Google Daten verwendet, erklärt Google unter <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
 </ul></section><section id="where"><h2>Wo deine Daten liegen</h2><p>Unsere Dienste speichern Daten auf Servern in verschiedenen Ländern, darunter die USA und Länder der Europäischen Union. Wenn Daten dein Land verlassen, stützen wir uns auf die Schutzmaßnahmen, die das Gesetz vorsieht, etwa die Standardvertragsklauseln der Europäischen Kommission.</p></section><section id="keep"><h2>Wie lange wir sie aufbewahren</h2><ul>
 <li><b>Dein Konto</b>: solange du es hast.</li>
-<li><b>Wenn du dein Konto löschst</b>: Alles darin wird sofort aus unserer Datenbank gelöscht. Kopien in Sicherungen sind innerhalb von 30 Tagen weg.</li>
+<li><b>Wenn du dein Konto löschst</b>: Alles darin wird sofort aus unserer Datenbank gelöscht. Kopien in Sicherungen sind innerhalb von 30 Tagen weg. Wenn du dich mit Apple angemeldet hast, bitten wir Apple außerdem, Little Monsters von deinem Apple Account zu trennen.</li>
 <li><b>Einladungen</b> laufen nach 30 Tagen ab, wenn niemand sie benutzt.</li>
 <li><b>E-Mails an uns</b>: solange wir sie brauchen, um dir zu helfen.</li>
 <li><b>Ohne Konto</b>: Deine Daten bleiben auf deinem Handy, bis du die App löschst oder „Abmelden &amp; zurücksetzen“ verwendest.</li>

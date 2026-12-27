@@ -164,6 +164,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li>Tu dirección de correo.</li>
 <li>Si inicias sesión con Google: el nombre, el correo y la foto de perfil que tu cuenta de Google comparte con nosotros.</li>
+<li>Si inicias sesión con Apple: tu correo, o la dirección privada que Apple crea para ti. También guardamos una clave de inicio de sesión de Apple, que solo sirve para desconectar Little Monsters de tu cuenta de Apple cuando eliminas tu cuenta.</li>
 <li>Un número de cuenta aleatorio que vincula contigo todo lo que sigue.</li>
 </ul>
 <h3>Tu perfil y tus respuestas iniciales</h3>
@@ -190,12 +191,18 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <h3>Monster Pass</h3>
 <ul>
 <li>Si tienes Monster Pass, de qué tipo, desde cuándo, hasta cuándo, si un plan mensual se renueva solo y si lo compartes con tu pareja.</li>
-<li>Del pago se encarga Google Play. Nunca vemos los datos de tu tarjeta ni de tu banco.</li>
+<li>Del pago se encarga Google Play o el App Store de Apple. Nunca vemos los datos de tu tarjeta ni de tu banco.</li>
 </ul>
 <h3>Mensajes</h3>
 <ul>
 <li>Cuando inicias sesión con tu correo, te enviamos un código por correo.</li>
 <li>Cuando nos escribes, guardamos tu correo y nuestra respuesta.</li>
+</ul>
+<h3>Notificaciones</h3>
+<ul>
+<li>Si permites las notificaciones, guardamos en tu cuenta la dirección de notificaciones de tu teléfono y qué tipos activaste.</li>
+<li>Las usamos para avisarte de un match nuevo o de una encuesta que se cerró.</li>
+<li>Al cerrar sesión o eliminar tu cuenta, se borra esa dirección.</li>
 </ul>
 <h3>Datos técnicos</h3>
 <ul>
@@ -206,6 +213,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li><b>Cámara</b>: solo cuando haces una foto de perfil o escaneas el código QR de una invitación. El escaneo se hace en tu teléfono. Solo se sube la foto que decides guardar.</li>
 <li><b>Fotos</b>: solo la foto que eliges como imagen de perfil.</li>
 <li><b>Voz</b>: «escuchar el nombre» reproduce una grabación de nuestro almacenamiento. Si no hay grabación, o tu teléfono está sin conexión, lee el nombre la voz de tu propio teléfono. No se envía nada sobre ti.</li>
+<li><b>Notificaciones</b>: solo si las permites. Puedes desactivarlas en Perfil o en los ajustes de tu teléfono.</li>
 <li>La app no usa la ubicación de tu teléfono (GPS) ni pide tus contactos. Solo guarda el país que eliges (ver arriba).</li>
 </ul></section><section id="use"><h2>Para qué los usamos</h2><ul>
 <li><b>Para que la app funcione</b>: guardar tus nombres, encontrar matches con tu pareja, llevar tus encuestas y recuperarlo todo cuando inicias sesión en otro teléfono.</li>
@@ -228,9 +236,10 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <ul>
 <li><b>Supabase</b>: nuestra base de datos, el inicio de sesión y el almacenamiento de fotos.</li>
 <li><b>Resend</b>: envía los correos con el código de inicio de sesión.</li>
-<li><b>RevenueCat</b>: lleva el registro de las compras de Monster Pass. Recibe el número aleatorio de tu cuenta y los datos de la compra que envía Google Play (qué plan, cuándo empezó, cuándo termina o se renueva). Nunca ve los datos de tu tarjeta ni de tu banco.</li>
-<li><b>Google</b>: inicio de sesión con Google; Google Play, para descargas y pagos; Google AdMob, para los anuncios del plan gratuito; Gmail, donde llegan nuestros correos.</li>
-<li><b>Expo</b>: entrega las actualizaciones de la app a tu teléfono.</li>
+<li><b>RevenueCat</b>: lleva el registro de las compras de Monster Pass. Recibe el número aleatorio de tu cuenta y los datos de la compra que envía Google Play o el App Store (qué plan, cuándo empezó, cuándo termina o se renueva). Nunca ve los datos de tu tarjeta ni de tu banco.</li>
+<li><b>Google</b>: inicio de sesión con Google; Google Play, para descargas y pagos; Google AdMob, para los anuncios del plan gratuito; Firebase Cloud Messaging, para entregar las notificaciones en teléfonos Android; Gmail, donde llegan nuestros correos.</li>
+<li><b>Apple</b>: inicio de sesión con Apple; el App Store, para descargas y pagos; y la entrega de notificaciones en iPhone y iPad.</li>
+<li><b>Expo</b>: entrega las actualizaciones de la app a tu teléfono y transmite las notificaciones. Para eso recibe la dirección de notificaciones de tu teléfono y el texto de la notificación, como el nombre de tu pareja y el nombre que les gustó a los dos.</li>
 <li><b>GitHub</b>: aloja este sitio web.</li>
 <li><b>Wikipedia</b>: cuando abres los detalles de una persona famosa, la app pide a Wikipedia las primeras líneas de su artículo. Wikipedia solo ve que un teléfono pidió la página, no quién eres ni nada de tu cuenta.</li>
 </ul>
@@ -244,7 +253,7 @@ html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[l
 <li>Google explica cómo usa los datos en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
 </ul></section><section id="where"><h2>Dónde se guardan tus datos</h2><p>Nuestros servicios guardan datos en servidores de distintos países, entre ellos Estados Unidos y países de la Unión Europea. Cuando los datos salen de tu país, nos apoyamos en las protecciones que ofrece la ley, como las cláusulas contractuales tipo de la Comisión Europea.</p></section><section id="keep"><h2>Cuánto tiempo los guardamos</h2><ul>
 <li><b>Tu cuenta</b>: mientras la tengas.</li>
-<li><b>Cuando eliminas tu cuenta</b>: todo lo que contiene se borra de nuestra base de datos en ese momento. Las copias de seguridad desaparecen en un plazo de 30 días.</li>
+<li><b>Cuando eliminas tu cuenta</b>: todo lo que contiene se borra de nuestra base de datos en ese momento. Las copias de seguridad desaparecen en un plazo de 30 días. Si iniciaste sesión con Apple, también le pedimos a Apple que desconecte Little Monsters de tu cuenta de Apple.</li>
 <li><b>Las invitaciones</b> caducan a los 30 días si nadie las usa.</li>
 <li><b>Los correos que nos envías</b>: mientras los necesitemos para ayudarte.</li>
 <li><b>Sin cuenta</b>: tus datos se quedan en tu teléfono hasta que borres la app o uses «Cerrar y borrar».</li>
