@@ -90,3 +90,13 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
   whoever sees Apple's badge; the computer QR card says "for iPhone and Android"; on an iPhone the invite card says
   "Type this code in the app" (an iPhone can't open the app from a link on this same site).
 - Canvas: Monster Pass Canvas, page 6 · Profile, boards GL4-A, tweak appStore.
+
+## Languages: Spanish, French, German, Italian, Arabic, Hebrew (25 and 26 Dec 2026, tracker heb7, heb8)
+- `assets/lang.js` holds everything: which language, the words, right to left for Hebrew and Arabic, the drop-down. Pages with it: index (= 404 = join = code), p, r, swipe, help, delete. It is MADE on the Mac by `docs/website-lang/words/build.py`; change the words there.
+- The pages stay written in English. When a line on a page changes, add it in every language; a line that isn't there shows in English. What people typed (names, poll titles, comments) is never translated: `data-own` and SKIP.
+- A page opens in the browser's first language when it is one of ours, else in English. `?lang=he`, `es`, `fr`, `de`, `it`, `ar` or `en` on any address forces a language.
+- The drop-down is at the foot of each page, for everyone (Shay, 25 Dec). The Hebrew row is added only for browsers that list Hebrew or are on Israel time. Flags: `assets/flags/`. Not on /swipe/.
+- No beta tags since 27 Dec 2026 (Shay). In every language but English a line under the drop-down's list says some translations are new, with "Tell us" (mail to hello@), as on the app's Language page.
+- /privacy/ and /terms/ have a page per language (/privacy/it/ and so on), made by `docs/website-legal/make_legal.py`. The English text is the binding one. The Hebrew link there follows the same rule as the Hebrew row.
+- Still English: the link pictures and titles shown in chats, and Google's trademark line.
+- `assets/fonts/`: Hebrew letters of Assistant and Rubik, Arabic letters of Rubik (free licence, files beside them).

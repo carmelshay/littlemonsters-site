@@ -7,6 +7,13 @@
 <meta name="description" content="The rules for using Little Monsters, in plain words.">
 <meta name="theme-color" content="#D5F2E5">
 <link rel="canonical" href="https://littlemonsters.app/terms/">
+<link rel="alternate" hreflang="en" href="https://littlemonsters.app/terms/">
+<link rel="alternate" hreflang="es" href="https://littlemonsters.app/terms/es/">
+<link rel="alternate" hreflang="fr" href="https://littlemonsters.app/terms/fr/">
+<link rel="alternate" hreflang="de" href="https://littlemonsters.app/terms/de/">
+<link rel="alternate" hreflang="it" href="https://littlemonsters.app/terms/it/">
+<link rel="alternate" hreflang="ar" href="https://littlemonsters.app/terms/ar/">
+<link rel="alternate" hreflang="he" href="https://littlemonsters.app/terms/he/">
 <meta property="og:site_name" content="Little Monsters">
 <meta property="og:title" content="Terms of use · Little Monsters">
 <meta property="og:description" content="The rules for using Little Monsters, in plain words.">
@@ -35,17 +42,23 @@ a:hover{text-decoration-color:var(--ink)}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:22px;background:rgba(255,255,255,.55)}
 .tabs a{height:34px;padding:0 14px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
 .tabs a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(24,44,76,.08)}
+@media (max-width:479px){html:not([lang=en]) .brand{font-size:15.5px}html:not([lang=en]) .tabs{gap:0;padding:3px}html:not([lang=en]) .tabs a{padding:0 8px;font-size:11.5px}}
 /* hero */
 .hero{position:relative;margin:0 -20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:34px}
-.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;font-size:min(36vw,168px);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
+.word{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-family:'Anton',sans-serif;--w:min(36vw,168px);font-size:var(--w);line-height:.9;letter-spacing:-.01em;color:var(--word);animation:lmWordIn .6s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%;user-select:none}
 .mon{position:relative;z-index:1;width:190px;animation:lmMonIn .75s cubic-bezier(.3,.7,.4,1) .2s both;transform-origin:50% 85%}
 .mon img{display:block;width:100%;height:auto}
 .head{position:relative;z-index:2;text-align:center;padding:14px 24px 0}
 h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-height:1.04;letter-spacing:-.025em}
 .date{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft)}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:12px 0 0;font-size:13.5px;font-weight:500}
+.langs a,.langs b{padding:6px 0}
+.langs b{font-weight:700}
+.note{margin:12px auto 0;max-width:460px;font-size:13px;font-weight:500;line-height:1.5;color:var(--soft)}
+h1.longer{font-size:min(8.6vw,38px)}
 /* in short */
 .short{margin:26px auto 0;max-width:720px;padding:18px 18px 8px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.06)}
-.short h2{margin:0 0 6px 2px;font-family:'Jost',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.short h2{margin:0 0 6px;margin-inline-start:2px;font-family:'Jost',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .short ul{list-style:none;margin:0;padding:0}
 .short li{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(24,44,76,.07)}
 .short li:first-child{border-top:0}
@@ -63,7 +76,7 @@ h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-he
 .toc ol{list-style:none;margin:0;padding:0 10px 10px;counter-reset:t}
 .toc li{counter-increment:t}
 .toc li a{display:flex;gap:10px;padding:8px;border-radius:12px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;line-height:1.35}
-.toc li a::before{content:counter(t);flex-shrink:0;width:22px;font-weight:600;color:var(--deep);text-align:right}
+.toc li a::before{content:counter(t);flex-shrink:0;width:22px;font-weight:600;color:var(--deep);text-align:end}
 .toc li a:hover,.toc li a.on{background:rgba(255,255,255,.8);color:var(--ink)}
 .sheet{border-radius:30px;background:#fff;padding:6px 22px 18px;box-shadow:0 14px 34px rgba(24,44,76,.06);counter-reset:s}
 section{padding:22px 0 8px;border-top:1px solid rgba(24,44,76,.08);counter-increment:s}
@@ -76,8 +89,8 @@ section p{margin:0 0 12px}
 section b{font-weight:600;color:var(--ink)}
 section a{overflow-wrap:anywhere}
 section ul{margin:0 0 12px;padding:0;list-style:none}
-section li{position:relative;padding-left:20px;margin:0 0 6px}
-section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;height:7px;border-radius:4px;background:var(--mint)}
+section li{position:relative;margin:0 0 6px;padding-inline-start:20px}
+section li::before{content:'';position:absolute;inset-inline-start:3px;top:.68em;width:7px;height:7px;border-radius:4px;background:var(--mint)}
 .foot{margin:26px 0 0;padding:0 0 30px;text-align:center;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.9}
 .foot a{color:var(--soft)}
 .foot .links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px}
@@ -88,12 +101,16 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
   .top{height:76px}
   .brand{font-size:22px}
   .hero{min-height:340px;margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:end}
-  .word{left:auto;right:-30px;top:20px;transform:none;font-size:260px;animation-name:lmWordInDk}
+  .word{left:auto;right:-30px;top:20px;transform:none;--w:260px;animation-name:lmWordInDk}
   .mon{margin:0 0 -10px;grid-column:2;grid-row:1;width:300px;justify-self:center}
-  .head{grid-column:1;grid-row:1;align-self:start;text-align:left;padding:15px 0 46px}
+  .head{grid-column:1;grid-row:1;align-self:start;text-align:start;padding:15px 0 46px}
   h1{font-size:76px;line-height:1}
+  h1.long{font-size:60px}
+  h1.longer{font-size:46px}
   h1 .br{display:block}
   .date{font-size:15px}
+  .langs{justify-content:flex-start}
+  .note{margin-inline-start:0}
   .layout{display:grid;grid-template-columns:250px minmax(0,720px);column-gap:40px;justify-content:center;margin-top:34px}
   .short{grid-column:2;grid-row:1;margin:0 0 22px;max-width:none}
   .main{grid-column:2;grid-row:2;margin:0;max-width:none}
@@ -109,11 +126,18 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
 @keyframes lmWordIn{0%{opacity:0;transform:translateX(-50%) translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateX(-50%) translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:translateX(-50%)}}
 @keyframes lmWordInDk{0%{opacity:0;transform:translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:none}}
 @keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
+[data-he]{display:none}.seehe [data-he]{display:inline}
+/* right to left: Hebrew (Assistant, Rubik) and Arabic (Rubik); joined letters are never spaced */
+html[lang=he] body{font-family:'Poppins','Assistant',system-ui,sans-serif}html[lang=ar] body{font-family:'Poppins','Rubik',system-ui,sans-serif}
+[dir=rtl] .brand,[dir=rtl] h1,[dir=rtl] .short h2,[dir=rtl] section h2,[dir=rtl] .toc summary{font-family:'Jost','Rubik',sans-serif}
+[dir=rtl] h1,[dir=rtl] .short h2,[dir=rtl] section h2{letter-spacing:0;line-height:1.2}
+[dir=rtl] .brand,[dir=rtl] a[href^=mailto]{direction:ltr;unicode-bidi:isolate}
+@media (min-width:980px){[dir=rtl] .word{right:auto;left:-30px}[dir=rtl] h1.long,[dir=rtl] h1.longer,[dir=rtl] h1{font-size:60px;line-height:1.1}}
 @media print{.top .tabs,.toc,.mon,.word{display:none}body,html{background:#fff}.sheet,.short{box-shadow:none;border:0}.hero{height:auto;min-height:0}}
 </style>
 </head>
 <body>
-<!-- littlemonsters.app/terms/ — made by make_legal.py from content.py (tracker rel3, 3 Dec 2026). Edit the words in content.py and run it again. -->
+<!-- littlemonsters.app/terms/ — made by make_legal.py from content.py (tracker rel3, 3 Dec 2026). Edit the words there and run it again. -->
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/">Little Monsters</a>
@@ -125,6 +149,7 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
     <div class="head">
       <h1>Terms<span class="br"></span> of use</h1>
       <p class="date">Last updated 13 December 2026</p>
+      <nav class="langs" aria-label="Language"><b aria-current="true">English</b><a href="/terms/es/" hreflang="es" lang="es">Español</a><a href="/terms/fr/" hreflang="fr" lang="fr">Français</a><a href="/terms/de/" hreflang="de" lang="de">Deutsch</a><a href="/terms/it/" hreflang="it" lang="it">Italiano</a><a href="/terms/ar/" hreflang="ar" lang="ar">العربية</a><a href="/terms/he/" hreflang="he" lang="he" data-he>עברית</a></nav>
     </div>
   </div>
   <div class="layout">
@@ -180,6 +205,10 @@ section li::before{content:'';position:absolute;left:3px;top:.68em;width:7px;hei
 <script>
 // highlight the section you're reading in the contents list (computer)
 (function(){
+  var L=(navigator.languages||[navigator.language||'']).join(',').toLowerCase(),Z='';try{Z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(/(^|,)(he|iw)\b/.test(L)||/^(Asia\/(Jerusalem|Tel_Aviv)|Israel)$/.test(Z)||document.documentElement.lang==='he')document.documentElement.classList.add('seehe');
+  // the language stays the same on the rest of the site
+  try{if(document.documentElement.lang!=='en')localStorage.setItem('lm-lang',document.documentElement.lang)}catch(e){}
   var links=[].slice.call(document.querySelectorAll('.toc li a'));
   var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
   function on(){

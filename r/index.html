@@ -158,6 +158,7 @@ img{display:block}
 .dl h1{margin:42px 0 0;font-family:'Jost',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .dl .glass{border-radius:26px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(24,44,76,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 </style>
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <div id="wrap">
@@ -317,7 +318,7 @@ function headLine(){ // "by Iris Bloom · 36 voted · 2 days left"
   var bits = []; if (ownerFull()) bits.push('by '+ownerFull());
   bits.push((S.data.voteCount||0)+' voted');
   if (S.data.state==='closed') bits.push('Closed'); else if (S.data.endsAt) bits.push(left(S.data.endsAt));
-  return '<div class="pollhead"><div style="display:flex;align-items:center;gap:8px">'+ownerFace(24,8)+'<span style="font-size:12.5px;font-weight:600;color:#4a5d7e">'+esc(bits.join(' · '))+'</span></div><h1 style="margin:8px 0 0;font-size:20px;font-weight:600;line-height:1.3">'+esc(P().title||'Baby name poll')+'</h1></div>'}
+  return '<div class="pollhead"><div style="display:flex;align-items:center;gap:8px">'+ownerFace(24,8)+'<span style="font-size:12.5px;font-weight:600;color:#4a5d7e">'+esc(bits.join(' · '))+'</span></div><h1 style="margin:8px 0 0;font-size:20px;font-weight:600;line-height:1.3">'+(P().title?'<span data-own>'+esc(P().title)+'</span>':'Baby name poll')+'</h1></div>'}
 function matchCard(name, won){ // the Match card at 78 % (board WV5 / WV10)
   var o=P().options||{}, c=(o.colour&&o.colour[name])||CARD, mean=o.meaning&&o.meaning[name];
   var a = optArt(name);
@@ -340,8 +341,8 @@ function viewVote(){
   h += '<div class="sheet deskflat"><div class="pollhead">'
     + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="display:inline-flex;align-items:center;gap:8px">'+ownerFace(28,10)+'<span style="font-size:12.5px;font-weight:600;color:#5c7396">'+(ownerFull()?'by '+esc(ownerFull()):'')+'</span></span>'
     + '<span style="font-size:11.5px;font-weight:600;color:#5c7396;white-space:nowrap">'+(S.data.voteCount||0)+' voted</span></div>'
-    + '<h1 style="margin:12px 0 0;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.2px">'+esc(p.title||'Baby name poll')+'</h1>'
-    + (p.desc ? '<p style="margin:4px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#5c7396">'+esc(p.desc)+'</p>' : '')
+    + '<h1 style="margin:12px 0 0;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.2px">'+(p.title?'<span data-own>'+esc(p.title)+'</span>':'Baby name poll')+'</h1>'
+    + (p.desc ? '<p style="margin:4px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#5c7396">'+'<span data-own>'+esc(p.desc)+'</span>'+'</p>' : '')
     + '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">'+(S.data.endsAt?'<span class="chip">'+ic(I.clock,12)+esc(left(S.data.endsAt))+'</span>':'')+'<span class="chip">'+ic(I.check,12)+'No app needed</span></div></div>';
   h += '<h2 style="margin:24px 0 0;font-size:17px;font-weight:600">'+(multi?'Pick the names you like':'Pick a name')+'</h2><div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">';
   names().forEach(function(n){
@@ -557,7 +558,7 @@ function leftSide(){
     + '<h1>'+(closed ? 'The poll has closed' : (first()?'Welcome to '+esc(first())+'’s <br>baby name poll!':'Welcome to the <br>baby name poll!'))+'</h1>';
   if (ownerFull()) h += '<div style="margin-top:18px;display:flex;align-items:center;gap:12px">'+ownerFace(50,17)+'<div><div style="font-size:16px;font-weight:500"><b style="font-weight:700">'+esc(ownerFull())+'</b> is expecting '+exp+'</div><div style="margin-top:2px;font-size:13.5px;font-weight:500;color:#4a5d7e">'+(closed?'Thanks for helping pick '+his+' first name':esc(first())+' is choosing '+his+' first name and wants your vote')+'</div></div></div>';
   h += '<div class="glass" style="margin-top:22px;padding:22px 22px 20px">'+(first()?'<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink)">'+esc(first().toUpperCase())+' ASKS</div>':'')
-    + '<div style="margin-top:6px;font-size:26px;font-weight:600;line-height:1.25">'+esc(p.title||'Baby name poll')+'</div>'+(p.desc?'<div style="margin-top:6px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e">'+esc(p.desc)+'</div>':'')
+    + '<div style="margin-top:6px;font-size:26px;font-weight:600;line-height:1.25">'+(p.title?'<span data-own>'+esc(p.title)+'</span>':'Baby name poll')+'</div>'+(p.desc?'<div style="margin-top:6px;font-size:14.5px;font-weight:500;line-height:1.5;color:#4a5d7e">'+'<span data-own>'+esc(p.desc)+'</span>'+'</div>':'')
     + '<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">'+(closed?'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.lock,14)+'Poll closed</span>':S.data.endsAt?'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.clock,14)+esc(left(S.data.endsAt))+'</span>':'')
     + '<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.people,14)+(S.data.voteCount||0)+' voted</span>'+(closed?'':'<span class="chip" style="height:30px;font-size:12.5px;padding:0 12px">'+ic(I.check,14)+'No app needed</span>')+'</div></div>'
     + '<div class="glass" style="margin-top:18px;padding:14px;display:flex;align-items:center;gap:16px"><div id="qr" style="width:88px;height:88px;flex-shrink:0;border-radius:14px;background:#fff;padding:6px;box-shadow:0 6px 14px rgba(24,44,76,.1)"></div>'

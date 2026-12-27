@@ -134,6 +134,7 @@ h1{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:40px;line-he
 @keyframes lmWordInDk{0%{opacity:0;transform:translateY(44px) scaleY(.72)}60%{opacity:1;transform:translateY(-5px) scaleY(1.03)}100%{opacity:1;transform:none}}
 @keyframes lmMonIn{0%{opacity:0;transform:scale(.55) translateY(64px) rotate(-5deg)}55%{opacity:1;transform:scale(1.07) translateY(-9px) rotate(1.5deg)}78%{transform:scale(.98) translateY(2px) rotate(0deg)}100%{opacity:1;transform:none}}
 </style>
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -221,6 +222,7 @@ var TOPICS = [
         { q: 'What do you do with my data?', a: 'It’s all in our Privacy policy: littlemonsters.app/privacy. The Terms of use are at littlemonsters.app/terms.' }
       ] }
     ];
+if (window.LMLang) LMLang.help(TOPICS); // the words in our other languages, so the search works in them too (assets/lang.js)
 var ICONS = {
   partner: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
   pass: '',
@@ -299,6 +301,7 @@ function sideHtml(chip) {
     if (open) { row.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
   });
   // littlemonsters.app/help/#pass and the like: show that topic
+  if (window.LMLang && LMLang.lang !== 'en') draw();
   var h = (location.hash || '').slice(1);
   if (TOPICS.some(function (T) { return T.id === h; })) { st.chip = h; draw(); }
 })();
