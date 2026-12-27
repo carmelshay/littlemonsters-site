@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9U8A3TAWX2.app.littlemonsters.mobile"],
+        "components": [
+          { "/": "/join/*" },
+          { "/": "/p/*" },
+          { "/": "/code/*" }
+        ]
+      }
+    ]
+  }
+}
