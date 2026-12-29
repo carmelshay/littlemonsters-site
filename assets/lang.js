@@ -1307,6 +1307,7 @@
 "Never made an account?": "Nie ein Konto erstellt?",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "Dann ist nichts von dir auf unseren Servern: Alles ist auf deinem Handy. Lösche die App oder nutze Profil › Abmelden & zurücksetzen.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "Ihre eigenen Konten bleiben. Ist der Monster Pass deiner, geht er auch bei Partner/in verloren",
+"Follow us": "Folge uns",
 "6-digit code": "6-stelliger Code",
 "Resend code": "Code erneut senden",
 "Wrong email? Go back": "Falsche E-Mail? Zurück",
@@ -1639,6 +1640,7 @@
 "Never made an account?": "Non hai mai creato un account?",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "Allora sui nostri server non c’è niente di tuo: è tutto sul tuo telefono. Elimina l’app o usa Profilo › Esci e cancella.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "I loro account restano. Se Monster Pass è tuo, lo perde anche la tua metà",
+"Follow us": "Seguici",
 "6-digit code": "Codice di 6 cifre",
 "Resend code": "Invia di nuovo",
 "Wrong email? Go back": "Email sbagliata? Torna indietro",
@@ -1971,6 +1973,7 @@
 "Never made an account?": "لم تنشئوا حسابًا قط؟",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "إذن لا شيء لكم على خوادمنا: كل شيء على هاتفكم. احذفوا التطبيق، أو استخدموا الملف الشخصي › تسجيل الخروج ومسح البيانات.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "تبقى حساباتهم. وإذا كان Monster Pass لكم، يفقده نصفكم الآخر أيضًا",
+"Follow us": "تابعونا",
 "6-digit code": "رمز من 6 أرقام",
 "Resend code": "إعادة إرسال الرمز",
 "Wrong email? Go back": "البريد غير صحيح؟ ارجعوا",
@@ -2025,6 +2028,7 @@
 "Never made an account?": "¿Nunca creaste una cuenta?",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "Entonces no hay nada tuyo en nuestros servidores: todo está en tu teléfono. Borra la app o usa Perfil › Cerrar y borrar.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "Conservan sus propias cuentas. Si el Monster Pass es tuyo, tu pareja también lo pierde",
+"Follow us": "Síguenos",
 "6-digit code": "Código de 6 cifras",
 "Continue": "Continuar",
 "Resend code": "Reenviar código",
@@ -2080,6 +2084,7 @@
 "Never made an account?": "Vous n’avez jamais créé de compte ?",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "Alors rien de vous n’est sur nos serveurs : tout est sur votre téléphone. Supprimez l’app, ou utilisez Profil › Se déconnecter et effacer.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "Leurs comptes restent. Si le Monster Pass est à vous, votre partenaire le perd aussi",
+"Follow us": "Suivez-nous",
 "6-digit code": "Code à 6 chiffres",
 "Continue": "Continuer",
 "Resend code": "Renvoyer le code",
@@ -2135,6 +2140,7 @@
 "Never made an account?": "לא יצרתם חשבון?",
 "Then nothing of yours is on our servers: it all lives on your phone. Delete the app, or use Profile › Sign out & reset.": "אז שום דבר שלכם לא נמצא בשרתים שלנו: הכול בטלפון. מחקו את האפליקציה, או פרופיל › התנתקות ואיפוס.",
 "They keep their own accounts. If the Monster Pass is yours, your partner loses it too": "החשבונות שלהם נשארים. אם ה־Monster Pass שלכם, גם בן או בת הזוג מאבדים אותו",
+"Follow us": "עקבו אחרינו",
 "6-digit code": "קוד בן 6 ספרות",
 "Continue": "המשך",
 "Resend code": "שליחה חוזרת",
@@ -2310,7 +2316,7 @@
     var q = function (s) { return document.querySelector(s) };
     var add = function (host, before, cls) { if (!host || host.querySelector(':scope > .lmsw')) return; var p = pill(); p.className += ' ' + cls; host.insertBefore(p, before || null) };
     var f = q('.ph .foot'); if (f) add(f, f.firstChild, 'lmsw-foot');            // home, invite, code on a phone
-    add(q('.dk-stage'), null, 'lmsw-dk');                                          // the same on a computer
+    add(q('.dk-corner') || q('.dk-stage'), null, 'lmsw-dk');                                          // the same on a computer
     if (q('#left')) {                                                               // polls: the page itself, and the left side on a computer
       var a = q('#app .foot'), l = q('#app .foot .links'); if (l) { var x = q('#app > .lmsw-end'); if (x) x.remove(); add(a, l, 'lmsw-foot lmsw-app') }
       else if (!a && q('#app').children.length) add(q('#app'), null, 'lmsw-foot lmsw-app lmsw-end');

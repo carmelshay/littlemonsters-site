@@ -159,7 +159,7 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
     </div>
     <div class="ph-spacer"></div>
     <div class="badge hidden" data-badge><a href="https://play.google.com/store/apps/details?id=app.littlemonsters.mobile" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a></div>
-    <div class="foot"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a><div class="tm" data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</div></div>
+    <div class="foot"><div class="hidden" data-social></div><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a><div class="tm" data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</div></div>
   </div>
 </div>
 <div class="dk">
@@ -176,10 +176,12 @@ body.m-egg .dk-hero{left:calc(717.4px + var(--dsp,0px));top:calc(99.5px + var(--
       <div class="dk-scode hidden" data-dscode><span><b>Or type it in the app</b></span><div class="spill" data-spill></div></div>
       <div class="dk-badge hidden" data-badge><a href="https://play.google.com/store/apps/details?id=app.littlemonsters.mobile" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play"></a></div>
     </div>
+    <div class="dk-corner"><div class="hidden" data-social></div></div>
     <div class="dk-foot"><span><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@littlemonsters.app">hello@littlemonsters.app</a></span><span data-tm>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
   </div>
 </div>
 <script src="/assets/stores.js"></script>
+<script src="/assets/social.js"></script>
 <script src="/assets/qrcode.js"></script>
 <script>
 (function(){
@@ -214,6 +216,7 @@ var here='https://littlemonsters.app'+(invite?'/join/?code='+code:signin&&scode?
 // ---- page
 document.body.classList.add(invite?'m-pair':signin&&!scode?'m-look':'m-egg');
 set('[data-word]',function(e){e.textContent=invite?'JOIN':signin?'CODE':'HELLO'});
+set('[data-social]',function(e){e.classList.toggle('hidden',!home)}); // Follow us: the home page only (tracker mk8)
 set('[data-nf]',function(e){e.classList.toggle('hidden',!wrong)});
 set('[data-tm]',function(e){e.classList.toggle('hidden',noapp)});
 // phone hero size: the boards' box (359 x 370) at 80% (invite) / 90% (home), 48 px lower, smaller on narrow phones

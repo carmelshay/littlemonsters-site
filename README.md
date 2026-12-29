@@ -100,3 +100,8 @@ DNS (Namecheap › littlemonsters.app › Advanced DNS): A `@` → 185.199.108.1
 - /privacy/ and /terms/ have a page per language (/privacy/it/ and so on), made by `docs/website-legal/make_legal.py`. The English text is the binding one. The Hebrew link there follows the same rule as the Hebrew row.
 - Still English: the link pictures and titles shown in chats, and Google's trademark line.
 - `assets/fonts/`: Hebrew letters of Assistant and Rubik, Arabic letters of Rubik (free licence, files beside them).
+
+## Follow us icons (29 Dec 2026, tracker mk8)
+- `assets/social.js`: the one list of social links, for the home page and the Help page (elements with `data-social`).
+  Not on invite, sign-in code, delete account or poll pages. TikTok shows by itself once its address is filled in there.
+- On a computer the icons sit beside the language button (`.dk-corner`; assets/lang.js puts the button in it).
