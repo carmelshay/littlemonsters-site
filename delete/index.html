@@ -327,9 +327,7 @@ $('s2').addEventListener('submit',function(e){
       var partner=pairs===null?null:pairs.some(function(c){return c&&c.kind==='partner'});
       var own=!!(pass&&pass.own);
       $('rowPeople').hidden=partner===false;
-      $('peopleLine').textContent=partner===null
-        ?'They keep their own accounts. If the Monster Pass is yours, your partner loses it too'
-        :(own?'They keep their own account, but lose the Monster Pass you share':'They keep their own account and their likes');
+      $('peopleLine').textContent='They keep their own account and their likes'; // free launch: Monster Pass is not mentioned (31 Dec 2026, gtm5)
       working($('check'),false);clearInterval(tick);problem(3);show(3);
     });
   },function(){working($('check'),false);problem(2,'offline')});
